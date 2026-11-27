@@ -1,12 +1,62 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, Copy, Eye, RotateCcw, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
+import { ScriptSpecimenVisual } from "@/components/KashmirMotifs";
 import { PageIntro, SectionHeading } from "@/components/PageIntro";
+import { ReadingTrail } from "@/components/ReadingTrail";
+import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { phrases, scripts, vocabulary } from "@/data/language";
+import { cn } from "@/lib/utils";
+
+export type LanguageSearch = {
+  q?: string;
+  origin?: "all" | "native" | "loanword";
+};
+
+type PracticeMode = "all" | "hide-english" | "hide-koshur";
+
+const originFilters: Array<{ value: "all" | "native" | "loanword"; label: string; count: number }> =
+  [
+    { value: "all", label: "All words", count: vocabulary.length },
+    {
+      value: "native",
+      label: "Native Koshur",
+      count: vocabulary.filter((word) => !word.isLoanword).length,
+    },
+    {
+      value: "loanword",
+      label: "Loanwords",
+      count: vocabulary.filter((word) => word.isLoanword).length,
+    },
+  ];
+
+const practiceModes: Array<{ value: PracticeMode; label: string }> = [
+  { value: "all", label: "Show all" },
+  { value: "hide-english", label: "Hide English" },
+  { value: "hide-koshur", label: "Hide Koshur" },
+];
+
+function formatEllipsis(text: string): string {
+  return text.replaceAll("...", "…");
+}
 
 export const Route = createFileRoute("/language/")({
+  validateSearch: (search: Record<string, unknown>): LanguageSearch => {
+    const next: LanguageSearch = {};
+    if (typeof search.q === "string") {
+      const trimmed = search.q.trim().slice(0, 60);
+      if (trimmed) {
+        next.q = trimmed;
+      }
+    }
+    if (search.origin === "native" || search.origin === "loanword") {
+      next.origin = search.origin;
+    }
+    return next;
+  },
   head: () => ({
     meta: [
       { title: "Kashmiri Language (Koshur) | Kashmiri.dev" },
@@ -52,17 +102,133 @@ function LoanwordBadge() {
 }
 
 function LanguagePage() {
-  const [query, setQuery] = useState("");
-  const filtered = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    if (!normalizedQuery) return vocabulary;
+  const { q, origin } = Route.useSearch();
+  const navigate = Route.useNavigate();
 
-    return vocabulary.filter(
-      (word) =>
+  const [queryInput, setQueryInput] = useState(q ?? "");
+  const prevUrlQueryRef = useRef(q);
+
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>("all");
+  const [revealedWords, setRevealedWords] = useState<Set<string>>(() => new Set());
+  const [copiedPhrase, setCopiedPhrase] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  const activeOrigin: "all" | "native" | "loanword" =
+    origin === "native" || origin === "loanword" ? origin : "all";
+
+  useEffect(() => {
+    if (prevUrlQueryRef.current !== q) {
+      prevUrlQueryRef.current = q;
+      setQueryInput(q ?? "");
+    }
+  }, [q]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const updateQuery = (rawValue: string) => {
+    const nextInput = rawValue.slice(0, 60);
+    setQueryInput(nextInput);
+    const trimmed = nextInput.trim();
+    prevUrlQueryRef.current = trimmed || undefined;
+    void navigate({
+      search: (prev) => {
+        const next: LanguageSearch = {};
+        if (trimmed) next.q = trimmed;
+        if (prev.origin === "native" || prev.origin === "loanword") {
+          next.origin = prev.origin;
+        }
+        return next;
+      },
+      replace: true,
+      resetScroll: false,
+    });
+  };
+
+  const updateOrigin = (nextOrigin: "all" | "native" | "loanword") => {
+    void navigate({
+      search: (prev) => {
+        const next: LanguageSearch = {};
+        if (prev.q) next.q = prev.q;
+        if (nextOrigin === "native" || nextOrigin === "loanword") {
+          next.origin = nextOrigin;
+        }
+        return next;
+      },
+      replace: true,
+      resetScroll: false,
+    });
+  };
+
+  const resetFilters = () => {
+    setQueryInput("");
+    prevUrlQueryRef.current = undefined;
+    void navigate({
+      search: {},
+      replace: true,
+      resetScroll: false,
+    });
+  };
+
+  const handlePracticeModeChange = (nextMode: PracticeMode) => {
+    setPracticeMode(nextMode);
+    setRevealedWords(new Set());
+  };
+
+  const toggleRevealWord = (koshurKey: string) => {
+    setRevealedWords((prev) => {
+      const next = new Set(prev);
+      if (next.has(koshurKey)) {
+        next.delete(koshurKey);
+      } else {
+        next.add(koshurKey);
+      }
+      return next;
+    });
+  };
+
+  const filtered = useMemo(() => {
+    const normalizedQuery = queryInput.trim().toLowerCase();
+    return vocabulary.filter((word) => {
+      if (activeOrigin === "native" && word.isLoanword) return false;
+      if (activeOrigin === "loanword" && !word.isLoanword) return false;
+      if (!normalizedQuery) return true;
+      return (
         word.koshur.toLowerCase().includes(normalizedQuery) ||
-        word.english.toLowerCase().includes(normalizedQuery),
-    );
-  }, [query]);
+        word.english.toLowerCase().includes(normalizedQuery) ||
+        (word.note?.toLowerCase().includes(normalizedQuery) ?? false)
+      );
+    });
+  }, [queryInput, activeOrigin]);
+
+  const allVisibleRevealed =
+    filtered.length > 0 && filtered.every((word) => revealedWords.has(word.koshur));
+
+  const toggleRevealAll = () => {
+    if (allVisibleRevealed) {
+      setRevealedWords(new Set());
+      return;
+    }
+    setRevealedWords(new Set(filtered.map((word) => word.koshur)));
+  };
+
+  const copyPhraseText = async (phraseKey: string, textToCopy: string) => {
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopiedPhrase(phraseKey);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiedPhrase(null), 1600);
+    } catch {
+      setCopiedPhrase(null);
+    }
+  };
 
   return (
     <>
@@ -79,121 +245,332 @@ function LanguagePage() {
         }
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <SectionHeading title="Scripts" />
         <div className="mt-5 grid sm:grid-cols-3 sm:gap-x-6">
           {scripts.map((script) => (
-            <article key={script.name} className="border-t border-border py-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <article key={script.name} className="flex flex-col border-t border-border py-5">
+              <ScriptSpecimenVisual scriptName={script.name} />
+              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl text-foreground">{script.name}</h3>
-                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                   {script.status}
                 </span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {script.description}
               </p>
             </article>
           ))}
         </div>
+      </Reveal>
+
+      <section
+        aria-labelledby="vocabulary-heading"
+        className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+      >
+        <Reveal>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading id="vocabulary-heading" title="Starter vocabulary" />
+
+            <div className="flex w-full flex-col gap-1.5 sm:max-w-xs">
+              <label htmlFor="vocabulary-search" className="text-sm font-medium text-foreground">
+                Search Koshur or English
+              </label>
+              <div className="relative flex items-center">
+                <Search
+                  className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  id="vocabulary-search"
+                  type="search"
+                  maxLength={60}
+                  placeholder="Type a word (e.g. aab, house)"
+                  value={queryInput}
+                  onChange={(event) => updateQuery(event.target.value)}
+                  className="h-11 bg-card pl-9 pr-10 [&::-webkit-search-cancel-button]:appearance-none"
+                />
+                {queryInput.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => updateQuery("")}
+                    aria-label="Clear vocabulary search"
+                    className="absolute right-1 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color] duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-5 max-w-3xl border-s-2 border-primary/40 ps-4 text-sm leading-relaxed text-muted-foreground">
+            Roman spellings of Kashmiri vary, so treat these as a starting point rather than a fixed
+            standard. We are reviewing the words with native speakers and plan to add native script
+            and audio.
+          </p>
+
+          <div className="mt-6 flex flex-col gap-4 border-y border-border/80 py-4">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div
+                role="group"
+                aria-label="Filter words by origin"
+                className="flex flex-wrap items-center gap-2"
+              >
+                {originFilters.map((filter) => {
+                  const isSelected = activeOrigin === filter.value;
+                  return (
+                    <button
+                      key={filter.value}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => updateOrigin(filter.value)}
+                      className={cn(
+                        "inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        isSelected
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent/50",
+                      )}
+                    >
+                      <span>{filter.label}</span>
+                      <span className="tabular-nums opacity-75">{filter.count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Practice mode
+                </span>
+                <div
+                  role="group"
+                  aria-label="Vocabulary practice mode"
+                  className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/60 p-1"
+                >
+                  {practiceModes.map((mode) => {
+                    const isActive = practiceMode === mode.value;
+                    return (
+                      <button
+                        key={mode.value}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => handlePracticeModeChange(mode.value)}
+                        className={cn(
+                          "inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          isActive
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {mode.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 pt-3">
+              <p aria-live="polite" className="tabular-nums text-sm text-muted-foreground">
+                {filtered.length} of {vocabulary.length} words shown
+                {practiceMode !== "all" ? " · Tap any hidden word to reveal it." : ""}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {practiceMode !== "all" && filtered.length > 0 && (
+                  <Button type="button" variant="outline" size="sm" onClick={toggleRevealAll}>
+                    <Eye className="size-3.5" aria-hidden="true" />
+                    {allVisibleRevealed ? "Hide all" : "Reveal all"}
+                  </Button>
+                )}
+                {(queryInput.trim().length > 0 || activeOrigin !== "all") && (
+                  <Button type="button" variant="outline" size="sm" onClick={resetFilters}>
+                    <RotateCcw className="size-3.5" aria-hidden="true" />
+                    Reset filters
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
+            {filtered.length > 0 ? (
+              <ul className="-mb-px grid md:grid-cols-2">
+                {filtered.map((word) => {
+                  const isRevealed = revealedWords.has(word.koshur);
+                  return (
+                    <li
+                      key={word.koshur}
+                      className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 md:odd:border-r"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {practiceMode === "hide-koshur" ? (
+                            <button
+                              type="button"
+                              aria-expanded={isRevealed}
+                              onClick={() => toggleRevealWord(word.koshur)}
+                              className={cn(
+                                "inline-flex min-h-9 items-center gap-1.5 rounded-md border px-2.5 py-1 text-left transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                isRevealed
+                                  ? "border-primary/35 bg-primary/10 font-serif text-lg text-foreground"
+                                  : "border-dashed border-border bg-muted/70 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                              )}
+                            >
+                              {isRevealed ? (
+                                <>
+                                  <span key="revealed" lang="ks" className="reveal-unmask">
+                                    {word.koshur}
+                                  </span>
+                                  <span className="sr-only"> (hide Koshur for {word.english})</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Eye
+                                    className="size-3.5 shrink-0 text-primary"
+                                    aria-hidden="true"
+                                  />
+                                  Reveal Koshur
+                                  <span className="sr-only"> for {word.english}</span>
+                                </>
+                              )}
+                            </button>
+                          ) : (
+                            <span lang="ks" className="font-serif text-lg text-foreground">
+                              {word.koshur}
+                            </span>
+                          )}
+                          {word.isLoanword && <LoanwordBadge />}
+                        </div>
+                        {word.note && (
+                          <p className="mt-1 text-sm leading-snug text-muted-foreground">
+                            {word.note}
+                          </p>
+                        )}
+                      </div>
+
+                      {practiceMode === "hide-english" ? (
+                        <button
+                          type="button"
+                          aria-expanded={isRevealed}
+                          onClick={() => toggleRevealWord(word.koshur)}
+                          className={cn(
+                            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-right transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            isRevealed
+                              ? "border-primary/35 bg-primary/10 text-sm font-medium text-foreground"
+                              : "border-dashed border-border bg-muted/70 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                          )}
+                        >
+                          {isRevealed ? (
+                            <>
+                              <span key="revealed" className="reveal-unmask">
+                                {word.english}
+                              </span>
+                              <span className="sr-only"> (hide English for {word.koshur})</span>
+                            </>
+                          ) : (
+                            <>
+                              <Eye className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                              Reveal English
+                              <span className="sr-only"> for {word.koshur}</span>
+                            </>
+                          )}
+                        </button>
+                      ) : (
+                        <span className="shrink-0 text-right text-sm text-muted-foreground">
+                          {word.english}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
+                <p className="text-sm text-muted-foreground">
+                  No word matches your search or filter. Try a shorter spelling or reset the
+                  filters.
+                </p>
+                <Button type="button" variant="outline" size="sm" onClick={resetFilters}>
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                  Reset filters
+                </Button>
+              </div>
+            )}
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Words are shown in Roman transliteration. Pronunciation may vary by region.
+          </p>
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading title="Starter vocabulary" />
-          <Input
-            type="search"
-            placeholder="Search a word"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            className="h-10 sm:max-w-xs"
-            aria-label="Search vocabulary"
-          />
-        </div>
-        <p className="mt-5 max-w-3xl border-s-2 border-primary/40 ps-4 text-sm leading-relaxed text-muted-foreground">
-          Roman spellings of Kashmiri vary, so treat these as a starting point rather than a fixed
-          standard. We are reviewing the words with native speakers and plan to add native script
-          and audio.
-        </p>
-        <div className="mt-5 overflow-hidden rounded-lg border border-border bg-card shadow-sm">
-          {filtered.length > 0 ? (
-            <ul className="-mb-px grid md:grid-cols-2">
-              {filtered.map((word) => (
+      <section
+        id="common-phrases"
+        aria-labelledby="common-phrases-heading"
+        className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+      >
+        <Reveal>
+          <SectionHeading id="common-phrases-heading" title="Common phrases" />
+          <ul className="mt-5 divide-y divide-border border-y border-border">
+            {phrases.map((phrase) => {
+              const koshurDisplay = formatEllipsis(phrase.koshur);
+              const englishDisplay = formatEllipsis(phrase.english);
+              const isCopied = copiedPhrase === phrase.koshur;
+              return (
                 <li
-                  key={word.koshur}
-                  className="flex items-start justify-between gap-4 border-b border-border px-4 py-3 md:odd:border-r"
+                  key={phrase.koshur}
+                  className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span lang="ks" className="font-serif text-lg text-foreground">
-                        {word.koshur}
-                      </span>
-                      {word.isLoanword && <LoanwordBadge />}
+                      <p lang="ks" className="font-serif text-lg text-foreground">
+                        {koshurDisplay}
+                      </p>
+                      {phrase.isLoanword && <LoanwordBadge />}
                     </div>
-                    {word.note && (
-                      <p className="mt-1 text-sm leading-snug text-muted-foreground">{word.note}</p>
+                    {phrase.note && (
+                      <p className="mt-1 text-sm leading-snug text-muted-foreground">
+                        {phrase.note}
+                      </p>
                     )}
                   </div>
-                  <span className="shrink-0 text-right text-sm text-muted-foreground">
-                    {word.english}
-                  </span>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+                    <p className="text-sm text-muted-foreground sm:max-w-sm sm:text-right">
+                      {englishDisplay}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => void copyPhraseText(phrase.koshur, koshurDisplay)}
+                      aria-live="polite"
+                      className="shrink-0"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="size-3.5" aria-hidden="true" />
+                          Copied
+                          <span className="sr-only"> {koshurDisplay}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-3.5" aria-hidden="true" />
+                          Copy
+                          <span className="sr-only"> {koshurDisplay}</span>
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="px-4 py-8 text-center text-sm text-muted-foreground">
-              No word matches your search. Try a shorter spelling.
-            </p>
-          )}
-        </div>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Words are shown in Roman transliteration. Pronunciation may vary by region.
-        </p>
+              );
+            })}
+          </ul>
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <SectionHeading title="Common phrases" />
-        <ul className="mt-5 divide-y divide-border border-y border-border">
-          {phrases.map((phrase) => (
-            <li key={phrase.koshur} className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p lang="ks" className="font-serif text-lg text-foreground">
-                    {phrase.koshur}
-                  </p>
-                  {phrase.isLoanword && <LoanwordBadge />}
-                </div>
-                {phrase.note && (
-                  <p className="mt-1 text-sm leading-snug text-muted-foreground">{phrase.note}</p>
-                )}
-              </div>
-              <p className="text-sm text-muted-foreground sm:max-w-md sm:text-right">
-                {phrase.english}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <Link
-          to="/language/numbers"
-          className="group block rounded-xl border border-border bg-card p-5 shadow-sm transition-[background-color,border-color,box-shadow] duration-150 hover:border-primary/50 hover:shadow-[var(--surface-shadow)] active:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
-        >
-          <h2 className="font-serif text-2xl text-foreground transition-colors duration-150 group-hover:text-primary">
-            Kashmiri counting: 1 to 50
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Learn Koshur numbers from one to fifty, grouped by tens for easy reading.
-          </p>
-          <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            Open the counting guide
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </span>
-        </Link>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6">
         <div className="border-t border-border pt-5">
           <h2 className="font-serif text-xl text-foreground">Sources</h2>
           <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-muted-foreground">
@@ -203,7 +580,24 @@ function LanguagePage() {
             <li>Wiktionary: Kashmiri word list</li>
           </ul>
         </div>
-      </section>
+      </Reveal>
+
+      <ReadingTrail
+        items={[
+          {
+            to: "/language/numbers",
+            title: "Kashmiri counting: 1 to 50",
+            description:
+              "Learn and quiz yourself on Koshur numbers from one to fifty, grouped by tens.",
+          },
+          {
+            to: "/watch-listen",
+            title: "Watch & listen",
+            description:
+              "Hear spoken Kashmiri through curated channels, programmes, and audio archives.",
+          },
+        ]}
+      />
     </>
   );
 }

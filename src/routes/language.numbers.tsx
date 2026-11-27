@@ -1,8 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Eye } from "lucide-react";
+import { useState } from "react";
 
 import { PageIntro } from "@/components/PageIntro";
+import { ReadingTrail } from "@/components/ReadingTrail";
+import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/ui/button";
 import { numbers } from "@/data/numbers";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/language/numbers")({
   head: () => ({
@@ -45,19 +50,58 @@ export const Route = createFileRoute("/language/numbers")({
   component: NumbersPage,
 });
 
+type PracticeMode = "all" | "hide-koshur" | "hide-english";
+
+const practiceModes: Array<{ value: PracticeMode; label: string }> = [
+  { value: "all", label: "Show all" },
+  { value: "hide-koshur", label: "Hide Koshur" },
+  { value: "hide-english", label: "Hide English" },
+];
+
 const numberGroups = [
-  { label: "1 to 10", from: 1, to: 10 },
-  { label: "11 to 20", from: 11, to: 20 },
-  { label: "21 to 30", from: 21, to: 30 },
-  { label: "31 to 40", from: 31, to: 40 },
-  { label: "41 to 50", from: 41, to: 50 },
+  { label: "1 to 10", pillLabel: "1–10", from: 1, to: 10 },
+  { label: "11 to 20", pillLabel: "11–20", from: 11, to: 20 },
+  { label: "21 to 30", pillLabel: "21–30", from: 21, to: 30 },
+  { label: "31 to 40", pillLabel: "31–40", from: 31, to: 40 },
+  { label: "41 to 50", pillLabel: "41–50", from: 41, to: 50 },
 ];
 
 function NumbersPage() {
+  const [practiceMode, setPracticeMode] = useState<PracticeMode>("all");
+  const [revealedDigits, setRevealedDigits] = useState<Set<number>>(() => new Set());
+
+  const handlePracticeModeChange = (nextMode: PracticeMode) => {
+    setPracticeMode(nextMode);
+    setRevealedDigits(new Set());
+  };
+
+  const toggleRevealDigit = (digit: number) => {
+    setRevealedDigits((prev) => {
+      const next = new Set(prev);
+      if (next.has(digit)) {
+        next.delete(digit);
+      } else {
+        next.add(digit);
+      }
+      return next;
+    });
+  };
+
+  const allRevealed = revealedDigits.size === numbers.length;
+
+  const toggleRevealAll = () => {
+    if (allRevealed) {
+      setRevealedDigits(new Set());
+      return;
+    }
+    setRevealedDigits(new Set(numbers.map((item) => item.digit)));
+  };
+
   return (
     <>
       <PageIntro
         label="Language / Numbers"
+        breadcrumbs={[{ label: "Language", to: "/language" }, { label: "Counting 1 to 50" }]}
         title="Kashmiri counting: 1 to 50"
         description={
           <p>
@@ -74,49 +118,224 @@ function NumbersPage() {
         </p>
       </PageIntro>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-2">
-        {numberGroups.map((group) => (
-          <div key={group.label}>
-            <h2 className="mb-3 font-serif text-2xl text-foreground">{group.label}</h2>
-            <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
-              <ul className="divide-y divide-border">
-                {numbers
-                  .filter((number) => number.digit >= group.from && number.digit <= group.to)
-                  .map((number) => (
-                    <li
-                      key={number.digit}
-                      className="grid grid-cols-[2.5rem_minmax(0,1fr)_minmax(5rem,auto)] items-center gap-3 px-4 py-3"
+      <section
+        aria-label="Number navigation and practice controls"
+        className="mx-auto max-w-6xl px-4 pb-2 sm:px-6"
+      >
+        <Reveal className="flex flex-col gap-4 border-y border-border/80 py-4">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <nav aria-label="Jump to number group" className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Jump to
+              </span>
+              {numberGroups.map((group) => (
+                <a
+                  key={group.pillLabel}
+                  href={`#group-${group.from}-${group.to}`}
+                  className="tabular-nums inline-flex min-h-10 items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground transition-[border-color,background-color,color] duration-150 hover:border-primary/55 hover:bg-accent/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {group.pillLabel}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Practice mode
+              </span>
+              <div
+                role="group"
+                aria-label="Counting practice mode"
+                className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/60 p-1"
+              >
+                {practiceModes.map((mode) => {
+                  const isActive = practiceMode === mode.value;
+                  return (
+                    <button
+                      key={mode.value}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => handlePracticeModeChange(mode.value)}
+                      className={cn(
+                        "inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        isActive
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
                     >
-                      <span className="tabular-nums font-mono text-sm font-semibold text-primary">
-                        {number.digit}
-                      </span>
-                      <span lang="ks" className="font-serif text-lg text-foreground">
-                        {number.koshur}
-                      </span>
-                      <span className="text-right text-sm text-muted-foreground">
-                        {toEnglishWord(number.digit)}
-                      </span>
-                    </li>
-                  ))}
-              </ul>
+                      {mode.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
+
+          {practiceMode !== "all" && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 pt-3">
+              <p aria-live="polite" className="tabular-nums text-sm text-muted-foreground">
+                {revealedDigits.size} of {numbers.length} revealed · Tap any hidden item to check
+                your answer.
+              </p>
+              <Button type="button" variant="outline" size="sm" onClick={toggleRevealAll}>
+                <Eye className="size-3.5" aria-hidden="true" />
+                {allRevealed ? "Hide all" : "Reveal all"}
+              </Button>
+            </div>
+          )}
+        </Reveal>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-2">
+        {numberGroups.map((group, index) => (
+          <Reveal key={group.label} delayMs={(index % 2) * 60}>
+            <div id={`group-${group.from}-${group.to}`}>
+              <h2 className="mb-3 font-serif text-2xl text-foreground">{group.label}</h2>
+              <div className="overflow-hidden rounded-xl border border-border bg-card">
+                <ul className="divide-y divide-border">
+                  {numbers
+                    .filter((number) => number.digit >= group.from && number.digit <= group.to)
+                    .map((number) => {
+                      const isTen = number.digit % 10 === 0;
+                      const isRevealed = revealedDigits.has(number.digit);
+                      const englishWord = toEnglishWord(number.digit);
+
+                      return (
+                        <li
+                          key={number.digit}
+                          className={cn(
+                            "grid grid-cols-[2.75rem_minmax(0,1fr)_minmax(6.5rem,auto)] items-center gap-3 px-4 py-3",
+                            isTen && "bg-accent/55",
+                          )}
+                        >
+                          <span className="tabular-nums font-mono text-sm font-semibold text-primary">
+                            {number.digit}
+                          </span>
+
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
+                            {practiceMode === "hide-koshur" ? (
+                              <button
+                                type="button"
+                                aria-expanded={isRevealed}
+                                onClick={() => toggleRevealDigit(number.digit)}
+                                className={cn(
+                                  "inline-flex min-h-9 items-center gap-1.5 rounded-md border px-2.5 py-1 text-left transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  isRevealed
+                                    ? "border-primary/35 bg-primary/10 font-serif text-lg text-foreground"
+                                    : "border-dashed border-border bg-muted/70 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                                )}
+                              >
+                                {isRevealed ? (
+                                  <>
+                                    <span key="revealed" lang="ks" className="reveal-unmask">
+                                      {number.koshur}
+                                    </span>
+                                    <span className="sr-only">
+                                      {" "}
+                                      (hide Koshur for {number.digit})
+                                    </span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Eye
+                                      className="size-3.5 shrink-0 text-primary"
+                                      aria-hidden="true"
+                                    />
+                                    Reveal
+                                    <span className="sr-only"> Koshur for {number.digit}</span>
+                                  </>
+                                )}
+                              </button>
+                            ) : (
+                              <span lang="ks" className="font-serif text-lg text-foreground">
+                                {number.koshur}
+                              </span>
+                            )}
+
+                            {isTen && (
+                              <a
+                                href="#tens-tip"
+                                className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary transition-colors duration-150 hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                Ten
+                              </a>
+                            )}
+                          </div>
+
+                          {practiceMode === "hide-english" ? (
+                            <div className="flex justify-end">
+                              <button
+                                type="button"
+                                aria-expanded={isRevealed}
+                                onClick={() => toggleRevealDigit(number.digit)}
+                                className={cn(
+                                  "inline-flex min-h-9 items-center gap-1.5 rounded-md border px-2.5 py-1 text-right transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  isRevealed
+                                    ? "border-primary/35 bg-primary/10 text-sm font-medium text-foreground"
+                                    : "border-dashed border-border bg-muted/70 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                                )}
+                              >
+                                {isRevealed ? (
+                                  <>
+                                    <span key="revealed" className="reveal-unmask">
+                                      {englishWord}
+                                    </span>
+                                    <span className="sr-only">
+                                      {" "}
+                                      (hide English for {number.digit})
+                                    </span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Eye
+                                      className="size-3.5 shrink-0 text-primary"
+                                      aria-hidden="true"
+                                    />
+                                    Reveal
+                                    <span className="sr-only"> English for {number.digit}</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          ) : (
+                            <span className="text-right text-sm text-muted-foreground">
+                              {englishWord}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-6">
-        <div className="border-y border-border py-5">
-          <h2 className="font-serif text-xl text-foreground">A small tip</h2>
+      <section
+        id="tens-tip"
+        aria-labelledby="tens-tip-heading"
+        className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-6"
+      >
+        <Reveal className="border-y border-primary/25 py-5">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 id="tens-tip-heading" className="font-serif text-xl text-foreground">
+              A small tip
+            </h2>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+              Ten · 10, 20, 30, 40, 50
+            </span>
+          </div>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Once you know the tens, <em lang="ks">dah</em> (10), <em lang="ks">wuh</em> (20),{" "}
             <em lang="ks">trih</em> (30), <em lang="ks">tsatji</em> (40), and{" "}
             <em lang="ks">pantsah</em> (50), the numbers in between become easier. Many follow
             patterns built from the ones and the tens.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6">
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-6">
         <div className="border-t border-border pt-5">
           <h2 className="font-serif text-xl text-foreground">Sources</h2>
           <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-muted-foreground">
@@ -128,15 +347,23 @@ function NumbersPage() {
             <li>Wiktionary: Kashmiri numerals category.</li>
           </ul>
         </div>
-        <Link
-          to="/language"
-          activeOptions={{ exact: true }}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-primary transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to the Kashmiri language guide
-        </Link>
-      </section>
+      </Reveal>
+
+      <ReadingTrail
+        items={[
+          {
+            to: "/language",
+            title: "Kashmiri language (Koshur)",
+            description: "Return to Koshur scripts, starter vocabulary, and everyday phrases.",
+          },
+          {
+            to: "/history",
+            title: "History of Kashmir",
+            description:
+              "Follow the valley's evidence-aware timeline from early settlements to 1947.",
+          },
+        ]}
+      />
     </>
   );
 }

@@ -1,9 +1,16 @@
-import { ArrowDownToLine, ArrowLeftRight, ArrowUpDown, ArrowUpRight } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, XAxis, YAxis } from "recharts";
+import {
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowLeftRight,
+  ArrowUp,
+  ArrowUpDown,
+  ArrowUpRight,
+  Check,
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { SectionHeading } from "@/components/PageIntro";
-import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
+import { Reveal } from "@/components/Reveal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   districtStats,
@@ -42,9 +49,9 @@ const controlClass =
 
 export function IndicatorMicroVisual({ visual }: { visual: IndicatorVisual }) {
   if (visual.kind === "meter") {
-    const primaryWidth = Math.min(100, Math.max(2, visual.value));
+    const primaryScale = Math.min(1, Math.max(0.02, visual.value / 100));
     if (visual.compareValue !== undefined) {
-      const secondaryWidth = Math.min(100, Math.max(2, visual.compareValue));
+      const secondaryScale = Math.min(1, Math.max(0.02, visual.compareValue / 100));
       return (
         <div className="space-y-2 pt-1" aria-hidden="true">
           <div>
@@ -55,8 +62,8 @@ export function IndicatorMicroVisual({ visual }: { visual: IndicatorVisual }) {
             ) : null}
             <div className="h-2 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-chart-1 transition-[width] duration-300"
-                style={{ width: `${primaryWidth}%` }}
+                className="h-full w-full origin-left rounded-full bg-chart-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                style={{ transform: `scaleX(${primaryScale})` }}
               />
             </div>
           </div>
@@ -68,8 +75,8 @@ export function IndicatorMicroVisual({ visual }: { visual: IndicatorVisual }) {
             ) : null}
             <div className="h-2 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-chart-2 transition-[width] duration-300"
-                style={{ width: `${secondaryWidth}%` }}
+                className="h-full w-full origin-left rounded-full bg-chart-2 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                style={{ transform: `scaleX(${secondaryScale})` }}
               />
             </div>
           </div>
@@ -81,8 +88,8 @@ export function IndicatorMicroVisual({ visual }: { visual: IndicatorVisual }) {
       <div className="pt-1" aria-hidden="true">
         <div className="h-2 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-chart-1 transition-[width] duration-300"
-            style={{ width: `${primaryWidth}%` }}
+            className="h-full w-full origin-left rounded-full bg-chart-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{ transform: `scaleX(${primaryScale})` }}
           />
         </div>
         {visual.label ? (
@@ -123,12 +130,28 @@ export function IndicatorMicroVisual({ visual }: { visual: IndicatorVisual }) {
   );
 }
 
-export function ValleyHundredSection() {
-  const [lensId, setLensId] = useState(valleyHundredLenses[0].id);
-  const [activeSegment, setActiveSegment] = useState<number | null>(null);
+export interface ValleyHundredSectionProps {
+  lensId?: string;
+  onSelectLens?: (lensId: string) => void;
+}
+
+export function ValleyHundredSection({
+  lensId: controlledLensId,
+  onSelectLens,
+}: ValleyHundredSectionProps = {}) {
+  const [internalLensId, setInternalLensId] = useState(valleyHundredLenses[0].id);
+  const lensId = controlledLensId ?? internalLensId;
+  const [pinnedSegment, setPinnedSegment] = useState<number | null>(null);
+  const [hoveredSegment, setHoveredSegment] = useState<number | null>(null);
+  const activeSegment = hoveredSegment ?? pinnedSegment;
 
   const lens = valleyHundredLenses.find((item) => item.id === lensId) ?? valleyHundredLenses[0];
   const source = statsSources[lens.sourceId];
+
+  useEffect(() => {
+    setPinnedSegment(null);
+    setHoveredSegment(null);
+  }, [lens.id]);
 
   const cells = useMemo(() => {
     const list: {
@@ -156,149 +179,177 @@ export function ValleyHundredSection() {
       aria-labelledby="hundred-heading"
       className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-14 sm:px-6"
     >
-      <SectionHeading
-        id="hundred-heading"
-        title="If Kashmir Valley were 100…"
-        description="Large totals are easier to picture on a human scale. Each square below stands for 1 out of 100 homes, adult workers, or local small businesses."
-      />
+      <Reveal>
+        <SectionHeading
+          id="hundred-heading"
+          title="If Kashmir Valley were 100…"
+          description="Large totals are easier to picture on a human scale. Each square below stands for 1 out of 100 homes, adult workers, or local small businesses."
+        />
 
-      <div className="mt-5 rounded-xl border border-border bg-card p-5 shadow-[var(--surface-shadow)] sm:p-6">
-        <div
-          role="group"
-          aria-label="Choose a 100-unit lens"
-          className="flex flex-wrap gap-2 border-b border-border pb-4"
-        >
-          {valleyHundredLenses.map((item) => {
-            const isSelected = item.id === lens.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => {
-                  setLensId(item.id);
-                  setActiveSegment(null);
-                }}
-                className={cn(
-                  "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isSelected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground",
-                )}
-              >
-                {item.tabLabel}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 grid items-center gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-10">
-          <div className="mx-auto w-full max-w-[310px]">
-            <div
-              aria-hidden="true"
-              className="grid aspect-square grid-cols-10 gap-1.5 rounded-xl border border-border bg-muted/30 p-3 sm:gap-2 sm:p-3.5"
-            >
-              {cells.map((cell) => {
-                const isDimmed = activeSegment !== null && activeSegment !== cell.segmentIndex;
-                return (
-                  <span
-                    key={`${lens.id}-${cell.index}`}
-                    title={cell.label}
-                    className={cn(
-                      "rounded-[4px] transition-opacity duration-150",
-                      toneBgClass[cell.tone],
-                      isDimmed ? "opacity-20" : "opacity-100",
-                    )}
-                  />
-                );
-              })}
-            </div>
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              10 × 10 grid = 100 units (tap a group to highlight)
-            </p>
+        <div className="mt-5 rounded-2xl border border-border bg-card p-5 sm:p-6">
+          <div
+            role="group"
+            aria-label="Choose a 100-unit lens"
+            className="flex flex-wrap gap-2 border-b border-border pb-4"
+          >
+            {valleyHundredLenses.map((item) => {
+              const isSelected = item.id === lens.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    if (onSelectLens) {
+                      onSelectLens(item.id);
+                    } else {
+                      setInternalLensId(item.id);
+                    }
+                    setPinnedSegment(null);
+                    setHoveredSegment(null);
+                  }}
+                  className={cn(
+                    "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    isSelected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground",
+                  )}
+                >
+                  {item.tabLabel}
+                </button>
+              );
+            })}
           </div>
 
-          <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-primary">
-                Kashmir Valley
-              </span>
-              <span className="font-medium tabular-nums text-muted-foreground">
-                {lens.period} · {source.shortTitle}
-              </span>
-            </div>
-            <h3 className="mt-2 font-serif text-2xl text-foreground sm:text-3xl">{lens.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{lens.subtitle}</p>
-
-            <ul className="mt-4 space-y-2">
-              {lens.segments.map((segment, index) => {
-                const isHighlighted = activeSegment === index;
-                return (
-                  <li key={segment.label}>
-                    <button
-                      type="button"
-                      aria-pressed={isHighlighted}
-                      onClick={() =>
-                        setActiveSegment((current) => (current === index ? null : index))
-                      }
-                      onMouseEnter={() => setActiveSegment(index)}
-                      onMouseLeave={() => setActiveSegment(null)}
+          <div className="mt-6 grid items-center gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-10">
+            <div className="mx-auto w-full max-w-[310px]">
+              <div
+                aria-hidden="true"
+                className="grid aspect-square grid-cols-10 gap-1.5 rounded-xl border border-border bg-muted/30 p-3 sm:gap-2 sm:p-3.5"
+              >
+                {cells.map((cell) => {
+                  const isDimmed = activeSegment !== null && activeSegment !== cell.segmentIndex;
+                  return (
+                    <span
+                      key={`${lens.id}-${cell.index}`}
+                      title={cell.label}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        isHighlighted
-                          ? "border-primary bg-accent/60"
-                          : "border-border bg-background hover:bg-muted/50",
+                        "block transition-opacity duration-150",
+                        isDimmed ? "opacity-20" : "opacity-100",
                       )}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className={cn("size-3 shrink-0 rounded-sm", toneBgClass[segment.tone])}
-                          aria-hidden="true"
-                        />
-                        <span className="text-sm font-semibold text-foreground">
-                          {segment.label}
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-right tabular-nums">
-                        <span className="font-serif text-lg font-semibold text-foreground">
-                          {segment.dots}
-                        </span>
-                        <span className="text-xs text-muted-foreground"> / 100 </span>
-                        <span className="ml-1 text-xs text-muted-foreground">
-                          ({segment.exactPercent.toFixed(2)}%)
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                      <span
+                        className={cn(
+                          "waffle-cell-in block size-full rounded-[4px]",
+                          toneBgClass[cell.tone],
+                        )}
+                        style={{
+                          animationDelay: `${((cell.index % 10) + Math.floor(cell.index / 10)) * 12}ms`,
+                        }}
+                      />
+                    </span>
+                  );
+                })}
+              </div>
+              <p aria-live="polite" className="mt-2 text-center text-xs text-muted-foreground">
+                {pinnedSegment !== null ? (
+                  <>
+                    Pinned:{" "}
+                    <span className="font-semibold text-foreground">
+                      {lens.segments[pinnedSegment]?.label}
+                    </span>{" "}
+                    (tap again to clear)
+                  </>
+                ) : (
+                  "10 × 10 grid = 100 units (tap a group to pin)"
+                )}
+              </p>
+            </div>
 
-            <p className="mt-4 rounded-lg border border-border bg-muted/30 p-3.5 text-sm leading-relaxed text-muted-foreground">
-              {lens.takeaway}{" "}
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                {source.shortTitle}
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-            </p>
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-primary">
+                  Kashmir Valley
+                </span>
+                <span className="font-medium tabular-nums text-muted-foreground">
+                  {lens.period} · {source.shortTitle}
+                </span>
+              </div>
+              <h3 className="mt-2 font-serif text-2xl text-foreground sm:text-3xl">{lens.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{lens.subtitle}</p>
+
+              <ul className="mt-4 space-y-2">
+                {lens.segments.map((segment, index) => {
+                  const isPinned = pinnedSegment === index;
+                  const isHighlighted = activeSegment === index;
+                  return (
+                    <li key={segment.label}>
+                      <button
+                        type="button"
+                        aria-pressed={isPinned}
+                        onClick={() =>
+                          setPinnedSegment((current) => (current === index ? null : index))
+                        }
+                        onMouseEnter={() => setHoveredSegment(index)}
+                        onMouseLeave={() => setHoveredSegment(null)}
+                        className={cn(
+                          "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          isHighlighted
+                            ? "border-primary bg-accent/60"
+                            : isPinned
+                              ? "border-primary/50 bg-accent/30"
+                              : "border-border bg-background hover:bg-muted/50",
+                        )}
+                      >
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={cn("size-3 shrink-0 rounded-sm", toneBgClass[segment.tone])}
+                            aria-hidden="true"
+                          />
+                          <span className="text-sm font-semibold text-foreground">
+                            {segment.label}
+                          </span>
+                          {isPinned ? (
+                            <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                              Pinned
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="shrink-0 text-right tabular-nums">
+                          <span className="font-serif text-lg font-semibold text-foreground">
+                            {segment.dots}
+                          </span>
+                          <span className="text-xs text-muted-foreground"> / 100 </span>
+                          <span className="ml-1 text-xs text-muted-foreground">
+                            ({segment.exactPercent.toFixed(2)}%)
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="mt-4 rounded-lg border border-border bg-muted/30 p-3.5 text-sm leading-relaxed text-muted-foreground">
+                {lens.takeaway}{" "}
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {source.shortTitle}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
-
-const districtRankChartConfig = {
-  value: {
-    label: "Selected metric",
-    color: "var(--chart-2)",
-  },
-} satisfies ChartConfig;
 
 type TableSortField =
   | "population"
@@ -308,6 +359,27 @@ type TableSortField =
   | "establishments"
   | "workers"
   | "name";
+
+function formatComparisonDifference(
+  row: { a: number; b: number; kind: "count" | "rate" },
+  nameA: string,
+  nameB: string,
+): string {
+  if (Math.abs(row.a - row.b) < 0.005) {
+    return "Same value";
+  }
+  const leader = row.a > row.b ? nameA : nameB;
+  const high = Math.max(row.a, row.b);
+  const low = Math.min(row.a, row.b);
+  if (row.kind === "rate") {
+    return `${leader} +${(high - low).toFixed(1)} pts`;
+  }
+  const diffLabel = formatCount(Math.round(high - low));
+  if (low > 0 && high / low >= 1.25) {
+    return `${leader} +${diffLabel} (${(high / low).toFixed(1)}×)`;
+  }
+  return `${leader} +${diffLabel}`;
+}
 
 export interface DistrictExplorerTabsProps {
   view: DistrictExplorerView;
@@ -319,6 +391,9 @@ export interface DistrictExplorerTabsProps {
   metric: MapMetric;
   onSelectMetric: (metric: MapMetric) => void;
   onDownloadCsv: () => void;
+  chartMode?: "metric" | "literacyGap";
+  onChangeChartMode?: (mode: "metric" | "literacyGap") => void;
+  onSwapDistricts?: () => void;
 }
 
 export function DistrictExplorerTabs({
@@ -331,16 +406,46 @@ export function DistrictExplorerTabs({
   metric,
   onSelectMetric,
   onDownloadCsv,
+  chartMode: controlledChartMode,
+  onChangeChartMode,
+  onSwapDistricts,
 }: DistrictExplorerTabsProps) {
-  const [chartMode, setChartMode] = useState<"metric" | "literacyGap">("metric");
+  const [internalChartMode, setInternalChartMode] = useState<"metric" | "literacyGap">("metric");
+  const chartMode = controlledChartMode ?? internalChartMode;
+  const prevMetricRef = useRef(metric);
   const [sortField, setSortField] = useState<TableSortField>("population");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
+  const [csvDownloaded, setCsvDownloaded] = useState(false);
+  const csvTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (metric !== "districts") {
-      setChartMode("metric");
+    if (prevMetricRef.current !== metric) {
+      prevMetricRef.current = metric;
+      if (metric !== "districts" && controlledChartMode === undefined) {
+        setInternalChartMode("metric");
+      }
     }
-  }, [metric]);
+  }, [metric, controlledChartMode]);
+
+  useEffect(() => {
+    return () => {
+      if (csvTimerRef.current !== null) {
+        window.clearTimeout(csvTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleDownloadCsv = () => {
+    onDownloadCsv();
+    setCsvDownloaded(true);
+    if (csvTimerRef.current !== null) {
+      window.clearTimeout(csvTimerRef.current);
+    }
+    csvTimerRef.current = window.setTimeout(() => {
+      setCsvDownloaded(false);
+      csvTimerRef.current = null;
+    }, 2000);
+  };
 
   const effectiveChartMetric: Exclude<MapMetric, "districts"> =
     metric === "districts" ? "establishments" : metric;
@@ -386,6 +491,7 @@ export function DistrictExplorerTabs({
       {
         label: "Population",
         period: "Census 2011",
+        kind: "count" as const,
         a: districtA.population,
         b: districtB.population,
         format: formatCount,
@@ -395,6 +501,7 @@ export function DistrictExplorerTabs({
       {
         label: "Overall literacy (age 7+)",
         period: "Census 2011",
+        kind: "rate" as const,
         a: getLiteracyRate(districtA),
         b: getLiteracyRate(districtB),
         format: formatRate,
@@ -404,6 +511,7 @@ export function DistrictExplorerTabs({
       {
         label: "Female literacy (age 7+)",
         period: "Census 2011",
+        kind: "rate" as const,
         a: getFemaleLiteracyRate(districtA),
         b: getFemaleLiteracyRate(districtB),
         format: formatRate,
@@ -413,6 +521,7 @@ export function DistrictExplorerTabs({
       {
         label: "Local unincorporated businesses",
         period: "ASUSE 2025",
+        kind: "count" as const,
         a: districtA.establishments,
         b: districtB.establishments,
         format: formatCount,
@@ -422,6 +531,7 @@ export function DistrictExplorerTabs({
       {
         label: "Hand-embroidery workshops",
         period: "ASUSE 2025",
+        kind: "count" as const,
         a: districtA.handEmbroideryEstablishments,
         b: districtB.handEmbroideryEstablishments,
         format: formatCount,
@@ -431,10 +541,14 @@ export function DistrictExplorerTabs({
       {
         label: "Women’s share of business workers",
         period: "ASUSE 2025",
+        kind: "rate" as const,
         a: getFemaleWorkerShare(districtA),
         b: getFemaleWorkerShare(districtB),
         format: formatRate,
-        max: 50,
+        max: Math.max(
+          50,
+          Math.ceil(Math.max(...districtStats.map((d) => getFemaleWorkerShare(d))) / 10) * 10,
+        ),
         valleyText: `Valley share: ${formatRate(valleySummary.femaleWorkerShare)}`,
       },
     ],
@@ -487,6 +601,17 @@ export function DistrictExplorerTabs({
     return sortDir === "asc" ? "ascending" : "descending";
   };
 
+  const renderSortIcon = (field: TableSortField) => {
+    if (sortField !== field) {
+      return <ArrowUpDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />;
+    }
+    return sortDir === "asc" ? (
+      <ArrowUp className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+    ) : (
+      <ArrowDown className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+    );
+  };
+
   const numericMetrics = mapMetrics.filter(
     (
       item,
@@ -499,643 +624,698 @@ export function DistrictExplorerTabs({
   );
 
   const rankSelectValue = chartMode === "literacyGap" ? "literacyGap" : effectiveChartMetric;
+  const rankScaleMax = isRateMetric(effectiveChartMetric)
+    ? 100
+    : Math.max(...rankedDistricts.map((entry) => entry.value), 1);
 
   return (
     <section
       aria-labelledby="district-explorer-heading"
       className="mx-auto max-w-6xl px-4 pb-14 sm:px-6"
     >
-      <div className="rounded-xl border border-border bg-card p-5 shadow-[var(--surface-shadow)] sm:p-6">
-        <Tabs
-          value={view}
-          onValueChange={(next) => onChangeView(next as DistrictExplorerView)}
-          className="w-full"
-        >
-          <div className="flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h3 id="district-explorer-heading" className="font-serif text-2xl text-foreground">
-                Compare the ten districts
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Rank all ten districts visually, compare any two side by side, or download the CSV.
-              </p>
+      <Reveal>
+        <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+          <Tabs
+            value={view}
+            onValueChange={(next) => onChangeView(next as DistrictExplorerView)}
+            className="w-full"
+          >
+            <div className="flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h3 id="district-explorer-heading" className="font-serif text-2xl text-foreground">
+                  Compare the ten districts
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Rank all ten districts visually, compare any two side by side, or download the
+                  CSV.
+                </p>
+              </div>
+              <TabsList className="grid h-auto w-full grid-cols-3 gap-1 p-1 sm:inline-flex sm:w-auto">
+                <TabsTrigger value="chart" className="min-h-9 px-3 py-1.5 text-xs sm:text-sm">
+                  Visual ranking
+                </TabsTrigger>
+                <TabsTrigger value="compare" className="min-h-9 px-3 py-1.5 text-xs sm:text-sm">
+                  Compare 2
+                </TabsTrigger>
+                <TabsTrigger value="table" className="min-h-9 px-3 py-1.5 text-xs sm:text-sm">
+                  Table & CSV
+                </TabsTrigger>
+              </TabsList>
             </div>
-            <TabsList className="grid h-auto w-full grid-cols-3 gap-1 p-1 sm:inline-flex sm:w-auto">
-              <TabsTrigger value="chart" className="min-h-9 px-3 py-1.5 text-xs sm:text-sm">
-                Visual ranking
-              </TabsTrigger>
-              <TabsTrigger value="compare" className="min-h-9 px-3 py-1.5 text-xs sm:text-sm">
-                Compare 2
-              </TabsTrigger>
-              <TabsTrigger value="table" className="min-h-9 px-3 py-1.5 text-xs sm:text-sm">
-                Table & CSV
-              </TabsTrigger>
-            </TabsList>
-          </div>
 
-          <TabsContent value="chart" className="mt-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-muted-foreground">
-                {chartMode === "metric" ? (
-                  <>
-                    Showing{" "}
-                    <span className="font-semibold text-foreground">
-                      {getDistrictMetricUnit(effectiveChartMetric)}
-                    </span>
-                    . Click any bar to select on the map above (
-                    <span className="font-semibold text-primary">{districtA.name}</span>{" "}
-                    highlighted).
-                  </>
-                ) : (
-                  <>
-                    Sorted from smallest to widest gap (Census 2011, age 7+). Click a row to select
-                    on the map above.
-                  </>
-                )}
-              </p>
+            <TabsContent value="chart" className="mt-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-muted-foreground">
+                  {chartMode === "metric" ? (
+                    <>
+                      Showing{" "}
+                      <span className="font-semibold text-foreground">
+                        {getDistrictMetricUnit(effectiveChartMetric)}
+                      </span>
+                      . Click any row to select it on the map above (
+                      <span className="font-semibold text-primary">{districtA.name}</span>{" "}
+                      highlighted).
+                    </>
+                  ) : (
+                    <>
+                      Sorted from smallest to widest gap (Census 2011, age 7+). Click a row to
+                      select on the map above.
+                    </>
+                  )}
+                </p>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <label
-                  htmlFor="district-rank-metric"
-                  className="text-xs font-semibold text-foreground"
+                <div className="flex shrink-0 items-center gap-2">
+                  <label
+                    htmlFor="district-rank-metric"
+                    className="text-xs font-semibold text-foreground"
+                  >
+                    Rank by
+                  </label>
+                  <select
+                    id="district-rank-metric"
+                    value={rankSelectValue}
+                    onChange={(event) => {
+                      const next = event.target.value;
+                      if (next === "literacyGap") {
+                        if (onChangeChartMode) {
+                          onChangeChartMode("literacyGap");
+                        } else {
+                          setInternalChartMode("literacyGap");
+                        }
+                      } else {
+                        if (!onChangeChartMode) {
+                          setInternalChartMode("metric");
+                        }
+                        onSelectMetric(next as MapMetric);
+                      }
+                    }}
+                    className={cn(controlClass, "min-h-9 py-1.5 text-xs font-semibold sm:text-sm")}
+                  >
+                    {numericMetrics.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label} {item.period ? `(${item.period})` : ""}
+                      </option>
+                    ))}
+                    <option value="literacyGap">Male–female literacy gap (2011)</option>
+                  </select>
+                </div>
+              </div>
+
+              {chartMode === "metric" ? (
+                <ol
+                  className="mt-4 space-y-1.5"
+                  aria-label="Ten districts ranked by selected metric"
                 >
-                  Rank by
-                </label>
-                <select
-                  id="district-rank-metric"
-                  value={rankSelectValue}
-                  onChange={(event) => {
-                    const next = event.target.value;
-                    if (next === "literacyGap") {
-                      setChartMode("literacyGap");
+                  {rankedDistricts.map((entry, index) => {
+                    const isSelected = entry.id === selectedId;
+                    const barScale = Math.min(1, Math.max(0.02, entry.value / rankScaleMax));
+                    return (
+                      <li key={entry.id}>
+                        <button
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => onSelectDistrict(entry.id)}
+                          className={cn(
+                            "grid min-h-10 w-full cursor-pointer grid-cols-[1.5rem_4.75rem_minmax(0,1fr)_4.5rem] items-center gap-2 rounded-lg border px-3 py-2.5 text-left transition-[border-color,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[2rem_6.5rem_minmax(0,1fr)_5.5rem] sm:gap-3",
+                            isSelected
+                              ? "border-primary bg-primary/5"
+                              : "border-border/70 bg-background hover:border-border hover:bg-muted/40",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "text-xs font-semibold tabular-nums",
+                              isSelected ? "text-primary" : "text-muted-foreground",
+                            )}
+                          >
+                            #{index + 1}
+                          </span>
+                          <span
+                            className={cn(
+                              "truncate text-xs font-semibold sm:text-sm",
+                              isSelected ? "text-primary" : "text-foreground",
+                            )}
+                          >
+                            {entry.name}
+                          </span>
+                          <span
+                            className="block h-3 overflow-hidden rounded-full bg-muted sm:h-3.5"
+                            aria-hidden="true"
+                          >
+                            <span
+                              className={cn(
+                                "block h-full w-full origin-left rounded-full transition-transform duration-300 ease-out motion-reduce:transition-none",
+                                isSelected ? "bg-chart-1" : "bg-chart-2/85",
+                              )}
+                              style={{ transform: `scaleX(${barScale})` }}
+                            />
+                          </span>
+                          <span className="text-right text-xs font-semibold tabular-nums text-foreground sm:text-sm">
+                            {entry.formatted}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <div className="mt-4">
+                  <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                      <span className="size-2.5 rounded-full bg-chart-1" aria-hidden="true" />
+                      Female literacy
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                      <span className="size-2.5 rounded-full bg-chart-2" aria-hidden="true" />
+                      Male literacy
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {literacyGapDistricts.map((row) => {
+                      const isSelected = row.id === selectedId;
+                      return (
+                        <button
+                          key={row.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => onSelectDistrict(row.id)}
+                          className={cn(
+                            "grid w-full cursor-pointer grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[7rem_minmax(0,1fr)_8.5rem]",
+                            isSelected
+                              ? "border-primary bg-primary/5"
+                              : "border-border/70 bg-background hover:bg-muted/40",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "truncate text-xs font-semibold sm:text-sm",
+                              isSelected ? "text-primary" : "text-foreground",
+                            )}
+                          >
+                            {row.name}
+                          </span>
+                          <span
+                            className="relative block h-3 rounded-full bg-muted"
+                            aria-hidden="true"
+                          >
+                            <span
+                              className="absolute top-1 h-1 rounded-full bg-foreground/35"
+                              style={{
+                                left: `${row.female}%`,
+                                width: `${Math.max(1, row.male - row.female)}%`,
+                              }}
+                            />
+                            <span
+                              className="absolute top-0.5 size-2 -translate-x-1/2 rounded-full bg-chart-1 ring-2 ring-background"
+                              style={{ left: `${row.female}%` }}
+                            />
+                            <span
+                              className="absolute top-0.5 size-2 -translate-x-1/2 rounded-full bg-chart-2 ring-2 ring-background"
+                              style={{ left: `${row.male}%` }}
+                            />
+                          </span>
+                          <span className="text-right text-xs tabular-nums text-muted-foreground">
+                            <span className="font-semibold text-foreground">
+                              {row.gap.toFixed(1)} pts
+                            </span>
+                            <span className="hidden sm:inline">
+                              {" "}
+                              ({row.female.toFixed(0)}–{row.male.toFixed(0)}%)
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+
+            <TabsContent value="compare" className="mt-5">
+              <div className="grid gap-3 rounded-xl border border-border bg-muted/30 p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+                <div>
+                  <label
+                    htmlFor="compare-district-a"
+                    className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary"
+                  >
+                    <span className="size-2.5 rounded-full bg-chart-1" aria-hidden="true" />
+                    District A (selected on map)
+                  </label>
+                  <select
+                    id="compare-district-a"
+                    value={districtA.id}
+                    onChange={(event) => onSelectDistrict(event.target.value)}
+                    className={cn(controlClass, "mt-1.5 w-full font-semibold")}
+                  >
+                    {districtStats.map((district) => (
+                      <option key={district.id} value={district.id}>
+                        {district.id === districtB.id
+                          ? `${district.name} (swap with B)`
+                          : district.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onSwapDistricts) {
+                      onSwapDistricts();
                     } else {
-                      setChartMode("metric");
-                      onSelectMetric(next as MapMetric);
+                      const prevA = districtA.id;
+                      onSelectDistrict(districtB.id);
+                      onSelectCompareDistrict(prevA);
                     }
                   }}
-                  className={cn(controlClass, "min-h-9 py-1.5 text-xs font-semibold sm:text-sm")}
+                  aria-label="Swap compared districts"
+                  className={cn(
+                    controlClass,
+                    "inline-flex cursor-pointer items-center justify-center gap-1.5 font-semibold hover:bg-accent",
+                  )}
                 >
-                  {numericMetrics.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label} {item.period ? `(${item.period})` : ""}
-                    </option>
-                  ))}
-                  <option value="literacyGap">Male–female literacy gap (2011)</option>
-                </select>
-              </div>
-            </div>
+                  <ArrowLeftRight className="size-4" aria-hidden="true" />
+                  <span className="sm:sr-only">Swap</span>
+                </button>
 
-            {chartMode === "metric" ? (
-              <div className="mt-4">
-                <ChartContainer
-                  config={districtRankChartConfig}
-                  className="aspect-auto h-[360px] w-full"
-                >
-                  <BarChart
-                    data={rankedDistricts}
-                    layout="vertical"
-                    margin={{ top: 4, right: 76, left: 4, bottom: 4 }}
+                <div>
+                  <label
+                    htmlFor="compare-district-b"
+                    className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-foreground"
                   >
-                    <CartesianGrid horizontal={false} strokeDasharray="3 3" />
-                    <XAxis
-                      type="number"
-                      hide
-                      domain={isRateMetric(effectiveChartMetric) ? [0, 100] : [0, "dataMax"]}
-                    />
-                    <YAxis
-                      dataKey="name"
-                      type="category"
-                      width={92}
-                      tickLine={false}
-                      axisLine={false}
-                      tick={{ fontSize: 12, fontWeight: 600 }}
-                    />
-                    <ChartTooltip
-                      cursor={{ fill: "var(--muted)", opacity: 0.45 }}
-                      content={({ active, payload }) => {
-                        if (!active || !payload?.length) return null;
-                        const row = payload[0]?.payload as
-                          | { name: string; formatted: string }
-                          | undefined;
-                        if (!row) return null;
-                        return (
-                          <div className="rounded-lg border border-border bg-background px-3 py-2 text-xs shadow-lg">
-                            <p className="font-semibold text-foreground">{row.name}</p>
-                            <p className="mt-1 tabular-nums text-muted-foreground">
-                              <span className="font-semibold text-foreground">{row.formatted}</span>{" "}
-                              {getDistrictMetricUnit(effectiveChartMetric)}
-                            </p>
-                          </div>
-                        );
-                      }}
-                    />
-                    <Bar
-                      dataKey="value"
-                      radius={[0, 6, 6, 0]}
-                      maxBarSize={24}
-                      className="cursor-pointer"
-                      onClick={(barData) => {
-                        const nextId =
-                          (barData as { id?: string; payload?: { id?: string } })?.id ??
-                          (barData as { payload?: { id?: string } })?.payload?.id;
-                        if (nextId) onSelectDistrict(nextId);
-                      }}
-                    >
-                      {rankedDistricts.map((entry) => (
-                        <Cell
-                          key={entry.id}
-                          fill={entry.id === selectedId ? "var(--chart-1)" : "var(--chart-2)"}
-                          fillOpacity={entry.id === selectedId ? 1 : 0.78}
-                        />
-                      ))}
-                      <LabelList
-                        dataKey="formatted"
-                        position="right"
-                        className="fill-foreground text-xs font-semibold tabular-nums"
-                      />
-                    </Bar>
-                  </BarChart>
-                </ChartContainer>
-              </div>
-            ) : (
-              <div className="mt-4">
-                <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                    <span className="size-2.5 rounded-full bg-chart-1" aria-hidden="true" />
-                    Female literacy
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                     <span className="size-2.5 rounded-full bg-chart-2" aria-hidden="true" />
-                    Male literacy
-                  </span>
-                </div>
-                <div className="space-y-1.5">
-                  {literacyGapDistricts.map((row) => {
-                    const isSelected = row.id === selectedId;
-                    return (
-                      <button
-                        key={row.id}
-                        type="button"
-                        onClick={() => onSelectDistrict(row.id)}
-                        className={cn(
-                          "grid w-full cursor-pointer grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[7rem_minmax(0,1fr)_8.5rem]",
-                          isSelected
-                            ? "border-primary bg-primary/5"
-                            : "border-border/70 bg-background hover:bg-muted/40",
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "truncate text-xs font-semibold sm:text-sm",
-                            isSelected ? "text-primary" : "text-foreground",
-                          )}
-                        >
-                          {row.name}
-                        </span>
-                        <span
-                          className="relative block h-3 rounded-full bg-muted"
-                          aria-hidden="true"
-                        >
-                          <span
-                            className="absolute top-1 h-1 rounded-full bg-foreground/35"
-                            style={{
-                              left: `${row.female}%`,
-                              width: `${Math.max(1, row.male - row.female)}%`,
-                            }}
-                          />
-                          <span
-                            className="absolute top-0.5 size-2 -translate-x-1/2 rounded-full bg-chart-1 ring-2 ring-background"
-                            style={{ left: `${row.female}%` }}
-                          />
-                          <span
-                            className="absolute top-0.5 size-2 -translate-x-1/2 rounded-full bg-chart-2 ring-2 ring-background"
-                            style={{ left: `${row.male}%` }}
-                          />
-                        </span>
-                        <span className="text-right text-xs tabular-nums text-muted-foreground">
-                          <span className="font-semibold text-foreground">
-                            {row.gap.toFixed(1)} pts
-                          </span>
-                          <span className="hidden sm:inline">
-                            {" "}
-                            ({row.female.toFixed(0)}–{row.male.toFixed(0)}%)
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="compare" className="mt-5">
-            <div className="grid gap-3 rounded-xl border border-border bg-muted/30 p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-              <div>
-                <label
-                  htmlFor="compare-district-a"
-                  className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary"
-                >
-                  <span className="size-2.5 rounded-full bg-chart-1" aria-hidden="true" />
-                  District A (selected on map)
-                </label>
-                <select
-                  id="compare-district-a"
-                  value={districtA.id}
-                  onChange={(event) => onSelectDistrict(event.target.value)}
-                  className={cn(controlClass, "mt-1.5 w-full font-semibold")}
-                >
-                  {districtStats.map((district) => (
-                    <option key={district.id} value={district.id}>
-                      {district.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const prevA = districtA.id;
-                  onSelectDistrict(districtB.id);
-                  onSelectCompareDistrict(prevA);
-                }}
-                aria-label="Swap compared districts"
-                className={cn(
-                  controlClass,
-                  "inline-flex cursor-pointer items-center justify-center gap-1.5 font-semibold hover:bg-accent",
-                )}
-              >
-                <ArrowLeftRight className="size-4" aria-hidden="true" />
-                <span className="sm:sr-only">Swap</span>
-              </button>
-
-              <div>
-                <label
-                  htmlFor="compare-district-b"
-                  className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-foreground"
-                >
-                  <span className="size-2.5 rounded-full bg-chart-2" aria-hidden="true" />
-                  District B
-                </label>
-                <select
-                  id="compare-district-b"
-                  value={districtB.id}
-                  onChange={(event) => onSelectCompareDistrict(event.target.value)}
-                  className={cn(controlClass, "mt-1.5 w-full font-semibold")}
-                >
-                  {districtStats.map((district) => (
-                    <option key={district.id} value={district.id}>
-                      {district.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {comparisonRows.map((row) => {
-                const widthA = Math.min(100, Math.max(2, (row.a / row.max) * 100));
-                const widthB = Math.min(100, Math.max(2, (row.b / row.max) * 100));
-                return (
-                  <div
-                    key={row.label}
-                    className="rounded-lg border border-border bg-background p-4"
+                    District B
+                  </label>
+                  <select
+                    id="compare-district-b"
+                    value={districtB.id}
+                    onChange={(event) => onSelectCompareDistrict(event.target.value)}
+                    className={cn(controlClass, "mt-1.5 w-full font-semibold")}
                   >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h4 className="text-sm font-semibold text-foreground">{row.label}</h4>
-                      <span className="text-xs text-muted-foreground">{row.period}</span>
-                    </div>
+                    {districtStats.map((district) => (
+                      <option key={district.id} value={district.id}>
+                        {district.id === districtA.id
+                          ? `${district.name} (swap with A)`
+                          : district.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-                    <div className="mt-3 space-y-2.5">
-                      <div>
-                        <div className="flex items-baseline justify-between text-xs">
-                          <span className="font-medium text-foreground">{districtA.name}</span>
-                          <span className="font-serif text-base font-semibold tabular-nums text-foreground">
-                            {row.format(row.a)}
-                          </span>
-                        </div>
-                        <div
-                          className="mt-1 h-2 overflow-hidden rounded-full bg-muted"
-                          aria-hidden="true"
-                        >
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {comparisonRows.map((row) => {
+                  const scaleA = Math.min(1, Math.max(0.02, row.a / row.max));
+                  const scaleB = Math.min(1, Math.max(0.02, row.b / row.max));
+                  const differenceText = formatComparisonDifference(
+                    row,
+                    districtA.name,
+                    districtB.name,
+                  );
+                  return (
+                    <div
+                      key={row.label}
+                      className="rounded-lg border border-border bg-background p-4"
+                    >
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h4 className="text-sm font-semibold text-foreground">{row.label}</h4>
+                        <span className="text-xs text-muted-foreground">{row.period}</span>
+                      </div>
+
+                      <div className="mt-3 space-y-2.5">
+                        <div>
+                          <div className="flex items-baseline justify-between text-xs">
+                            <span className="font-medium text-foreground">{districtA.name}</span>
+                            <span className="font-serif text-base font-semibold tabular-nums text-foreground">
+                              {row.format(row.a)}
+                            </span>
+                          </div>
                           <div
-                            className="h-full rounded-full bg-chart-1"
-                            style={{ width: `${widthA}%` }}
-                          />
+                            className="mt-1 h-2 overflow-hidden rounded-full bg-muted"
+                            aria-hidden="true"
+                          >
+                            <div
+                              className="h-full w-full origin-left rounded-full bg-chart-1 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                              style={{ transform: `scaleX(${scaleA})` }}
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <div className="flex items-baseline justify-between text-xs">
+                            <span className="font-medium text-foreground">{districtB.name}</span>
+                            <span className="font-serif text-base font-semibold tabular-nums text-foreground">
+                              {row.format(row.b)}
+                            </span>
+                          </div>
+                          <div
+                            className="mt-1 h-2 overflow-hidden rounded-full bg-muted"
+                            aria-hidden="true"
+                          >
+                            <div
+                              className="h-full w-full origin-left rounded-full bg-chart-2 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                              style={{ transform: `scaleX(${scaleB})` }}
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      <div>
-                        <div className="flex items-baseline justify-between text-xs">
-                          <span className="font-medium text-foreground">{districtB.name}</span>
-                          <span className="font-serif text-base font-semibold tabular-nums text-foreground">
-                            {row.format(row.b)}
-                          </span>
-                        </div>
-                        <div
-                          className="mt-1 h-2 overflow-hidden rounded-full bg-muted"
-                          aria-hidden="true"
-                        >
-                          <div
-                            className="h-full rounded-full bg-chart-2"
-                            style={{ width: `${widthB}%` }}
-                          />
-                        </div>
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2 text-xs">
+                        <span className="text-muted-foreground">{row.valleyText}</span>
+                        <span className="font-semibold tabular-nums text-primary">
+                          {differenceText}
+                        </span>
                       </div>
                     </div>
+                  );
+                })}
+              </div>
+            </TabsContent>
 
-                    <p className="mt-2.5 text-xs text-muted-foreground">{row.valleyText}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </TabsContent>
+            <TabsContent value="table" className="mt-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-muted-foreground">
+                  Click any column header to sort, or select a district to highlight it on the map.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleDownloadCsv}
+                  className={cn(
+                    controlClass,
+                    "inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 py-1.5 text-xs font-semibold transition-[border-color,background-color,color,transform] duration-150 hover:bg-accent active:scale-[0.97] motion-reduce:transform-none sm:text-sm",
+                    csvDownloaded && "border-primary/50 text-primary",
+                  )}
+                >
+                  <span
+                    aria-live="polite"
+                    aria-atomic="true"
+                    className="inline-flex items-center gap-2"
+                  >
+                    {csvDownloaded ? (
+                      <>
+                        <Check className="size-4 text-primary" aria-hidden="true" />
+                        <span>CSV downloaded</span>
+                      </>
+                    ) : (
+                      <>
+                        <ArrowDownToLine className="size-4" aria-hidden="true" />
+                        <span>Download CSV</span>
+                      </>
+                    )}
+                  </span>
+                </button>
+              </div>
 
-          <TabsContent value="table" className="mt-5">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-muted-foreground">
-                Click any column header to sort, or click a row to select that district on the map.
-              </p>
-              <button
-                type="button"
-                onClick={onDownloadCsv}
-                className={cn(
-                  controlClass,
-                  "inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 py-1.5 text-xs font-semibold hover:bg-accent sm:text-sm",
-                )}
-              >
-                <ArrowDownToLine className="size-4" aria-hidden="true" />
-                Download CSV
-              </button>
-            </div>
-
-            <div
-              role="region"
-              aria-label="District statistics table; scroll horizontally on small screens"
-              tabIndex={0}
-              className="overflow-x-auto rounded-xl border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <table className="w-full min-w-[780px] text-sm">
-                <caption className="sr-only">
-                  Population and age 7+ literacy from Census 2011 alongside unincorporated
-                  establishments and workers from NSO ASUSE 2025 across the ten Kashmir Valley
-                  districts.
-                </caption>
-                <thead className="border-b border-border bg-muted/50">
-                  <tr>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("name")}
-                      className="sticky left-0 z-10 bg-muted/95 px-4 py-3.5 text-left font-semibold backdrop-blur-xs"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("name")}
-                        className="inline-flex cursor-pointer items-center gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        District
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("population")}
-                      className="px-4 py-3.5 text-right font-semibold"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("population")}
-                        className="inline-flex cursor-pointer items-center justify-end gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Population, 2011
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("literacy")}
-                      className="px-4 py-3.5 text-right font-semibold"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("literacy")}
-                        className="inline-flex cursor-pointer items-center justify-end gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Literacy, 7+ (2011)
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("maleLiteracy")}
-                      className="px-4 py-3.5 text-right font-semibold"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("maleLiteracy")}
-                        className="inline-flex cursor-pointer items-center justify-end gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Male, 7+
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("femaleLiteracy")}
-                      className="px-4 py-3.5 text-right font-semibold"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("femaleLiteracy")}
-                        className="inline-flex cursor-pointer items-center justify-end gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Female, 7+
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("establishments")}
-                      className="px-4 py-3.5 text-right font-semibold"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("establishments")}
-                        className="inline-flex cursor-pointer items-center justify-end gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Businesses, 2025
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                    <th
-                      scope="col"
-                      aria-sort={getAriaSort("workers")}
-                      className="px-4 py-3.5 text-right font-semibold"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort("workers")}
-                        className="inline-flex cursor-pointer items-center justify-end gap-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Workers, 2025
-                        <ArrowUpDown
-                          className="size-3.5 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {sortedDistricts.map((district) => {
-                    const isSelected = district.id === selectedId;
-                    const literacy = getLiteracyRate(district);
-                    return (
-                      <tr
-                        key={district.id}
-                        onClick={() => onSelectDistrict(district.id)}
-                        className={cn(
-                          "cursor-pointer transition-colors hover:bg-muted/40",
-                          isSelected && "bg-primary/5",
-                        )}
-                      >
+              <div className="relative overflow-hidden rounded-xl border border-border bg-card">
+                <div
+                  role="region"
+                  aria-label="District statistics table; scroll horizontally on small screens"
+                  tabIndex={0}
+                  className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <table className="w-full min-w-[780px] text-sm">
+                    <caption className="sr-only">
+                      Population and age 7+ literacy from Census 2011 alongside unincorporated
+                      establishments and workers from NSO ASUSE 2025 across the ten Kashmir Valley
+                      districts.
+                    </caption>
+                    <thead className="border-b border-border bg-muted/50">
+                      <tr>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("name")}
+                          className="sticky left-0 z-10 border-r border-border/60 bg-muted px-4 py-3.5 text-left font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("name")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "name" && "text-primary",
+                            )}
+                          >
+                            District
+                            {renderSortIcon("name")}
+                          </button>
+                        </th>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("population")}
+                          className="px-4 py-3.5 text-right font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("population")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "population" && "text-primary",
+                            )}
+                          >
+                            Population, 2011
+                            {renderSortIcon("population")}
+                          </button>
+                        </th>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("literacy")}
+                          className="px-4 py-3.5 text-right font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("literacy")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "literacy" && "text-primary",
+                            )}
+                          >
+                            Literacy, 7+ (2011)
+                            {renderSortIcon("literacy")}
+                          </button>
+                        </th>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("maleLiteracy")}
+                          className="px-4 py-3.5 text-right font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("maleLiteracy")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "maleLiteracy" && "text-primary",
+                            )}
+                          >
+                            Male, 7+
+                            {renderSortIcon("maleLiteracy")}
+                          </button>
+                        </th>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("femaleLiteracy")}
+                          className="px-4 py-3.5 text-right font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("femaleLiteracy")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "femaleLiteracy" && "text-primary",
+                            )}
+                          >
+                            Female, 7+
+                            {renderSortIcon("femaleLiteracy")}
+                          </button>
+                        </th>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("establishments")}
+                          className="px-4 py-3.5 text-right font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("establishments")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "establishments" && "text-primary",
+                            )}
+                          >
+                            Businesses, 2025
+                            {renderSortIcon("establishments")}
+                          </button>
+                        </th>
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("workers")}
+                          className="px-4 py-3.5 text-right font-semibold"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleSort("workers")}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sortField === "workers" && "text-primary",
+                            )}
+                          >
+                            Workers, 2025
+                            {renderSortIcon("workers")}
+                          </button>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {sortedDistricts.map((district) => {
+                        const isSelected = district.id === selectedId;
+                        const literacy = getLiteracyRate(district);
+                        return (
+                          <tr
+                            key={district.id}
+                            onClick={() => onSelectDistrict(district.id)}
+                            className={cn(
+                              "cursor-pointer transition-colors hover:bg-muted/40",
+                              isSelected && "bg-primary/5",
+                            )}
+                          >
+                            <th
+                              scope="row"
+                              className={cn(
+                                "sticky left-0 z-10 border-r border-border/60 px-2 py-1.5 text-left font-semibold",
+                                isSelected ? "bg-accent text-primary" : "bg-card text-foreground",
+                              )}
+                            >
+                              <button
+                                type="button"
+                                aria-pressed={isSelected}
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  onSelectDistrict(district.id);
+                                }}
+                                className={cn(
+                                  "inline-flex min-h-9 w-full cursor-pointer items-center rounded-md px-2 py-1.5 text-left font-semibold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  isSelected ? "text-primary" : "text-foreground",
+                                )}
+                              >
+                                {district.name}
+                              </button>
+                            </th>
+                            <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
+                              <div>{formatCount(district.population)}</div>
+                              <div
+                                className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded-full bg-muted"
+                                aria-hidden="true"
+                              >
+                                <div
+                                  className="h-full w-full origin-left rounded-full bg-chart-1/75 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                                  style={{
+                                    transform: `scaleX(${Math.min(1, Math.max(0.02, district.population / maxPopulation))})`,
+                                  }}
+                                />
+                              </div>
+                            </td>
+                            <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
+                              <div>{formatRate(literacy)}</div>
+                              <div
+                                className="ml-auto mt-1 h-1 w-16 overflow-hidden rounded-full bg-muted"
+                                aria-hidden="true"
+                              >
+                                <div
+                                  className="h-full w-full origin-left rounded-full bg-chart-2/80 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                                  style={{
+                                    transform: `scaleX(${Math.min(1, Math.max(0.02, literacy / 100))})`,
+                                  }}
+                                />
+                              </div>
+                            </td>
+                            <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
+                              {formatRate(getMaleLiteracyRate(district))}
+                            </td>
+                            <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
+                              {formatRate(getFemaleLiteracyRate(district))}
+                            </td>
+                            <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
+                              <div>{formatCount(district.establishments)}</div>
+                              <div
+                                className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded-full bg-muted"
+                                aria-hidden="true"
+                              >
+                                <div
+                                  className="h-full w-full origin-left rounded-full bg-chart-1/75 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                                  style={{
+                                    transform: `scaleX(${Math.min(1, Math.max(0.02, district.establishments / maxBusinesses))})`,
+                                  }}
+                                />
+                              </div>
+                            </td>
+                            <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
+                              {formatCount(district.establishmentWorkers)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                    <tfoot className="border-t-2 border-border bg-muted/40">
+                      <tr>
                         <th
                           scope="row"
-                          className={cn(
-                            "sticky left-0 z-10 px-4 py-3.5 text-left font-semibold",
-                            isSelected ? "bg-accent text-primary" : "bg-card text-foreground",
-                          )}
+                          className="sticky left-0 z-10 border-r border-border/60 bg-muted px-4 py-4 text-left font-semibold"
                         >
-                          {district.name}
+                          Kashmir Valley
                         </th>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
-                          <div>{formatCount(district.population)}</div>
-                          <div
-                            className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded-full bg-muted"
-                            aria-hidden="true"
-                          >
-                            <div
-                              className="h-full rounded-full bg-chart-1/75"
-                              style={{
-                                width: `${(district.population / maxPopulation) * 100}%`,
-                              }}
-                            />
-                          </div>
+                        <td className="px-4 py-4 text-right font-semibold tabular-nums">
+                          {formatCount(valleySummary.population)}
                         </td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
-                          <div>{formatRate(literacy)}</div>
-                          <div
-                            className="ml-auto mt-1 h-1 w-16 overflow-hidden rounded-full bg-muted"
-                            aria-hidden="true"
-                          >
-                            <div
-                              className="h-full rounded-full bg-chart-2/80"
-                              style={{ width: `${literacy}%` }}
-                            />
-                          </div>
+                        <td className="px-4 py-4 text-right font-semibold tabular-nums">
+                          {formatRate(valleySummary.literacy)}
                         </td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
-                          {formatRate(getMaleLiteracyRate(district))}
+                        <td className="px-4 py-4 text-right font-semibold tabular-nums">
+                          {formatRate(valleySummary.maleLiteracy)}
                         </td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
-                          {formatRate(getFemaleLiteracyRate(district))}
+                        <td className="px-4 py-4 text-right font-semibold tabular-nums">
+                          {formatRate(valleySummary.femaleLiteracy)}
                         </td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
-                          <div>{formatCount(district.establishments)}</div>
-                          <div
-                            className="ml-auto mt-1 h-1 w-20 overflow-hidden rounded-full bg-muted"
-                            aria-hidden="true"
-                          >
-                            <div
-                              className="h-full rounded-full bg-chart-1/75"
-                              style={{
-                                width: `${(district.establishments / maxBusinesses) * 100}%`,
-                              }}
-                            />
-                          </div>
+                        <td className="px-4 py-4 text-right font-semibold tabular-nums">
+                          {formatCount(valleySummary.establishments)}
                         </td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
-                          {formatCount(district.establishmentWorkers)}
+                        <td className="px-4 py-4 text-right font-semibold tabular-nums">
+                          {formatCount(valleySummary.establishmentWorkers)}
                         </td>
                       </tr>
-                    );
-                  })}
-                </tbody>
-                <tfoot className="border-t-2 border-border bg-muted/40">
-                  <tr>
-                    <th
-                      scope="row"
-                      className="sticky left-0 z-10 bg-muted px-4 py-4 text-left font-semibold"
-                    >
-                      Kashmir Valley
-                    </th>
-                    <td className="px-4 py-4 text-right font-semibold tabular-nums">
-                      {formatCount(valleySummary.population)}
-                    </td>
-                    <td className="px-4 py-4 text-right font-semibold tabular-nums">
-                      {formatRate(valleySummary.literacy)}
-                    </td>
-                    <td className="px-4 py-4 text-right font-semibold tabular-nums">
-                      {formatRate(valleySummary.maleLiteracy)}
-                    </td>
-                    <td className="px-4 py-4 text-right font-semibold tabular-nums">
-                      {formatRate(valleySummary.femaleLiteracy)}
-                    </td>
-                    <td className="px-4 py-4 text-right font-semibold tabular-nums">
-                      {formatCount(valleySummary.establishments)}
-                    </td>
-                    <td className="px-4 py-4 text-right font-semibold tabular-nums">
-                      {formatCount(valleySummary.establishmentWorkers)}
-                    </td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
+                    </tfoot>
+                  </table>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-card to-transparent lg:hidden"
+                />
+              </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-              The Kashmir Valley row always covers all ten districts: literacy uses combined counts
-              aged 7+ rather than averaging district rates, and 2025 business figures sum weighted
-              estimates across all ten districts.{" "}
-              <a
-                href={statsSources.census.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                Census 2011
-              </a>{" "}
-              <span aria-hidden="true">·</span>{" "}
-              <a
-                href={statsSources.asuse.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                NSO ASUSE 2025
-              </a>
-            </p>
-          </TabsContent>
-        </Tabs>
-      </div>
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                The Kashmir Valley row always covers all ten districts: literacy uses combined
+                counts aged 7+ rather than averaging district rates, and 2025 business figures sum
+                weighted estimates across all ten districts.{" "}
+                <a
+                  href={statsSources.census.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Census 2011
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>{" "}
+                <span aria-hidden="true">·</span>{" "}
+                <a
+                  href={statsSources.asuse.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  NSO ASUSE 2025
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </Reveal>
     </section>
   );
 }

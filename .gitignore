@@ -30,3 +30,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent skills & design-session state
+.agents/skills/
+.agent/skills/
+.impeccable/
+.taste-skill/
+skills-lock.json
