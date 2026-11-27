@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,6 +8,7 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
 
 # Kashmiri.dev — Agent Guide
@@ -45,21 +47,22 @@
 
 TanStack Start uses file-based routing in `src/routes/` (see `src/routes/README.md`).
 
-| URL | Route File(s) | Data / Components | Purpose |
-| :--- | :--- | :--- | :--- |
-| `/` | `src/routes/index.tsx` | `SiteLayout` | Hero and 7-path learning index (3 primary + 4 secondary). |
-| `/history` | `src/routes/history.tsx` | `src/data/history.ts` | Neolithic-to-1947 timeline with evidence badges, detail modals, and myth checks. |
-| `/language` | `src/routes/language.tsx` (layout), `src/routes/language.index.tsx` | `src/data/language.ts` | Koshur scripts (Perso-Arabic, Devanagari, Sharada), searchable vocabulary, loanword badges, and common phrases. |
-| `/language/numbers` | `src/routes/language.numbers.tsx` | `src/data/numbers.ts` | Koshur counting 1–50 in Roman transliteration, grouped by tens. |
-| `/people` | `src/routes/people.tsx` | `src/data/people.ts` | Profiles of Kashmiri poets/mystics (modal view) and traditional crafts. |
-| `/stats` | `src/routes/stats.tsx` | `src/data/stats.ts`, `src/components/DistrictMap.tsx`, `src/data/district-map.ts` | 7-topic / area-filtered figures (Census 2011, J&K publications, and 2023–25 NSO surveys), interactive 10-district SVG map, district comparison table, and CSV export. |
-| `/civic-guide` | `src/routes/civic-guide.tsx` | `src/data/civic.ts` | Plain-language explainers (RTI, consumer rights, cybercrime `1930`/portal, verifying news) with review dates. |
-| `/learn-ai` | `src/routes/learn-ai.tsx` | `src/data/ai.ts` | One-click copyable study/coding/CV prompt recipes, free AI tools, and hallucination/deepfake safety tips. |
-| `/watch-listen` | `src/routes/watch-listen.tsx` | `src/data/media.ts` | Curated podcasts, channels, and audio archives. |
-| `/about` | `src/routes/about.tsx` | — | Editorial methodology, sourcing standards, and corrections contact (`hello@kashmiri.dev`). |
-| `/sitemap.xml` | `src/routes/sitemap[.]xml.ts` + `public/sitemap.xml` | — | Dynamic SSR XML sitemap and matching static XML sitemap. |
+| URL                 | Route File(s)                                                       | Data / Components                                                                 | Purpose                                                                                                                                                               |
+| :------------------ | :------------------------------------------------------------------ | :-------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                 | `src/routes/index.tsx`                                              | `SiteLayout`                                                                      | Hero and 7-path learning index (3 primary + 4 secondary).                                                                                                             |
+| `/history`          | `src/routes/history.tsx`                                            | `src/data/history.ts`                                                             | Neolithic-to-1947 timeline with evidence badges, detail modals, and myth checks.                                                                                      |
+| `/language`         | `src/routes/language.tsx` (layout), `src/routes/language.index.tsx` | `src/data/language.ts`                                                            | Koshur scripts (Perso-Arabic, Devanagari, Sharada), searchable vocabulary, loanword badges, and common phrases.                                                       |
+| `/language/numbers` | `src/routes/language.numbers.tsx`                                   | `src/data/numbers.ts`                                                             | Koshur counting 1–50 in Roman transliteration, grouped by tens.                                                                                                       |
+| `/people`           | `src/routes/people.tsx`                                             | `src/data/people.ts`                                                              | Profiles of Kashmiri poets/mystics (modal view) and traditional crafts.                                                                                               |
+| `/stats`            | `src/routes/stats.tsx`                                              | `src/data/stats.ts`, `src/components/DistrictMap.tsx`, `src/data/district-map.ts` | 7-topic / area-filtered figures (Census 2011, J&K publications, and 2023–25 NSO surveys), interactive 10-district SVG map, district comparison table, and CSV export. |
+| `/civic-guide`      | `src/routes/civic-guide.tsx`                                        | `src/data/civic.ts`                                                               | Plain-language explainers (RTI, consumer rights, cybercrime `1930`/portal, verifying news) with review dates.                                                         |
+| `/learn-ai`         | `src/routes/learn-ai.tsx`                                           | `src/data/ai.ts`                                                                  | One-click copyable study/coding/CV prompt recipes, free AI tools, and hallucination/deepfake safety tips.                                                             |
+| `/videos`           | `src/routes/videos.tsx`                                             | `src/data/videos.ts`, `public/videos/`                                            | Downloadable sourced awareness & motion reels (e.g., Sheshnag Lake, stats, scripts); `/watch-listen` redirects `301` here.                                            |
+| `/about`            | `src/routes/about.tsx`                                              | —                                                                                 | Editorial methodology, sourcing standards, and corrections contact (`hello@kashmiri.dev`).                                                                            |
+| `/sitemap.xml`      | `src/routes/sitemap[.]xml.ts` + `public/sitemap.xml`                | —                                                                                 | Dynamic SSR XML sitemap and matching static XML sitemap.                                                                                                              |
 
 ### Routing Conventions
+
 - **Never** create `src/pages/`, `app/layout.tsx`, or `src/routes/_app/index.tsx` (Next.js/Remix patterns).
 - Parent routes with child routes (e.g., `language.tsx` + `language.index.tsx` + `language.numbers.tsx`) act as layouts and **must** render `<Outlet />`; place the index view in `*.index.tsx`.
 - `src/routeTree.gen.ts` is auto-generated — **do not edit it by hand**.

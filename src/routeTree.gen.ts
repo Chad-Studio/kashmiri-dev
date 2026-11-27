@@ -18,6 +18,7 @@ import { Route as LearnAiRouteImport } from './routes/learn-ai'
 import { Route as PeopleRouteImport } from './routes/people'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatsRouteImport } from './routes/stats'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as WatchListenRouteImport } from './routes/watch-listen'
 import { Route as LanguageIndexRouteImport } from './routes/language.index'
 import { Route as LanguageNumbersRouteImport } from './routes/language.numbers'
@@ -67,6 +68,11 @@ const StatsRoute = StatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WatchListenRoute = WatchListenRouteImport.update({
   id: '/watch-listen',
   path: '/watch-listen',
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/people': typeof PeopleRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
+  '/videos': typeof VideosRoute
   '/watch-listen': typeof WatchListenRoute
   '/language/numbers': typeof LanguageNumbersRoute
   '/language/': typeof LanguageIndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/people': typeof PeopleRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
+  '/videos': typeof VideosRoute
   '/watch-listen': typeof WatchListenRoute
   '/language/numbers': typeof LanguageNumbersRoute
   '/language': typeof LanguageIndexRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/people': typeof PeopleRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
+  '/videos': typeof VideosRoute
   '/watch-listen': typeof WatchListenRoute
   '/language/numbers': typeof LanguageNumbersRoute
   '/language/': typeof LanguageIndexRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/people'
     | '/sitemap.xml'
     | '/stats'
+    | '/videos'
     | '/watch-listen'
     | '/language/numbers'
     | '/language/'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/people'
     | '/sitemap.xml'
     | '/stats'
+    | '/videos'
     | '/watch-listen'
     | '/language/numbers'
     | '/language'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/people'
     | '/sitemap.xml'
     | '/stats'
+    | '/videos'
     | '/watch-listen'
     | '/language/numbers'
     | '/language/'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   PeopleRoute: typeof PeopleRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatsRoute: typeof StatsRoute
+  VideosRoute: typeof VideosRoute
   WatchListenRoute: typeof WatchListenRoute
 }
 
@@ -247,6 +260,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/watch-listen': {
       id: '/watch-listen'
       path: '/watch-listen'
@@ -295,6 +315,7 @@ const rootRouteChildren: RootRouteChildren = {
   PeopleRoute: PeopleRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatsRoute: StatsRoute,
+  VideosRoute: VideosRoute,
   WatchListenRoute: WatchListenRoute,
 }
 export const routeTree = rootRouteImport

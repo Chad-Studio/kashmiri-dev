@@ -10,7 +10,7 @@ export type ReadingTrailPath =
   | "/stats"
   | "/civic-guide"
   | "/learn-ai"
-  | "/watch-listen"
+  | "/videos"
   | "/about";
 
 export interface ReadingTrailItem {

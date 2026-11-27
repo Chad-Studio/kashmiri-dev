@@ -196,10 +196,10 @@ function LearnAI() {
               "Step-by-step guides to RTI, consumer rights, cybercrime helpline 1930, and fact-checking.",
           },
           {
-            to: "/watch-listen",
-            title: "Watch & Listen",
+            to: "/videos",
+            title: "Videos",
             description:
-              "Curated channels and audio archives to hear Kashmiri language, poetry, and music.",
+              "Preview and download short sourced reels about Kashmir Valley ecology, data, and scripts.",
           },
         ]}
       />

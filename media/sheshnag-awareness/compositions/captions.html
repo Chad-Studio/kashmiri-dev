@@ -1,0 +1,170 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+      font-family: "Source Sans 3 Variable", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      top: 1094px;
+      width: 656px;
+      background: rgba(24, 9, 4, 0.94);
+      color: #fffaf6;
+      border-left: 7px solid #ff7838;
+      border-radius: 12px;
+      padding: 15px 22px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.22;
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="captions-stage" class="clip" data-start="0" data-duration="119">
+      <div class="cap-group" id="cap-1">In late November 2026,</div>
+      <div class="cap-group" id="cap-2">an excavator operator posted this video</div>
+      <div class="cap-group" id="cap-3">— heavy earthmoving machinery cutting</div>
+      <div class="cap-group" id="cap-4">slopes beside Kashmir's Sheshnag Lake.</div>
+      <div class="cap-group" id="cap-5">Within hours, Kashmiri outlets,</div>
+      <div class="cap-group" id="cap-6">Al Jazeera, and local trekkers demanded</div>
+      <div class="cap-group" id="cap-7">answers.</div>
+      <div class="cap-group" id="cap-8">At 3,590 meters above Pahalgam,</div>
+      <div class="cap-group" id="cap-9">Sheshnag is an alpine glacial lake,</div>
+      <div class="cap-group" id="cap-10">frozen half the year.</div>
+      <div class="cap-group" id="cap-11">It is held in not by</div>
+      <div class="cap-group" id="cap-12">solid rock, but by steep,</div>
+      <div class="cap-group" id="cap-13">loose glacial moraine.</div>
+      <div class="cap-group" id="cap-14">In March 2025,</div>
+      <div class="cap-group" id="cap-15">monitoring teams listed Sheshnag among</div>
+      <div class="cap-group" id="cap-16">fourteen high-risk glacial lakes in</div>
+      <div class="cap-group" id="cap-17">Jammu and Kashmir.</div>
+      <div class="cap-group" id="cap-18">A 2026 University of Kashmir study</div>
+      <div class="cap-group" id="cap-19">found glacial lakes here grew 26</div>
+      <div class="cap-group" id="cap-20">percent in 32 years.</div>
+      <div class="cap-group" id="cap-21">Cutting loose moraine,</div>
+      <div class="cap-group" id="cap-22">vibration, and soot</div>
+      <div class="cap-group" id="cap-23">raise outburst flood risk.</div>
+      <div class="cap-group" id="cap-24">For Kashmiris downstream,</div>
+      <div class="cap-group" id="cap-25">this is not distant news.</div>
+      <div class="cap-group" id="cap-26">Sheshnag feeds the East Lidder River</div>
+      <div class="cap-group" id="cap-27">— supplying Pahalgam,</div>
+      <div class="cap-group" id="cap-28">Anantnag, and Bijbehara before joining</div>
+      <div class="cap-group" id="cap-29">the Jhelum.</div>
+      <div class="cap-group" id="cap-30">Silt, runoff, or flooding travels straight</div>
+      <div class="cap-group" id="cap-31">into Valley homes.</div>
+      <div class="cap-group" id="cap-32">Above the treeline,</div>
+      <div class="cap-group" id="cap-33">alpine meadows take decades to recover</div>
+      <div class="cap-group" id="cap-34">from one cut.</div>
+      <div class="cap-group" id="cap-35">Sheshnag's clean glacial water sustains</div>
+      <div class="cap-group" id="cap-36">brown trout downstream and borders</div>
+      <div class="cap-group" id="cap-37">Overa-Aru Wildlife Sanctuary</div>
+      <div class="cap-group" id="cap-38">— home to endangered Hangul deer,</div>
+      <div class="cap-group" id="cap-39">musk deer, and Himalayan brown bear.</div>
+      <div class="cap-group" id="cap-40">Officials call this routine maintenance</div>
+      <div class="cap-group" id="cap-41">under a 2012 Supreme Court safety</div>
+      <div class="cap-group" id="cap-42">rule, and deny debris reached the</div>
+      <div class="cap-group" id="cap-43">lake.</div>
+      <div class="cap-group" id="cap-44">Yet that order barred motorable roads.</div>
+      <div class="cap-group" id="cap-45">No environmental impact study,</div>
+      <div class="cap-group" id="cap-46">slope audit, or NH-501 tunnel clarity</div>
+      <div class="cap-group" id="cap-47">is public and independent Kashmiri</div>
+      <div class="cap-group" id="cap-48">scientists lack open access.</div>
+      <div class="cap-group" id="cap-49">Pilgrim safety and Kashmir's glaciers</div>
+      <div class="cap-group" id="cap-50">do not have to fight each</div>
+      <div class="cap-group" id="cap-51">other decisions at 3,590 meters need</div>
+      <div class="cap-group" id="cap-52">open science, not secrecy.</div>
+      <div class="cap-group" id="cap-53">Download, share, and check every source</div>
+      <div class="cap-group" id="cap-54">at Kashmiri dot dev.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const groups = [
+      {"id":"cap-1","start":0.2,"end":2.2},
+      {"id":"cap-2","start":2.24,"end":4.69},
+      {"id":"cap-3","start":4.73,"end":6.82},
+      {"id":"cap-4","start":6.86,"end":9.41},
+      {"id":"cap-5","start":9.78,"end":11.92},
+      {"id":"cap-6","start":11.96,"end":14.22},
+      {"id":"cap-7","start":14.26,"end":15.25},
+      {"id":"cap-8","start":15.8,"end":19},
+      {"id":"cap-9","start":19.04,"end":21.44},
+      {"id":"cap-10","start":21.51,"end":23.08},
+      {"id":"cap-11","start":23.38,"end":24.54},
+      {"id":"cap-12","start":24.58,"end":26.34},
+      {"id":"cap-13","start":26.38,"end":28.15},
+      {"id":"cap-14","start":28.7,"end":30.42},
+      {"id":"cap-15","start":30.46,"end":32.7},
+      {"id":"cap-16","start":32.74,"end":35.07},
+      {"id":"cap-17","start":35.11,"end":36.51},
+      {"id":"cap-18","start":36.82,"end":39.63},
+      {"id":"cap-19","start":39.73,"end":41.73},
+      {"id":"cap-20","start":41.77,"end":43.68},
+      {"id":"cap-21","start":44.05,"end":45.26},
+      {"id":"cap-22","start":45.3,"end":46.71},
+      {"id":"cap-23","start":46.89,"end":48.81},
+      {"id":"cap-24","start":49.4,"end":50.97},
+      {"id":"cap-25","start":51.01,"end":52.67},
+      {"id":"cap-26","start":52.98,"end":55.08},
+      {"id":"cap-27","start":55.12,"end":56.57},
+      {"id":"cap-28","start":56.61,"end":58.91},
+      {"id":"cap-29","start":58.95,"end":59.76},
+      {"id":"cap-30","start":60.22,"end":62.79},
+      {"id":"cap-31","start":62.83,"end":64.26},
+      {"id":"cap-32","start":64.8,"end":65.99},
+      {"id":"cap-33","start":66.03,"end":68.23},
+      {"id":"cap-34","start":68.27,"end":69.36},
+      {"id":"cap-35","start":69.83,"end":72.45},
+      {"id":"cap-36","start":72.49,"end":74.8},
+      {"id":"cap-37","start":74.84,"end":76.93},
+      {"id":"cap-38","start":76.97,"end":79.26},
+      {"id":"cap-39","start":79.3,"end":82.17},
+      {"id":"cap-40","start":82.7,"end":84.9},
+      {"id":"cap-41","start":84.94,"end":87.16},
+      {"id":"cap-42","start":87.2,"end":89.29},
+      {"id":"cap-43","start":89.33,"end":89.97},
+      {"id":"cap-44","start":90.43,"end":93.12},
+      {"id":"cap-45","start":93.58,"end":95.7},
+      {"id":"cap-46","start":95.74,"end":98.89},
+      {"id":"cap-47","start":98.93,"end":101.41},
+      {"id":"cap-48","start":101.45,"end":104.06},
+      {"id":"cap-49","start":104.6,"end":106.89},
+      {"id":"cap-50","start":106.93,"end":107.94},
+      {"id":"cap-51","start":107.98,"end":111.72},
+      {"id":"cap-52","start":111.76,"end":113.89},
+      {"id":"cap-53","start":114.19,"end":116.54},
+      {"id":"cap-54","start":116.58,"end":118.44}
+    ];
+    groups.forEach((g) => {
+      const el = document.getElementById(g.id);
+      const fadeIn = Math.min(0.12, (g.end - g.start) * 0.25);
+      const fadeOut = Math.min(0.1, (g.end - g.start) * 0.2);
+      tl.set(el, { visibility: "visible", opacity: 0, y: 6 }, g.start);
+      tl.to(el, { opacity: 1, y: 0, duration: fadeIn, ease: "power2.out" }, g.start);
+      tl.to(el, { opacity: 0, duration: fadeOut, ease: "power2.in" }, g.end - fadeOut);
+      tl.set(el, { opacity: 0, visibility: "hidden" }, g.end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

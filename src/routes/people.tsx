@@ -333,10 +333,10 @@ function PeoplePage() {
               "Follow the timeline from Neolithic settlements to 1947 to see the eras these poets lived in.",
           },
           {
-            to: "/watch-listen",
-            title: "Watch & Listen",
+            to: "/videos",
+            title: "Videos",
             description:
-              "Hear spoken Koshur, cultural programmes, and traditional Sufiana and folk music archives.",
+              "Preview and download short educational motion reels about Kashmir Valley issues and culture.",
           },
         ]}
       />

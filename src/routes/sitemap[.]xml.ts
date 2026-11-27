@@ -12,7 +12,7 @@ const paths = [
   { path: "/stats", priority: "0.8", changefreq: "monthly" as const },
   { path: "/civic-guide", priority: "0.8", changefreq: "monthly" as const },
   { path: "/learn-ai", priority: "0.8", changefreq: "monthly" as const },
-  { path: "/watch-listen", priority: "0.7", changefreq: "monthly" as const },
+  { path: "/videos", priority: "0.8", changefreq: "weekly" as const },
   { path: "/about", priority: "0.5", changefreq: "yearly" as const },
 ];
 

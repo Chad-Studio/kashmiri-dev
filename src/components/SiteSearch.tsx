@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   BookOpen,
   Compass,
+  Film,
   Landmark,
   Languages,
   MapPin,
@@ -25,6 +26,7 @@ import { timeline } from "@/data/history";
 import { phrases, vocabulary } from "@/data/language";
 import { crafts, people } from "@/data/people";
 import { districtStats, getDistrictSlug } from "@/data/stats";
+import { videoCategoryLabels, videos } from "@/data/videos";
 
 interface SiteSearchProps {
   open: boolean;
@@ -73,9 +75,9 @@ const pageDestinations = [
     detail: "Copyable study prompts, free tools, and AI awareness",
   },
   {
-    to: "/watch-listen" as const,
-    label: "Watch & Listen",
-    detail: "Educational channels, programmes, and audio archives",
+    to: "/videos" as const,
+    label: "Videos",
+    detail: "Downloadable awareness & motion reels about Kashmir Valley",
   },
   {
     to: "/about" as const,
@@ -309,6 +311,35 @@ function SearchResults({ onClose }: { onClose: () => void }) {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium text-foreground">{prompt.title}</p>
                 <p className="truncate text-xs text-muted-foreground">AI prompt recipe</p>
+              </div>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandSeparator />
+
+        <CommandGroup heading="Awareness & motion videos">
+          {videos.map((video) => (
+            <CommandItem
+              key={video.id}
+              value={`video ${video.title} ${video.subtitle} ${video.locationOrScope} ${video.topicBadge}`}
+              onSelect={() =>
+                go(
+                  () =>
+                    void navigate({
+                      to: "/videos",
+                      hash: video.id,
+                    }),
+                )
+              }
+            >
+              <Film className="text-primary" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium text-foreground">{video.title}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {videoCategoryLabels[video.category]} · {video.durationLabel} ·{" "}
+                  {video.fileSizeLabel}
+                </p>
               </div>
             </CommandItem>
           ))}

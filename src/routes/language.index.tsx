@@ -642,10 +642,10 @@ function LanguagePage() {
               "Learn and quiz yourself on Koshur numbers from one to fifty, grouped by tens.",
           },
           {
-            to: "/watch-listen",
-            title: "Watch & listen",
+            to: "/videos",
+            title: "Videos",
             description:
-              "Hear spoken Kashmiri through curated channels, programmes, and audio archives.",
+              "Watch and download short sourced reels on Kashmiri scripts, Valley data, and ecology.",
           },
         ]}
       />

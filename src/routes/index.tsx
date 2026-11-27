@@ -69,10 +69,10 @@ const secondaryPaths = [
     scope: "Rights & helplines",
   },
   {
-    to: "/watch-listen" as const,
-    title: "Watch & Listen",
-    desc: "Curated channels, cultural programmes, and audio archives.",
-    scope: "Audio & channels",
+    to: "/videos" as const,
+    title: "Videos",
+    desc: "Short, sourced awareness reels you can preview and download to share about Kashmir Valley.",
+    scope: "Downloadable reels",
   },
 ];
 

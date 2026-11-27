@@ -6,7 +6,7 @@
 
 ## Primary Reading Modes
 
-- **Read Mode (Primary)**: `/`, `/history`, `/language`, `/language/numbers`, `/people`, `/civic-guide`, `/learn-ai`, `/watch-listen`, `/about` — unhurried comprehension, clear hierarchy, comfortable line lengths (`≤ 65–72ch`), and transparent source citations.
+- **Read Mode (Primary)**: `/`, `/history`, `/language`, `/language/numbers`, `/people`, `/civic-guide`, `/learn-ai`, `/videos`, `/about` — unhurried comprehension, clear hierarchy, comfortable line lengths (`≤ 65–72ch`), and transparent source citations.
 - **Operate Mode (Task & Exploration)**: `/stats` and global Reading Room Search (`⌘K`) — fast filtering, URL-synced deep links, district comparison, and CSV/GeoJSON export.
 
 ## Core Editorial & Privacy Rules

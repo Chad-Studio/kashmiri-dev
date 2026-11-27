@@ -41,3 +41,6 @@ skills-lock.json
 # HyperFrames local caches & QA dumps
 .hyperframes/
 media/*/qa/
+media/*/assets/video/*.mp4
+media/*/out/*-raw.mp4
+

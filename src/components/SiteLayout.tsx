@@ -27,7 +27,7 @@ const navItems = [
   { to: "/stats", label: "Stats" },
   { to: "/civic-guide", label: "Civic Guide" },
   { to: "/learn-ai", label: "Learn with AI" },
-  { to: "/watch-listen", label: "Watch & Listen" },
+  { to: "/videos", label: "Videos" },
 ] as const;
 
 const footerNavItems = [...navItems, { to: "/about", label: "About" }] as const;

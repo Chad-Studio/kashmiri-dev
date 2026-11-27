@@ -1,0 +1,294 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0c1820;
+      color: #f3fafd;
+      font-family: "Source Sans 3 Variable", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    .serif {
+      font-family: "Newsreader Variable", serif;
+      font-optical-sizing: auto;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    .eyebrow {
+      position: absolute;
+      left: 120px;
+      top: 292px;
+      width: 750px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #67e3cd;
+    }
+    .headline {
+      position: absolute;
+      left: 120px;
+      top: 334px;
+      width: 750px;
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.08;
+      color: #f3fafd;
+    }
+    .ridge-banner {
+      position: absolute;
+      left: 120px;
+      top: 416px;
+      width: 750px;
+      height: 162px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #234759;
+    }
+    .ridge-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .ridge-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 24, 32, 0.72) 0%, rgba(12, 24, 32, 0.15) 100%);
+    }
+    .ridge-cap {
+      position: absolute;
+      left: 16px;
+      bottom: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #dbeff5;
+      background: rgba(12, 24, 32, 0.8);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .stage-box {
+      position: absolute;
+      left: 120px;
+      top: 600px;
+      width: 656px;
+      height: 465px;
+      background: #132530;
+      border: 2px solid #2b5468;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      opacity: 0;
+    }
+    .big-num {
+      font-size: 112px;
+      font-weight: 700;
+      line-height: 1;
+      color: #ff9c66;
+    }
+    .big-num.teal {
+      color: #67e3cd;
+    }
+    .stage-title {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+    .stage-note {
+      font-size: 29px;
+      line-height: 1.32;
+      color: #c5e0eb;
+    }
+    .moraine-card {
+      position: absolute;
+      left: 120px;
+      top: 600px;
+      width: 656px;
+      height: 465px;
+      background: #132530;
+      border: 2px solid #ff9c66;
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    .stress-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stress-pill {
+      background: #233f4f;
+      border: 2px solid #3f6e87;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f3fafd;
+      opacity: 0;
+    }
+    .stress-pill.warn {
+      background: #5c2214;
+      border-color: #ff9c66;
+      color: #ffd9c4;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-03-glaciology" data-width="1080" data-height="1920">
+    <div id="s3-stage" class="clip" data-start="0" data-duration="20.7">
+      <div class="eyebrow">GLACIOLOGY · HAZARD SCIENCE</div>
+      <h2 class="serif headline">A fragile glacial lake system</h2>
+
+      <div class="ridge-banner">
+        <img src="assets/images/sheshnag-photo-2.jpg" alt="Sheshnag turquoise glacial lake and snow peaks" />
+        <div class="ridge-scrim" aria-hidden="true"></div>
+        <span class="ridge-cap" data-layout-ignore>Photo: Sahilkhajuriaji / Wikimedia Commons, CC BY-SA 4.0</span>
+      </div>
+
+      <div id="s3-a" class="stage-box">
+        <div class="serif tabular big-num" id="s3-count-14">14</div>
+        <div class="stage-title">High-Risk Glacial Lakes in J&amp;K</div>
+        <div class="stage-note">
+          Listed by the Focused GLOF Monitoring Committee (FGMC, March 2025) — Sheshnag holds loose moraine dams.
+        </div>
+      </div>
+
+      <div id="s3-b" class="stage-box" data-layout-allow-overlap>
+        <div class="serif tabular big-num teal" id="s3-count-26">+26%</div>
+        <div class="stage-title">Glacial Lake Growth (1992–2024)</div>
+        <div class="stage-note">
+          University of Kashmir (Journal of Glaciology, 2026) mapped 155 regional lakes expanding across warming cirques.
+        </div>
+      </div>
+
+      <div id="s3-c" class="moraine-card" data-layout-allow-overlap>
+        <svg viewBox="0 0 608 265" fill="none" style="width: 100%; height: 265px">
+          <defs>
+            <linearGradient id="waterg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#0f6e66" />
+            </linearGradient>
+          </defs>
+          <!-- Solid bedrock deep base -->
+          <path d="M0 245 L608 245 L608 262 L0 262 Z" fill="#1e3a48" />
+          <!-- Unstable moraine dam slope -->
+          <path d="M18 42 L255 152 L335 245 L18 245 Z" fill="#5e4638" stroke="#c89e82" stroke-width="3" />
+          <!-- Cut notch appearing on slope toe -->
+          <polygon id="diag-cut" points="165,112 248,148 190,170" fill="#ff5436" opacity="0" />
+          <!-- Lake basin held behind moraine -->
+          <path d="M265 155 Q420 148 595 160 L595 245 L335 245 Z" fill="url(#waterg)" />
+          <!-- Vibration shockwaves -->
+          <path id="diag-vib-1" d="M120 75 Q148 55 178 72" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0" />
+          <path id="diag-vib-2" d="M108 55 Q150 28 192 52" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0" />
+          <!-- Black carbon soot specks -->
+          <g id="diag-soot" opacity="0">
+            <circle cx="42" cy="36" r="5" fill="#111" stroke="#ffd9c4" stroke-width="2" />
+            <circle cx="68" cy="48" r="5" fill="#111" stroke="#ffd9c4" stroke-width="2" />
+            <circle cx="94" cy="40" r="6" fill="#111" stroke="#ffd9c4" stroke-width="2" />
+          </g>
+          <!-- Outburst surge arrow -->
+          <path
+            id="diag-surge"
+            d="M350 140 Q275 110 185 188"
+            stroke="#ff9c66"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-dasharray="100 120"
+            stroke-dashoffset="110"
+            pathLength="100"
+          />
+          <text x="352" y="216" fill="#fffaf6" font-size="28" font-weight="700">Sheshnag Basin</text>
+          <text x="26" y="222" fill="#f3fafd" font-size="28" font-weight="700">Loose Moraine</text>
+        </svg>
+
+        <div class="stress-row">
+          <div id="pill-cut" class="stress-pill">Slope cutting</div>
+          <div id="pill-vib" class="stress-pill">Vibration</div>
+          <div id="pill-soot" class="stress-pill">Diesel soot</div>
+          <div id="pill-glof" class="stress-pill warn">GLOF hazard</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Stage A: FGMC 14 high-risk lakes (0..8.1s)
+    tl.fromTo("#s3-a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    const obj14 = { v: 1 };
+    tl.to(
+      obj14,
+      {
+        v: 14,
+        duration: 1.1,
+        ease: "power2.out",
+        onUpdate: () => {
+          document.getElementById("s3-count-14").textContent = String(Math.round(obj14.v));
+        },
+      },
+      3.5,
+    );
+    tl.to("#s3-a", { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, 7.9);
+
+    // Stage B: +26% lake growth 2026 study (8.2..15.2s)
+    tl.fromTo("#s3-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.2);
+    const obj26 = { v: 0 };
+    tl.to(
+      obj26,
+      {
+        v: 26,
+        duration: 1.3,
+        ease: "power2.out",
+        onUpdate: () => {
+          document.getElementById("s3-count-26").textContent = `+${Math.round(obj26.v)}%`;
+        },
+      },
+      12.3,
+    );
+    tl.to("#s3-b", { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, 15.05);
+
+    // Stage C: Physical mechanisms — cut (15.5s), vibration (16.7s), soot (17.7s), GLOF arrow (18.6s)
+    tl.fromTo("#s3-c", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 15.25);
+    tl.to("#diag-cut", { opacity: 0.92, duration: 0.35 }, 15.5);
+    tl.fromTo("#pill-cut", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 15.55);
+
+    tl.to(["#diag-vib-1", "#diag-vib-2"], { opacity: 1, duration: 0.3, stagger: 0.12 }, 16.65);
+    tl.fromTo("#pill-vib", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 16.75);
+
+    tl.to("#diag-soot", { opacity: 1, duration: 0.3 }, 17.6);
+    tl.fromTo("#pill-soot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 17.65);
+
+    tl.to("#diag-surge", { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 18.45);
+    tl.fromTo("#pill-glof", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 18.65);
+
+    tl.set("#s3-stage", { opacity: 1 }, 20.7);
+    window.__timelines["scene-03-glaciology"] = tl;
+  </script>
+</template>
