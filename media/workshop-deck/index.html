@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kashmiri.dev — Workshop Slideshow Deck</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f6e9de;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+      {
+        "slides": [
+          {
+            "sceneId": "slide-title",
+            "notes": "Welcome everyone to Kashmiri.dev. Explain our core mission: a calm, fast, ad-free educational reading room built for readers in the Kashmir Valley — written in plain English (CEFR B1/B2) with cited sources and zero user tracking."
+          },
+          {
+            "sceneId": "slide-evidence",
+            "fragments": [12.5, 15.0],
+            "notes": "Explain how Kashmiri.dev maps Kashmir's history from c. 3000 BCE to 1947. Established archaeology (Burzahom) starts on screen; press Next to reveal Scholarly Debate (Rajatarangini) and Tradition (Nilamata Purana)."
+          },
+          {
+            "sceneId": "slide-scripts",
+            "fragments": [22.5, 25.0],
+            "hotspots": [
+              {
+                "id": "hs-sharada-deep-dive",
+                "label": "Deep dive: Sharada script & Sharada Peeth",
+                "target": "sharada-deep-dive",
+                "region": { "x": 63, "y": 24, "w": 32, "h": 60 }
+              }
+            ],
+            "notes": "Introduce the three scripts of Koshur (~7 million speakers): Perso-Arabic (official today, right-to-left), Devanagari (also used, left-to-right), and historical Sharada. Click the Sharada panel hotspot to open the deep-dive branch slide."
+          },
+          {
+            "sceneId": "slide-numbers",
+            "fragments": [32.5, 35.5],
+            "notes": "Walk through Kashmir Valley's 10 districts separately from wider Jammu & Kashmir UT. Highlight 6,888,475 residents and 62.97% combined age 7+ literacy (Census 2011), 615,571 local businesses (NSO ASUSE 2025), and 97.41% home internet vs 6.66% fixed Wi-Fi (NSO Telecom 2025)."
+          },
+          {
+            "sceneId": "slide-civic",
+            "fragments": [42.5, 45.5],
+            "notes": "Remind students and community members that Civic Guide is plain-language educational information, never legal advice. Cover filing an RTI (₹10 fee, 30-day answer) and reporting UPI/card fraud fast via 1930 and cybercrime.gov.in."
+          },
+          {
+            "sceneId": "slide-ai",
+            "fragments": [52.5, 55.5],
+            "notes": "Show how a structured study prompt replaces bracketed placeholders like [subject] and [number] days. Then reveal the two safety habits: asking AI for verifiable sources (checking hallucinations) and pausing before forwarding deepfakes or rumours."
+          },
+          {
+            "sceneId": "slide-closing",
+            "notes": "Invite everyone to scan the QR code or visit https://www.kashmiri.dev on their phone. Mention zero accounts, zero ads, and hello@kashmiri.dev for source suggestions or corrections."
+          }
+        ],
+        "slideSequences": [
+          {
+            "id": "sharada-deep-dive",
+            "label": "Deep dive: Sharada script",
+            "slides": [
+              {
+                "sceneId": "branch-sharada",
+                "notes": "Point out Sharada's distinctive continuous top head-stroke (shirorekha) and curved ligatures on birch bark (Bhojapatra) from around the 8th century CE, named after Sharada Peeth. Press Back or Left Arrow to return to Slide 3."
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="80"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="slide-title"
+        class="clip"
+        data-composition-id="slide-title"
+        data-composition-src="compositions/slide-01-title.html"
+        data-start="0"
+        data-duration="10"
+        data-label="01 · Title & Mission"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="slide-evidence"
+        class="clip"
+        data-composition-id="slide-evidence"
+        data-composition-src="compositions/slide-02-evidence.html"
+        data-start="10"
+        data-duration="10"
+        data-label="02 · Evidence vs. Tradition"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="slide-scripts"
+        class="clip"
+        data-composition-id="slide-scripts"
+        data-composition-src="compositions/slide-03-scripts.html"
+        data-start="20"
+        data-duration="10"
+        data-label="03 · Three Scripts of Koshur"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="slide-numbers"
+        class="clip"
+        data-composition-id="slide-numbers"
+        data-composition-src="compositions/slide-04-numbers.html"
+        data-start="30"
+        data-duration="10"
+        data-label="04 · Kashmir Valley in Numbers"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="slide-civic"
+        class="clip"
+        data-composition-id="slide-civic"
+        data-composition-src="compositions/slide-05-civic.html"
+        data-start="40"
+        data-duration="10"
+        data-label="05 · Civic Toolkit"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="slide-ai"
+        class="clip"
+        data-composition-id="slide-ai"
+        data-composition-src="compositions/slide-06-ai.html"
+        data-start="50"
+        data-duration="10"
+        data-label="06 · Safe Study Prompts with AI"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="slide-closing"
+        class="clip"
+        data-composition-id="slide-closing"
+        data-composition-src="compositions/slide-07-closing.html"
+        data-start="60"
+        data-duration="10"
+        data-label="07 · Explore Kashmiri.dev"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="branch-sharada"
+        class="clip"
+        data-composition-id="branch-sharada"
+        data-composition-src="compositions/slide-08-sharada.html"
+        data-start="70"
+        data-duration="10"
+        data-label="Branch · Sharada Script Deep Dive"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

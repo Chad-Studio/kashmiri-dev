@@ -30,9 +30,9 @@ SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 const sheetVariants = cva("fixed z-50 gap-4 bg-background p-6 shadow-lg overscroll-contain", {
   variants: {
     side: {
-      top: "inset-x-0 top-0 border-b ui-fade",
-      bottom: "inset-x-0 bottom-0 border-t ui-fade",
-      left: "inset-y-0 left-0 h-full w-4/5 border-r ui-fade sm:max-w-sm",
+      top: "inset-x-0 top-0 border-b ui-sheet-top",
+      bottom: "inset-x-0 bottom-0 border-t ui-sheet-bottom",
+      left: "inset-y-0 left-0 h-full w-4/5 border-r ui-sheet-left sm:max-w-sm",
       right: "inset-y-0 right-0 h-full w-4/5 border-l ui-sheet-right sm:max-w-sm",
     },
   },
@@ -53,7 +53,7 @@ const SheetContent = React.forwardRef<
   <SheetPortal>
     <SheetOverlay />
     <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
-      <SheetPrimitive.Close className="absolute right-3 top-3 inline-flex size-10 cursor-pointer items-center justify-center rounded-md opacity-75 ring-offset-background transition-[background-color,opacity,transform] duration-150 hover:bg-accent hover:opacity-100 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
+      <SheetPrimitive.Close className="absolute right-3 top-3 inline-flex size-10 cursor-pointer items-center justify-center rounded-md opacity-75 ring-offset-background transition-[background-color,opacity,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-accent hover:opacity-100 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
         <X className="size-4" aria-hidden="true" />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close>

@@ -1,0 +1,283 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/NotoSerifDevanagari-Regular.ttf") format("truetype");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 72px 110px 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s3-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .s3-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e2d00;
+      margin-bottom: 10px;
+    }
+    .s3-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 68px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .s3-speakers {
+      font-size: 32px;
+      font-weight: 600;
+      color: #6b3820;
+      white-space: nowrap;
+    }
+    .s3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      align-items: stretch;
+    }
+    .s3-col {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 22px;
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .s3-col-sharada {
+      border-color: #bf3700;
+      background: #fff8f3;
+    }
+    .s3-specimen-box {
+      min-height: 204px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 20px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .s3-arabic {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 86px;
+      line-height: 1.45;
+      color: #260f06;
+    }
+    .s3-deva {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 80px;
+      line-height: 1.35;
+      color: #260f06;
+    }
+    .s3-dir {
+      font-size: 30px;
+      font-weight: 600;
+      color: #6b3820;
+    }
+    .s3-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .s3-name {
+      font-family: "Newsreader Variable", serif;
+      font-size: 46px;
+      font-weight: 600;
+    }
+    .s3-status {
+      font-size: 28px;
+      font-weight: 700;
+      color: #9e2d00;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .s3-desc {
+      font-size: 40px;
+      line-height: 1.34;
+      color: #4b2414;
+    }
+    .s3-hotspot-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: #bf3700;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .s3-foot {
+      font-size: 28px;
+      color: #6b3820;
+    }
+  </style>
+
+  <div id="root" data-composition-id="slide-scripts" data-width="1920" data-height="1080">
+    <header class="s3-head">
+      <div>
+        <p class="s3-eyebrow">03 · Language (Koshur)</p>
+        <h2 class="s3-title">Three Scripts of Koshur</h2>
+      </div>
+      <span class="s3-speakers">Spoken by ~7 million people</span>
+    </header>
+
+    <div class="s3-grid">
+      <article class="s3-col" id="s3-card-1">
+        <div class="s3-specimen-box">
+          <p class="s3-arabic" dir="rtl" lang="ks">کٲشُر</p>
+          <span class="s3-dir">← Right to left · Nastaʿlīq</span>
+        </div>
+        <div>
+          <div class="s3-name-row">
+            <h3 class="s3-name">Perso-Arabic</h3>
+            <span class="s3-status">Official</span>
+          </div>
+          <p class="s3-desc" style="margin-top: 14px;">
+            Official script today, with added vowel marks for unique Kashmiri sounds.
+          </p>
+        </div>
+        <span class="s3-dir">Everyday books, signs, news</span>
+      </article>
+
+      <article class="s3-col" id="s3-card-2">
+        <div class="s3-specimen-box">
+          <p class="s3-deva" lang="ks-Deva">कॉशुर</p>
+          <span class="s3-dir">→ Left to right · Head-bar</span>
+        </div>
+        <div>
+          <div class="s3-name-row">
+            <h3 class="s3-name">Devanagari</h3>
+            <span class="s3-status">Also used</span>
+          </div>
+          <p class="s3-desc" style="margin-top: 14px;">
+            Shared with Hindi and Marathi; used by many Kashmiri writers and scholars.
+          </p>
+        </div>
+        <span class="s3-dir">Literary &amp; scholarly editions</span>
+      </article>
+
+      <article class="s3-col s3-col-sharada" id="s3-card-3">
+        <div class="s3-specimen-box">
+          <svg viewBox="0 0 180 74" width="230" height="94" fill="none" aria-label="Sharada calligraphy specimen">
+            <path
+              id="s3-sharada-p1"
+              d="M14 16 H78 M46 16 V58 M24 28 C24 46 38 54 54 46 C66 40 70 28 60 26 C52 24 46 34 56 42 C64 48 74 52 82 56"
+              stroke="#260f06"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              pathLength="100"
+            />
+            <path
+              id="s3-sharada-p2"
+              d="M102 16 H162 M110 26 C110 40 124 44 134 34 C142 26 142 16 142 16 V56 M126 44 C136 46 148 52 158 58"
+              stroke="#bf3700"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              pathLength="100"
+            />
+          </svg>
+          <span class="s3-dir">c. 8th century · Birch bark</span>
+        </div>
+        <div>
+          <div class="s3-name-row">
+            <h3 class="s3-name">Sharada</h3>
+            <span class="s3-status">Historical</span>
+          </div>
+          <p class="s3-desc" style="margin-top: 14px;">
+            Oldest script of Kashmir; rare today, preserved in manuscripts and revival work.
+          </p>
+        </div>
+        <div class="s3-hotspot-cta">
+          <span>Explore Sharada deep dive</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="s3-foot">Kashmiri is one of the 22 scheduled languages of India · kashmiri.dev/language</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slide 3 runs 20..30s; fragments at 22.5s (local 2.5) and 25.0s (local 5.0).
+    tl.fromTo(
+      "#s3-card-2",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      1.7,
+    );
+    tl.fromTo(
+      "#s3-card-3",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      4.1,
+    );
+    tl.fromTo(
+      "#s3-sharada-p1",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" },
+      4.2,
+    );
+    tl.fromTo(
+      "#s3-sharada-p2",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" },
+      4.3,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["slide-scripts"] = tl;
+  </script>
+</template>

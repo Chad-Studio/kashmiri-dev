@@ -193,7 +193,7 @@ function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className="relative inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold text-chrome-muted transition-colors duration-150 hover:text-chrome-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrome-accent aria-[current=page]:text-chrome-accent aria-[current=page]:after:scale-x-100 xl:px-3 after:pointer-events-none after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2px] after:origin-center after:scale-x-0 after:bg-chrome-accent after:transition-transform after:duration-200 motion-reduce:after:transition-none xl:after:inset-x-3"
+              className="relative inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold text-chrome-muted transition-[color,transform] duration-150 ease-[var(--ease-out-quint)] hover:text-chrome-foreground active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrome-accent aria-[current=page]:text-chrome-accent aria-[current=page]:after:scale-x-100 xl:px-3 after:pointer-events-none after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2px] after:origin-center after:scale-x-0 after:bg-chrome-accent after:transition-transform after:duration-200 after:ease-[var(--ease-out-quint)] motion-reduce:after:transition-none xl:after:inset-x-3"
               activeProps={{
                 "aria-current": "page",
               }}
@@ -229,7 +229,11 @@ function SiteHeader() {
             aria-pressed={isDark}
             className="text-chrome-muted hover:bg-chrome-surface hover:text-chrome-foreground focus-visible:ring-chrome-accent"
           >
-            {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+            {isDark ? (
+              <Sun key="sun" className="ui-icon-pop" aria-hidden="true" />
+            ) : (
+              <Moon key="moon" className="ui-icon-pop" aria-hidden="true" />
+            )}
           </Button>
 
           <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -270,7 +274,7 @@ function SiteHeader() {
                   setDrawerOpen(false);
                   openSearch();
                 }}
-                className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm font-semibold text-muted-foreground transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-quint)] hover:border-primary/50 hover:text-foreground active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="inline-flex items-center gap-2">
                   <Search className="size-4 text-primary" aria-hidden="true" />
@@ -290,7 +294,7 @@ function SiteHeader() {
                           <Link
                             to={item.to}
                             onClick={() => setDrawerOpen(false)}
-                            className="flex min-h-11 items-center rounded-md px-3 py-2.5 text-base font-semibold text-foreground transition-[background-color,color] duration-150 hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="flex min-h-11 items-center rounded-md px-3 py-2.5 text-base font-semibold text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-accent hover:text-primary active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             activeProps={{
                               className: "bg-accent text-primary",
                               "aria-current": "page",
@@ -313,7 +317,7 @@ function SiteHeader() {
                       <Link
                         to="/language/numbers"
                         onClick={() => setDrawerOpen(false)}
-                        className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-accent hover:text-primary active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         activeProps={{
                           className: "bg-accent text-primary",
                           "aria-current": "page",
@@ -326,7 +330,7 @@ function SiteHeader() {
                       <Link
                         to="/about"
                         onClick={() => setDrawerOpen(false)}
-                        className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-accent hover:text-primary active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         activeProps={{
                           className: "bg-accent text-primary",
                           "aria-current": "page",
@@ -395,7 +399,7 @@ function SiteFooter({ showHorizon }: { showHorizon: boolean }) {
               <Link
                 key={item.to}
                 to={item.to}
-                className="inline-flex min-h-8 items-center rounded-sm transition-colors duration-150 hover:text-chrome-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrome-accent"
+                className="inline-flex min-h-8 items-center rounded-sm transition-[color,transform] duration-150 ease-[var(--ease-out-quint)] hover:text-chrome-accent active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrome-accent"
                 activeProps={{
                   className: "font-semibold text-chrome-accent",
                   "aria-current": "page",

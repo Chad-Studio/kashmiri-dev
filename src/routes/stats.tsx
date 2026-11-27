@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { createClientOnlyFn } from "@tanstack/react-start";
 import {
   ArrowUpRight,
   BookOpen,
@@ -11,7 +12,7 @@ import {
   Wifi,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { DistrictMap } from "@/components/DistrictMap";
 import { PageIntro, SectionHeading } from "@/components/PageIntro";
@@ -48,7 +49,14 @@ import {
   type StatsCategory,
   type StatsIndicator,
 } from "@/data/stats";
+import type { GsapClientRuntime } from "@/lib/gsap.client";
 import { cn } from "@/lib/utils";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const loadClientGsap = createClientOnlyFn(async (): Promise<GsapClientRuntime | null> => {
+  const { loadGsap } = await import("@/lib/gsap.client");
+  return loadGsap();
+});
 
 const pageDescription =
   "Explore Kashmir statistics on population, literacy, schools, work, local businesses, household spending, and digital access, with a 10-district map, human-scale visuals, and original sources.";
@@ -247,7 +255,10 @@ function StatisticCard({ indicator }: { indicator: StatsIndicator }) {
   const formattedValue = formatStatistic(indicator);
 
   return (
-    <article className="flex flex-col gap-3.5 rounded-xl border border-border/80 bg-card p-6">
+    <article
+      data-stat-card={indicator.id}
+      className="flex flex-col gap-3.5 rounded-xl border border-border/80 bg-card p-6"
+    >
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium tabular-nums text-muted-foreground">
           <span
@@ -388,6 +399,22 @@ function StatsPage() {
   const [inputQuery, setInputQuery] = useState(search.q ?? "");
   const searchInputRef = useRef<HTMLInputElement>(null);
   const lastSyncedQueryRef = useRef<string | undefined>(search.q);
+  const gsapRuntimeRef = useRef<GsapClientRuntime | null>(null);
+  const captureRankFlipRef = useRef<(() => void) | null>(null);
+  const topicGroupRef = useRef<HTMLDivElement>(null);
+  const figuresContainerRef = useRef<HTMLDivElement>(null);
+  const prevTopicFilterRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadClientGsap().then((runtime) => {
+      if (cancelled || !runtime) return;
+      gsapRuntimeRef.current = runtime;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (search.q !== lastSyncedQueryRef.current) {
@@ -442,6 +469,7 @@ function StatsPage() {
   };
 
   const handleSelectMetric = (nextMetric: MapMetric) => {
+    captureRankFlipRef.current?.();
     updateSearch({
       metric: nextMetric === "districts" ? undefined : nextMetric,
       rankMode: undefined,
@@ -453,6 +481,9 @@ function StatsPage() {
   };
 
   const handleChangeChartMode = (nextMode: "metric" | "literacyGap") => {
+    if (nextMode === "metric") {
+      captureRankFlipRef.current?.();
+    }
     updateSearch({ rankMode: nextMode === "literacyGap" ? "literacyGap" : undefined });
   };
 
@@ -577,6 +608,56 @@ function StatsPage() {
     search.topic !== undefined || area !== "all" || normalizedFigureQuery.length > 0;
   const showGroupedByTopic = activeTopicMode === "all" && normalizedFigureQuery.length === 0;
 
+  useIsomorphicLayoutEffect(() => {
+    const filterKey = `${activeTopicMode}:${area}`;
+    const prevKey = prevTopicFilterRef.current;
+    prevTopicFilterRef.current = filterKey;
+    if (prevKey === null || prevKey === filterKey) return;
+
+    const runtime = gsapRuntimeRef.current;
+    if (!runtime || runtime.prefersReducedMotion()) return;
+
+    if (topicGroupRef.current) {
+      const activePill = topicGroupRef.current.querySelector<HTMLElement>(
+        `[data-topic-pill="${activeTopicMode}"]`,
+      );
+      if (activePill) {
+        runtime.gsap.fromTo(
+          activePill,
+          { scale: 0.94 },
+          {
+            scale: 1,
+            duration: 0.24,
+            ease: "back.out(2)",
+            overwrite: "auto",
+            clearProps: "transform",
+          },
+        );
+      }
+    }
+
+    if (figuresContainerRef.current) {
+      const cards = Array.from(
+        figuresContainerRef.current.querySelectorAll<HTMLElement>("[data-stat-card]"),
+      );
+      if (cards.length > 0) {
+        runtime.gsap.fromTo(
+          cards,
+          { autoAlpha: 0, y: 8 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.24,
+            stagger: { each: 0.015, from: "start" },
+            ease: "power2.out",
+            overwrite: "auto",
+            clearProps: "transform,opacity,visibility",
+          },
+        );
+      }
+    }
+  }, [activeTopicMode, area]);
+
   return (
     <SiteLayout>
       <PageIntro
@@ -675,6 +756,7 @@ function StatsPage() {
         chartMode={search.rankMode ?? "metric"}
         onChangeChartMode={handleChangeChartMode}
         onDownloadCsv={downloadDistricts}
+        captureRankFlipRef={captureRankFlipRef}
       />
 
       <ValleyHundredSection
@@ -695,32 +777,35 @@ function StatsPage() {
 
         <div className="mt-5 space-y-3 border-y border-border/80 py-4">
           <div
+            ref={topicGroupRef}
             role="group"
             aria-label="Filter statistics by topic"
             className="flex flex-wrap gap-2"
           >
             <button
               type="button"
+              data-topic-pill="highlights"
               aria-pressed={activeTopicMode === "highlights"}
               onClick={handleResetFilters}
               className={cn(
-                "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 activeTopicMode === "highlights"
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground",
+                  ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                  : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-accent hover:text-foreground",
               )}
             >
               Highlights
             </button>
             <button
               type="button"
+              data-topic-pill="all"
               aria-pressed={activeTopicMode === "all"}
               onClick={() => updateSearch({ topic: "all" })}
               className={cn(
-                "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 activeTopicMode === "all"
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground",
+                  ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                  : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-accent hover:text-foreground",
               )}
             >
               All figures ({statsIndicators.length})
@@ -731,13 +816,14 @@ function StatsPage() {
                 <button
                   key={item.id}
                   type="button"
+                  data-topic-pill={item.id}
                   aria-pressed={isSelected}
                   onClick={() => updateSearch({ topic: item.id })}
                   className={cn(
-                    "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground",
+                      ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                      : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-accent hover:text-foreground",
                   )}
                 >
                   {item.label}
@@ -772,10 +858,10 @@ function StatsPage() {
                       updateSearch({ area: option.id === "all" ? undefined : option.id })
                     }
                     className={cn(
-                      "min-h-9 cursor-pointer rounded-md border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm",
+                      "min-h-9 cursor-pointer rounded-md border px-3 py-1 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm",
                       isSelected
                         ? "border-primary bg-accent text-primary"
-                        : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
+                        : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-muted hover:text-foreground",
                     )}
                   >
                     {option.label}
@@ -833,81 +919,85 @@ function StatsPage() {
           ) : null}
         </div>
 
-        {activeTopicMode === "highlights" ? (
-          <div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {highlightIndicators.map((indicator) => (
-                <StatisticCard key={indicator.id} indicator={indicator} />
-              ))}
+        <div ref={figuresContainerRef}>
+          {activeTopicMode === "highlights" ? (
+            <div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {highlightIndicators.map((indicator) => (
+                  <StatisticCard key={indicator.id} indicator={indicator} />
+                ))}
+              </div>
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => updateSearch({ topic: "all" })}
+                  className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-5 py-2 text-sm font-semibold text-foreground transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-primary/50 hover:bg-accent hover:text-primary active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Show all {statsIndicators.length} figures
+                </button>
+              </div>
             </div>
-            <div className="mt-6 flex justify-center">
+          ) : indicators.length > 0 ? (
+            showGroupedByTopic ? (
+              <div className="space-y-10">
+                {groupedIndicators.map((group) => {
+                  const GroupIcon = categoryIcons[group.id];
+                  return (
+                    <div key={group.id}>
+                      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2.5">
+                        <div className="flex items-center gap-2">
+                          <GroupIcon className="size-4 text-primary" aria-hidden="true" />
+                          <h3 className="font-serif text-2xl text-foreground">{group.label}</h3>
+                          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+                            {group.items.length}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          {categorySummaries[group.id]}
+                        </p>
+                      </div>
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {group.items.map((indicator) => (
+                          <StatisticCard key={indicator.id} indicator={indicator} />
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {indicators.map((indicator) => (
+                  <StatisticCard key={indicator.id} indicator={indicator} />
+                ))}
+              </div>
+            )
+          ) : (
+            <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center">
+              <p className="font-semibold text-foreground">
+                No verified figures match this selection.
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {activeTopicMode === "education" && area === "valley"
+                  ? "The school figures currently cover all of Jammu & Kashmir."
+                  : (activeTopicMode === "population" ||
+                        activeTopicMode === "literacy" ||
+                        activeTopicMode === "work" ||
+                        activeTopicMode === "digital") &&
+                      area === "jk"
+                    ? "Figures in this topic focus on Kashmir Valley’s ten districts (with J&K comparisons noted inside each card)."
+                    : "Try clearing the search box or choosing another topic or area."}
+              </p>
               <button
                 type="button"
-                onClick={() => updateSearch({ topic: "all" })}
-                className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={handleShowAllFiguresFromEmpty}
+                className="mt-4 min-h-10 cursor-pointer rounded-md px-4 py-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Show all {statsIndicators.length} figures
+                Show all figures
               </button>
             </div>
-          </div>
-        ) : indicators.length > 0 ? (
-          showGroupedByTopic ? (
-            <div className="space-y-10">
-              {groupedIndicators.map((group) => {
-                const GroupIcon = categoryIcons[group.id];
-                return (
-                  <div key={group.id}>
-                    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2.5">
-                      <div className="flex items-center gap-2">
-                        <GroupIcon className="size-4 text-primary" aria-hidden="true" />
-                        <h3 className="font-serif text-2xl text-foreground">{group.label}</h3>
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
-                          {group.items.length}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{categorySummaries[group.id]}</p>
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {group.items.map((indicator) => (
-                        <StatisticCard key={indicator.id} indicator={indicator} />
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {indicators.map((indicator) => (
-                <StatisticCard key={indicator.id} indicator={indicator} />
-              ))}
-            </div>
-          )
-        ) : (
-          <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center">
-            <p className="font-semibold text-foreground">
-              No verified figures match this selection.
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {activeTopicMode === "education" && area === "valley"
-                ? "The school figures currently cover all of Jammu & Kashmir."
-                : (activeTopicMode === "population" ||
-                      activeTopicMode === "literacy" ||
-                      activeTopicMode === "work" ||
-                      activeTopicMode === "digital") &&
-                    area === "jk"
-                  ? "Figures in this topic focus on Kashmir Valley’s ten districts (with J&K comparisons noted inside each card)."
-                  : "Try clearing the search box or choosing another topic or area."}
-            </p>
-            <button
-              type="button"
-              onClick={handleShowAllFiguresFromEmpty}
-              className="mt-4 min-h-10 cursor-pointer rounded-md px-4 py-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Show all figures
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       <section

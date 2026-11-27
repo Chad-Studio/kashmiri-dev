@@ -1,0 +1,120 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "Source Sans 3 Variable", sans-serif;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 192px;
+      width: 1536px;
+      bottom: 108px;
+      height: 92px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-pill {
+      display: inline-block;
+      background: rgba(38, 15, 6, 0.94);
+      color: #fffaf6;
+      border: 2px solid #823c1d;
+      border-radius: 14px;
+      padding: 14px 32px;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .cap-em {
+      color: #ff9a62;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap-stage">
+      <div class="cap-group" id="cap-1"><span class="cap-pill">Around <span class="cap-em">seven million people</span></span></div>
+      <div class="cap-group" id="cap-2"><span class="cap-pill">call their language <span class="cap-em">Koshur</span>.</span></div>
+      <div class="cap-group" id="cap-3"><span class="cap-pill">Today, its official script</span></div>
+      <div class="cap-group" id="cap-4"><span class="cap-pill">is <span class="cap-em">Perso-Arabic</span>, written right to left.</span></div>
+      <div class="cap-group" id="cap-5"><span class="cap-pill">Many writers also use <span class="cap-em">Devanagari</span>,</span></div>
+      <div class="cap-group" id="cap-6"><span class="cap-pill">moving left to right.</span></div>
+      <div class="cap-group" id="cap-7"><span class="cap-pill">Earlier still came <span class="cap-em">Sharada</span>,</span></div>
+      <div class="cap-group" id="cap-8"><span class="cap-pill">preserved on birch-bark manuscripts.</span></div>
+      <div class="cap-group" id="cap-9"><span class="cap-pill">History on Kashmiri.dev <span class="cap-em">stops at 1947</span></span></div>
+      <div class="cap-group" id="cap-10"><span class="cap-pill">and labels three kinds of sources:</span></div>
+      <div class="cap-group" id="cap-11"><span class="cap-pill"><span class="cap-em">Established</span> archaeology, inherited <span class="cap-em">tradition</span>,</span></div>
+      <div class="cap-group" id="cap-12"><span class="cap-pill">and careful scholarly <span class="cap-em">debate</span>.</span></div>
+      <div class="cap-group" id="cap-13"><span class="cap-pill">A chronicle story is not</span></div>
+      <div class="cap-group" id="cap-14"><span class="cap-pill">confirmed until excavations agree.</span></div>
+      <div class="cap-group" id="cap-15"><span class="cap-pill"><span class="cap-em">Clear words.</span> Marked sources.</span></div>
+      <div class="cap-group" id="cap-16"><span class="cap-pill">Built for readers in Kashmir.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      { id: "#cap-1", start: 0.25, end: 3.45 },
+      { id: "#cap-2", start: 3.5, end: 6.85 },
+      { id: "#cap-3", start: 7.1, end: 9.55 },
+      { id: "#cap-4", start: 9.6, end: 12.0 },
+      { id: "#cap-5", start: 12.1, end: 14.55 },
+      { id: "#cap-6", start: 14.6, end: 16.5 },
+      { id: "#cap-7", start: 16.6, end: 18.95 },
+      { id: "#cap-8", start: 19.0, end: 20.85 },
+      { id: "#cap-9", start: 21.2, end: 24.35 },
+      { id: "#cap-10", start: 24.4, end: 27.55 },
+      { id: "#cap-11", start: 27.6, end: 30.35 },
+      { id: "#cap-12", start: 30.4, end: 32.85 },
+      { id: "#cap-13", start: 33.2, end: 36.35 },
+      { id: "#cap-14", start: 36.4, end: 39.8 },
+      { id: "#cap-15", start: 40.2, end: 42.55 },
+      { id: "#cap-16", start: 42.6, end: 44.7 },
+    ];
+
+    for (const cue of cues) {
+      tl.set(cue.id, { visibility: "visible", opacity: 0 }, cue.start);
+      tl.fromTo(
+        cue.id,
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" },
+        cue.start,
+      );
+      tl.fromTo(
+        cue.id,
+        { opacity: 1 },
+        { opacity: 0, duration: 0.12, ease: "power2.in" },
+        cue.end - 0.12,
+      );
+      tl.set(cue.id, { opacity: 0, visibility: "hidden" }, cue.end);
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

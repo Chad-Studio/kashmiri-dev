@@ -314,6 +314,10 @@ function SearchResults({ onClose }: { onClose: () => void }) {
           ))}
         </CommandGroup>
       </CommandList>
+      <div className="hidden items-center justify-between border-t border-border/80 bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground sm:flex">
+        <span>↑↓ Navigate · ↵ Open</span>
+        <span>Esc to close</span>
+      </div>
     </>
   );
 }

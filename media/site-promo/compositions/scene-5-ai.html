@@ -1,0 +1,267 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: var(--color-ground, #f6e9de);
+      background-image: radial-gradient(
+        ellipse 82% 460px at 50% -40px,
+        rgba(218, 64, 0, 0.13),
+        transparent 72%
+      );
+      font-family: "Source Sans 3 Variable", sans-serif;
+      color: var(--color-ink, #260f06);
+    }
+
+    #s5-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    #s5-browser {
+      position: absolute;
+      left: 250px;
+      top: 48px;
+      width: 1420px;
+      height: 988px;
+      border-radius: 20px;
+      background: var(--color-surface, #fffaf6);
+      border: 2px solid #e0c1aa;
+      box-shadow: 0 28px 70px rgba(38, 15, 6, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #s5-chrome {
+      height: 52px;
+      flex-shrink: 0;
+      background: #f0dfd1;
+      border-bottom: 1.5px solid #e0c1aa;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      gap: 18px;
+    }
+
+    .s5-dots {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .s5-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #cca387;
+    }
+
+    .s5-dot-accent {
+      background: #bf3700;
+    }
+
+    #s5-url {
+      margin: 0 auto;
+      padding: 5px 28px;
+      border-radius: 999px;
+      background: #fffaf6;
+      border: 1px solid #e0c1aa;
+      font-size: 22px;
+      font-weight: 600;
+      color: #6b3820;
+      letter-spacing: 0.01em;
+    }
+
+    #s5-viewport {
+      position: relative;
+      width: 1420px;
+      height: 936px;
+      overflow: hidden;
+      background: #f6e9de;
+    }
+
+    #s5-screen-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 25% 0%;
+    }
+
+    #s5-screen {
+      width: 1420px;
+      height: 936px;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    #s5-copied-pill {
+      position: absolute;
+      left: 584px;
+      top: 582px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #145c39;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(20, 92, 57, 0.35);
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    #s5-callout {
+      position: absolute;
+      right: 192px;
+      bottom: 108px;
+      max-width: 720px;
+      background: var(--color-surface, #fffaf6);
+      border: 1.5px solid #e0c1aa;
+      border-left: 7px solid var(--color-accent, #bf3700);
+      border-radius: 16px;
+      padding: 22px 30px;
+      box-shadow: 0 22px 52px rgba(38, 15, 6, 0.16);
+      z-index: 40;
+    }
+
+    #s5-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-accent, #bf3700);
+      line-height: 1.2;
+    }
+
+    #s5-headline {
+      margin-top: 8px;
+      font-family: "Newsreader Variable", Georgia, serif;
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink, #260f06);
+    }
+
+    #s5-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 54px;
+      height: 54px;
+      z-index: 60;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(38, 15, 6, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-5-ai" data-width="1920" data-height="1080">
+    <div id="s5-stage" class="clip" data-start="0" data-duration="3.6" data-beat="learn-ai">
+      <div id="s5-browser" data-layout-allow-overflow>
+        <div id="s5-chrome" data-layout-ignore>
+          <div class="s5-dots">
+            <span class="s5-dot s5-dot-accent"></span>
+            <span class="s5-dot"></span>
+            <span class="s5-dot"></span>
+          </div>
+          <div id="s5-url">kashmiri.dev/learn-ai</div>
+        </div>
+        <div id="s5-viewport">
+          <div id="s5-screen-wrap">
+            <img
+              id="s5-screen"
+              src="assets/screens/learn-ai-light.png"
+              alt="Kashmiri.dev Learn with AI page"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div id="s5-copied-pill" data-layout-allow-overlap>✓ Copied</div>
+
+      <div id="s5-callout" data-layout-allow-overlap>
+        <div id="s5-eyebrow">PRACTICAL STUDY · LEARN WITH AI</div>
+        <div id="s5-headline">Copyable study prompts and clear AI safety checks</div>
+      </div>
+
+      <svg id="s5-cursor" viewBox="0 0 32 32" data-layout-ignore aria-hidden="true">
+        <path
+          d="M6 3 L26 16 L16.5 18.2 L21 27.5 L17.6 29 L13.1 19.7 L6 25.5 Z"
+          fill="#260f06"
+          stroke="#fffaf6"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s5-browser",
+      { y: 120, opacity: 0.25, filter: "blur(12px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" },
+      0,
+    );
+
+    tl.fromTo(
+      "#s5-screen-wrap",
+      { scale: 1.0 },
+      { scale: 1.08, duration: 2.8, ease: "power2.inOut" },
+      0.35,
+    );
+
+    tl.fromTo(
+      "#s5-callout",
+      { opacity: 0, y: 18, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.36, ease: "power3.out" },
+      0.2,
+    );
+
+    // Cursor lands precisely on "Copy prompt" button at (492, 611)
+    tl.fromTo(
+      "#s5-cursor",
+      { opacity: 0, x: 1080, y: 780, scale: 1 },
+      { opacity: 1, x: 492, y: 611, duration: 0.72, ease: "power3.out" },
+      1.02,
+    );
+
+    // Click at 1.80s (root 21.20s -> click-2.wav at 21.23s)
+    tl.to("#s5-cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 1.76);
+    tl.to("#s5-cursor", { scale: 1, duration: 0.08, ease: "power2.out" }, 1.84);
+
+    tl.fromTo(
+      "#s5-copied-pill",
+      { opacity: 0, scale: 0.86, y: 10 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" },
+      1.82,
+    );
+
+    tl.to("#s5-copied-pill", { opacity: 0, duration: 0.18, ease: "power2.in" }, 3.15);
+    tl.to("#s5-callout", { opacity: 0, y: 16, duration: 0.22, ease: "power3.in" }, 3.18);
+    tl.to(
+      "#s5-browser",
+      { scale: 0.88, opacity: 0, filter: "blur(10px)", duration: 0.34, ease: "power2.in" },
+      3.24,
+    );
+
+    window.__timelines["scene-5-ai"] = tl;
+  </script>
+</template>

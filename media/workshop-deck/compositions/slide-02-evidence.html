@@ -1,0 +1,244 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 72px 110px 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .s2-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e2d00;
+      margin-bottom: 10px;
+    }
+    .s2-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 68px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .s2-cutoff {
+      font-size: 32px;
+      font-weight: 700;
+      color: #9e2d00;
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 999px;
+      padding: 12px 26px;
+      white-space: nowrap;
+    }
+    .s2-span-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    .s2-span-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 30px;
+      font-weight: 600;
+      color: #6b3820;
+    }
+    .s2-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .s2-row {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 20px;
+      padding: 28px 36px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .s2-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 30px;
+      font-weight: 700;
+      border: 2px solid;
+      width: fit-content;
+    }
+    .s2-est {
+      color: #145c39;
+      background: #e6f5ec;
+      border-color: #a1d1b5;
+    }
+    .s2-deb {
+      color: #8a4500;
+      background: #fcecd2;
+      border-color: #e6b873;
+    }
+    .s2-tra {
+      color: #184d80;
+      background: #e4effa;
+      border-color: #a8c7e8;
+    }
+    .s2-row-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s2-row-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 40px;
+      font-weight: 600;
+      color: #260f06;
+    }
+    .s2-row-desc {
+      font-size: 36px;
+      line-height: 1.32;
+      color: #4b2414;
+    }
+    .s2-foot {
+      font-size: 28px;
+      color: #6b3820;
+    }
+  </style>
+
+  <div id="root" data-composition-id="slide-evidence" data-width="1920" data-height="1080">
+    <header class="s2-head">
+      <div>
+        <p class="s2-eyebrow">02 · History &amp; Sourcing</p>
+        <h2 class="s2-title">Evidence vs. Tradition (3000 BCE–1947)</h2>
+      </div>
+      <span class="s2-cutoff">Timeline stops at 1947</span>
+    </header>
+
+    <div class="s2-span-wrap">
+      <div class="s2-span-labels">
+        <span>Late 4th millennium BCE · Burzahom</span>
+        <span>c. 6th–8th c. · Nilamata</span>
+        <span>c. 1148 CE · Kalhana</span>
+        <span>1947 CE · End of timeline</span>
+      </div>
+      <svg viewBox="0 0 1700 44" width="1700" height="44" aria-hidden="true">
+        <line x1="24" y1="22" x2="1676" y2="22" stroke="#cca387" stroke-width="3" />
+        <line id="s2-span-progress" x1="24" y1="22" x2="1676" y2="22" stroke="#bf3700" stroke-width="5" pathLength="100" />
+        <circle cx="32" cy="22" r="11" fill="#145c39" />
+        <circle cx="960" cy="22" r="11" fill="#184d80" />
+        <circle cx="1320" cy="22" r="11" fill="#8a4500" />
+        <circle cx="1668" cy="22" r="11" fill="#bf3700" />
+      </svg>
+    </div>
+
+    <div class="s2-rows">
+      <article class="s2-row" id="s2-frag-1">
+        <span class="s2-badge s2-est">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          Established evidence
+        </span>
+        <div class="s2-row-body">
+          <h3 class="s2-row-title">Neolithic Burzahom &amp; Gufkral</h3>
+          <p class="s2-row-desc">Excavations confirm plastered pits, bone tools, wheat and barley farming, and early burials.</p>
+        </div>
+      </article>
+
+      <article class="s2-row" id="s2-frag-2">
+        <span class="s2-badge s2-deb">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 3v18M5 8h14M5 8l-2.5 5a3 3 0 005 0L5 8zm14 0l-2.5 5a3 3 0 005 0L19 8zM8 21h8" />
+          </svg>
+          Scholarly debate
+        </span>
+        <div class="s2-row-body">
+          <h3 class="s2-row-title">Kalhana&apos;s Rajatarangini (c. 1148–1150 CE)</h3>
+          <p class="s2-row-desc">Later books align with coins and inscriptions; early dynastic dates cannot be verified.</p>
+        </div>
+      </article>
+
+      <article class="s2-row" id="s2-frag-3">
+        <span class="s2-badge s2-tra">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            <path d="M10 8h4M10 12h4M10 16h2" />
+          </svg>
+          Legend / tradition
+        </span>
+        <div class="s2-row-body">
+          <h3 class="s2-row-title">Nilamata Purana &amp; Lake Satisaras</h3>
+          <p class="s2-row-desc">Sacred memory of springs, Nagas, and festivals — not a literal geological record.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="s2-foot">Every entry on Kashmiri.dev/history cites at least two independent sources.</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slide occupies global 10..20s; Row 1 (Established) is visible at entry (10s),
+    // fragments at global [12.5, 15.0] (local 2.5, 5.0) reveal Debated and Tradition.
+    tl.fromTo(
+      "#s2-span-progress",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 2.0, ease: "power2.inOut" },
+      0.1,
+    );
+    tl.fromTo(
+      "#s2-frag-2",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      1.7,
+    );
+    tl.fromTo(
+      "#s2-frag-3",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      4.2,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["slide-evidence"] = tl;
+  </script>
+</template>

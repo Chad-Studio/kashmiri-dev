@@ -1,3 +1,4 @@
+import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 
 import type { EvidenceStatus, TimelineEntry } from "@/data/history";
@@ -104,61 +105,216 @@ export function ValleyMiniMap({ className }: { className?: string }) {
   );
 }
 
-export function ScriptSpecimenVisual({ scriptName }: { scriptName: string }) {
+export function ScriptSpecimenVisual({
+  scriptName,
+  replayToken = 0,
+  disableHoverReplay = false,
+}: {
+  scriptName: string;
+  replayToken?: number;
+  disableHoverReplay?: boolean;
+}) {
+  const [localReplay, setLocalReplay] = useState(0);
+  const triggerReplay = () => setLocalReplay((prev) => prev + 1);
+  const animKey = `${scriptName}-${replayToken + localReplay}`;
+
+  const buttonClassName =
+    "group/specimen mb-4 flex min-h-24 w-full cursor-pointer flex-col justify-between gap-3 rounded-sm border-b border-border/75 pb-4 text-left transition-[border-color,transform] duration-150 ease-[var(--ease-out-quint)] hover:border-primary/45 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background";
+
+  const replayCue = (
+    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors duration-150 group-hover/specimen:text-primary">
+      <RotateCcw
+        className="size-3 transition-transform duration-200 ease-[var(--ease-out-quint)] group-hover/specimen:-rotate-45 motion-reduce:transform-none"
+        aria-hidden="true"
+      />
+      Replay
+    </span>
+  );
+
   if (scriptName === "Perso-Arabic") {
     return (
-      <div className="mb-4 flex min-h-24 flex-col justify-between gap-3 border-b border-border/75 pb-4">
-        <p dir="rtl" lang="ks" className="font-serif text-3xl leading-none text-foreground">
-          کٲشُر
-        </p>
-        <p className="text-xs text-muted-foreground">← Right to left</p>
-      </div>
+      <button
+        type="button"
+        onClick={triggerReplay}
+        onPointerEnter={(event) => {
+          if (!disableHoverReplay && event.pointerType === "mouse") {
+            triggerReplay();
+          }
+        }}
+        aria-label="Replay Perso-Arabic script calligraphy animation"
+        className={buttonClassName}
+      >
+        <div className="flex flex-col items-start gap-1">
+          <div className="inline-grid items-center">
+            <span
+              aria-hidden="true"
+              dir="rtl"
+              className="col-start-1 row-start-1 select-none px-1 py-1 font-serif text-3xl leading-none text-foreground/15"
+            >
+              کٲشُر
+            </span>
+            <span
+              key={animKey}
+              dir="rtl"
+              lang="ks"
+              className="script-sweep-rtl col-start-1 row-start-1 px-1 py-1 font-serif text-3xl leading-none text-foreground"
+            >
+              کٲشُر
+            </span>
+          </div>
+          <svg viewBox="0 0 88 10" fill="none" aria-hidden="true" className="h-2.5 w-[5.5rem]">
+            <path
+              d="M84 4 C64 7.5 32 7.5 4 4"
+              stroke="var(--primary)"
+              strokeOpacity="0.22"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+            <path
+              key={`${animKey}-stroke`}
+              d="M84 4 C64 7.5 32 7.5 4 4"
+              stroke="var(--primary)"
+              strokeOpacity="0.82"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              pathLength={1}
+              className="kashmir-draw kashmir-draw-now"
+              style={{ animationDelay: "140ms" }}
+            />
+          </svg>
+        </div>
+        <div className="flex w-full items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">← Right to left</span>
+          {replayCue}
+        </div>
+      </button>
     );
   }
 
   if (scriptName === "Devanagari") {
     return (
-      <div className="mb-4 flex min-h-24 flex-col justify-between gap-3 border-b border-border/75 pb-4">
-        <p lang="ks-Deva" className="font-serif text-3xl leading-none text-foreground">
-          कॉशुर
-        </p>
-        <p className="text-xs text-muted-foreground">→ Left to right</p>
-      </div>
+      <button
+        type="button"
+        onClick={triggerReplay}
+        onPointerEnter={(event) => {
+          if (!disableHoverReplay && event.pointerType === "mouse") {
+            triggerReplay();
+          }
+        }}
+        aria-label="Replay Devanagari script calligraphy animation"
+        className={buttonClassName}
+      >
+        <div className="flex flex-col items-start gap-0.5">
+          <svg viewBox="0 0 88 10" fill="none" aria-hidden="true" className="h-2.5 w-[5.5rem]">
+            <path
+              d="M4 5 H84 M44 5 V8.5"
+              stroke="var(--primary)"
+              strokeOpacity="0.22"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+            <path
+              key={`${animKey}-stroke`}
+              d="M4 5 H84 M44 5 V8.5"
+              stroke="var(--primary)"
+              strokeOpacity="0.82"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              pathLength={1}
+              className="kashmir-draw kashmir-draw-now"
+            />
+          </svg>
+          <div className="inline-grid items-center">
+            <span
+              aria-hidden="true"
+              className="col-start-1 row-start-1 select-none px-1 py-1 font-serif text-3xl leading-none text-foreground/15"
+            >
+              कॉशुर
+            </span>
+            <span
+              key={animKey}
+              lang="ks-Deva"
+              className="script-sweep-ltr col-start-1 row-start-1 px-1 py-1 font-serif text-3xl leading-none text-foreground"
+              style={{ animationDelay: "90ms" }}
+            >
+              कॉशुर
+            </span>
+          </div>
+        </div>
+        <div className="flex w-full items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">→ Left to right</span>
+          {replayCue}
+        </div>
+      </button>
     );
   }
 
   if (scriptName === "Sharada") {
     return (
-      <div className="mb-4 flex min-h-24 flex-col justify-between gap-3 border-b border-border/75 pb-4">
+      <button
+        type="button"
+        onClick={triggerReplay}
+        onPointerEnter={(event) => {
+          if (!disableHoverReplay && event.pointerType === "mouse") {
+            triggerReplay();
+          }
+        }}
+        aria-label="Replay Sharada script stroke-draw animation"
+        className={buttonClassName}
+      >
         <svg
           viewBox="0 0 92 38"
           fill="none"
           aria-hidden="true"
-          className="h-9 w-[5.75rem] text-foreground"
+          className="h-10 w-[5.75rem] text-foreground"
         >
+          {/* Faint manuscript guide beneath the animated Sharada ink strokes */}
+          <g className="text-foreground/15">
+            <path
+              d="M8 9 H40 M24 9 V30 M13 15 C13 24 20 28 28 24 C34 21 36 15 31 14 C27 13 24 18 29 22 C33 25 38 27 42 29"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M52 9 H82 M56 14 C56 21 63 23 68 18 C72 14 72 9 72 9 V29 M64 23 C69 24 75 27 80 30"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
           {/* Classical Sharada head-stroke and curved manuscript ligature motif */}
-          <path
-            d="M8 9 H40 M24 9 V30 M13 15 C13 24 20 28 28 24 C34 21 36 15 31 14 C27 13 24 18 29 22 C33 25 38 27 42 29"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            pathLength={1}
-            className="kashmir-draw kashmir-draw-now"
-          />
-          <path
-            d="M52 9 H82 M56 14 C56 21 63 23 68 18 C72 14 72 9 72 9 V29 M64 23 C69 24 75 27 80 30"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            pathLength={1}
-            className="kashmir-draw kashmir-draw-now"
-            style={{ animationDelay: "120ms" }}
-          />
+          <g key={animKey}>
+            <path
+              d="M8 9 H40 M24 9 V30 M13 15 C13 24 20 28 28 24 C34 21 36 15 31 14 C27 13 24 18 29 22 C33 25 38 27 42 29"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              className="kashmir-draw kashmir-draw-now"
+            />
+            <path
+              d="M52 9 H82 M56 14 C56 21 63 23 68 18 C72 14 72 9 72 9 V29 M64 23 C69 24 75 27 80 30"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              className="kashmir-draw kashmir-draw-now"
+              style={{ animationDelay: "140ms" }}
+            />
+          </g>
         </svg>
-        <p className="text-xs text-muted-foreground">c. 8th century · Birch bark &amp; stone</p>
-      </div>
+        <div className="flex w-full items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">
+            c. 8th century · Birch bark &amp; stone
+          </span>
+          {replayCue}
+        </div>
+      </button>
     );
   }
 

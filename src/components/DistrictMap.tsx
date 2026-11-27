@@ -1,5 +1,6 @@
+import { createClientOnlyFn } from "@tanstack/react-start";
 import { ArrowUpRight, Check, Link2 } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { SectionHeading } from "@/components/PageIntro";
 import { AnimatedNumber, Reveal } from "@/components/Reveal";
@@ -25,7 +26,14 @@ import {
   valleySummary,
   type MapMetric,
 } from "@/data/stats";
+import type { GsapClientRuntime } from "@/lib/gsap.client";
 import { cn } from "@/lib/utils";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const loadClientGsap = createClientOnlyFn(async (): Promise<GsapClientRuntime | null> => {
+  const { loadGsap } = await import("@/lib/gsap.client");
+  return loadGsap();
+});
 
 export interface DistrictMapProps {
   selectedId?: string;
@@ -58,9 +66,29 @@ export function DistrictMap({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const gsapRuntimeRef = useRef<GsapClientRuntime | null>(null);
+  const metricGroupRef = useRef<HTMLDivElement>(null);
+  const mapPathsGroupRef = useRef<SVGGElement>(null);
+  const legendBarRef = useRef<HTMLSpanElement>(null);
+  const focusRingRef = useRef<SVGCircleElement>(null);
+  const selectedOutlineRef = useRef<SVGPathElement>(null);
+  const asideHighlightRef = useRef<HTMLDivElement>(null);
+  const prevMetricRef = useRef<MapMetric | null>(null);
+  const prevSelectedShapeRef = useRef<{ id: string; labelX: number; labelY: number } | null>(null);
 
   const selectedId = controlledSelectedId ?? internalSelectedId;
   const metric = controlledMetric ?? internalMetric;
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadClientGsap().then((runtime) => {
+      if (cancelled || !runtime) return;
+      gsapRuntimeRef.current = runtime;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSelectDistrict = (id: string) => {
     if (onSelectDistrict) {
@@ -99,6 +127,130 @@ export function DistrictMap({
   const selected = districtStats.find((district) => district.id === selectedId) ?? districtStats[0];
   const selectedShape =
     mappedDistricts.find((district) => district.id === selected.id) ?? mappedDistricts[0];
+
+  useIsomorphicLayoutEffect(() => {
+    const prevMetric = prevMetricRef.current;
+    prevMetricRef.current = metric;
+    if (prevMetric === null || prevMetric === metric) return;
+
+    const runtime = gsapRuntimeRef.current;
+    if (!runtime || runtime.prefersReducedMotion()) return;
+
+    if (metricGroupRef.current) {
+      const activePill = metricGroupRef.current.querySelector<HTMLElement>(
+        `[data-metric-pill="${metric}"]`,
+      );
+      if (activePill) {
+        runtime.gsap.fromTo(
+          activePill,
+          { scale: 0.94 },
+          {
+            scale: 1,
+            duration: 0.24,
+            ease: "back.out(2)",
+            overwrite: "auto",
+            clearProps: "transform",
+          },
+        );
+      }
+    }
+
+    if (mapPathsGroupRef.current) {
+      const paths = Array.from(mapPathsGroupRef.current.querySelectorAll<SVGPathElement>("path"));
+      if (paths.length > 0) {
+        runtime.gsap.fromTo(
+          paths,
+          { fillOpacity: 0.72 },
+          {
+            fillOpacity: 1,
+            duration: 0.26,
+            stagger: { each: 0.015, from: "start" },
+            ease: "power2.out",
+            overwrite: "auto",
+            clearProps: "fillOpacity",
+          },
+        );
+      }
+    }
+
+    if (legendBarRef.current && metric !== "districts") {
+      runtime.gsap.fromTo(
+        legendBarRef.current,
+        { scaleX: 0.88, opacity: 0.55, transformOrigin: "0% 50%" },
+        {
+          scaleX: 1,
+          opacity: 1,
+          duration: 0.24,
+          ease: "power2.out",
+          overwrite: "auto",
+          clearProps: "transform,opacity",
+        },
+      );
+    }
+  }, [metric]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!selectedShape) return;
+    const prevShape = prevSelectedShapeRef.current;
+    prevSelectedShapeRef.current = {
+      id: selectedShape.id,
+      labelX: selectedShape.labelX,
+      labelY: selectedShape.labelY,
+    };
+
+    if (!prevShape || prevShape.id === selectedShape.id) return;
+
+    const runtime = gsapRuntimeRef.current;
+    if (!runtime || runtime.prefersReducedMotion()) return;
+
+    if (focusRingRef.current) {
+      const dx = prevShape.labelX - selectedShape.labelX;
+      const dy = prevShape.labelY - selectedShape.labelY;
+      runtime.gsap.fromTo(
+        focusRingRef.current,
+        { x: dx, y: dy, scale: 0.74, opacity: 0.9, transformOrigin: "50% 50%" },
+        {
+          x: 0,
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.34,
+          ease: "power2.out",
+          overwrite: "auto",
+          clearProps: "transform,opacity",
+        },
+      );
+    }
+
+    if (selectedOutlineRef.current) {
+      runtime.gsap.fromTo(
+        selectedOutlineRef.current,
+        { strokeOpacity: 0.35 },
+        {
+          strokeOpacity: 1,
+          duration: 0.24,
+          ease: "power2.out",
+          overwrite: "auto",
+          clearProps: "strokeOpacity",
+        },
+      );
+    }
+
+    if (asideHighlightRef.current) {
+      runtime.gsap.fromTo(
+        asideHighlightRef.current,
+        { y: 5, opacity: 0.74 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.24,
+          ease: "power2.out",
+          overwrite: "auto",
+          clearProps: "transform,opacity",
+        },
+      );
+    }
+  }, [selectedShape]);
   const inspected =
     mappedDistricts.find((district) => district.id === hoveredId)?.stats ?? selected;
   const literacy = getLiteracyRate(selected);
@@ -172,6 +324,7 @@ export function DistrictMap({
         <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card">
           <div className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:px-5 xl:flex-row xl:items-center xl:justify-between">
             <div
+              ref={metricGroupRef}
               role="group"
               aria-label="Choose map shading"
               className="flex flex-wrap items-center gap-2"
@@ -183,13 +336,14 @@ export function DistrictMap({
                   <button
                     key={item.id}
                     type="button"
+                    data-metric-pill={item.id}
                     aria-pressed={isActive}
                     onClick={() => handleSelectMetric(item.id)}
                     className={cn(
-                      "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border text-muted-foreground hover:bg-accent hover:text-foreground",
+                        ? "border-primary bg-primary text-primary-foreground shadow-xs"
+                        : "border-border text-muted-foreground hover:border-primary/40 hover:bg-accent hover:text-foreground",
                     )}
                   >
                     <span>{item.label}</span>
@@ -244,57 +398,73 @@ export function DistrictMap({
                   literacy figures refer to Census 2011, and local business figures refer to ASUSE
                   2025.
                 </desc>
-                {mappedDistricts.map((district) => {
-                  const value = getDistrictMetricValue(district.stats, metric);
-                  const isSelected = district.id === selectedId;
-                  const isHovered = district.id === hoveredId;
-                  return (
-                    <path
-                      key={district.id}
-                      d={district.path}
-                      fill={fill(district)}
-                      fillRule="evenodd"
-                      stroke={
-                        isSelected || isHovered ? "var(--foreground)" : "var(--muted-foreground)"
-                      }
-                      strokeWidth={isSelected ? 2.5 : isHovered ? 2 : 1}
-                      vectorEffect="non-scaling-stroke"
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`${district.name} district`}
-                      aria-pressed={isSelected}
-                      onClick={() => handleSelectDistrict(district.id)}
-                      onMouseEnter={() => setHoveredId(district.id)}
-                      onMouseLeave={() =>
-                        setHoveredId((current) => (current === district.id ? null : current))
-                      }
-                      onFocus={() => setHoveredId(district.id)}
-                      onBlur={() =>
-                        setHoveredId((current) => (current === district.id ? null : current))
-                      }
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          handleSelectDistrict(district.id);
+                <g ref={mapPathsGroupRef}>
+                  {mappedDistricts.map((district) => {
+                    const value = getDistrictMetricValue(district.stats, metric);
+                    const isSelected = district.id === selectedId;
+                    const isHovered = district.id === hoveredId;
+                    return (
+                      <path
+                        key={district.id}
+                        d={district.path}
+                        fill={fill(district)}
+                        fillRule="evenodd"
+                        stroke={
+                          isSelected || isHovered ? "var(--foreground)" : "var(--muted-foreground)"
                         }
-                      }}
-                      className="cursor-pointer transition-[fill,stroke,opacity] duration-250 hover:opacity-90 focus-visible:stroke-foreground focus-visible:[stroke-width:3] focus-visible:outline-none motion-reduce:transition-none"
-                    >
-                      <title>{`${district.name}: ${formatDistrictMetric(value, metric)} ${metricUnitLabel}`}</title>
-                    </path>
-                  );
-                })}
+                        strokeWidth={isSelected ? 2.5 : isHovered ? 2 : 1}
+                        vectorEffect="non-scaling-stroke"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${district.name} district`}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectDistrict(district.id)}
+                        onMouseEnter={() => setHoveredId(district.id)}
+                        onMouseLeave={() =>
+                          setHoveredId((current) => (current === district.id ? null : current))
+                        }
+                        onFocus={() => setHoveredId(district.id)}
+                        onBlur={() =>
+                          setHoveredId((current) => (current === district.id ? null : current))
+                        }
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            handleSelectDistrict(district.id);
+                          }
+                        }}
+                        className="cursor-pointer transition-[fill,stroke,stroke-width,opacity] duration-200 ease-out hover:opacity-90 focus-visible:stroke-foreground focus-visible:[stroke-width:3] focus-visible:outline-none motion-reduce:transition-none"
+                      >
+                        <title>{`${district.name}: ${formatDistrictMetric(value, metric)} ${metricUnitLabel}`}</title>
+                      </path>
+                    );
+                  })}
+                </g>
+                {selectedShape ? (
+                  <path
+                    ref={selectedOutlineRef}
+                    d={selectedShape.path}
+                    fill="none"
+                    fillRule="evenodd"
+                    stroke="var(--foreground)"
+                    strokeWidth={2.5}
+                    vectorEffect="non-scaling-stroke"
+                    pointerEvents="none"
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <g aria-hidden="true" pointerEvents="none">
                   {selectedShape ? (
                     <circle
+                      ref={focusRingRef}
                       cx={selectedShape.labelX}
                       cy={selectedShape.labelY}
                       r={22}
                       fill="none"
                       stroke="var(--primary)"
-                      strokeOpacity={0.35}
-                      strokeWidth={1.5}
-                      className="hidden sm:block transition-opacity duration-200"
+                      strokeOpacity={0.45}
+                      strokeWidth={1.75}
+                      className="hidden sm:block"
                     />
                   ) : null}
                   {mappedDistricts.map((district) => (
@@ -368,6 +538,7 @@ export function DistrictMap({
                   <>
                     <span className="tabular-nums">{formatDistrictMetric(minimum, metric)}</span>
                     <span
+                      ref={legendBarRef}
                       className="h-2.5 w-28 rounded-full"
                       style={{ background: `linear-gradient(to right, ${tint(20)}, ${tint(85)})` }}
                       aria-hidden="true"
@@ -392,7 +563,7 @@ export function DistrictMap({
                       aria-pressed={district.id === selectedId}
                       onClick={() => handleSelectDistrict(district.id)}
                       className={cn(
-                        "flex min-h-10 cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "flex min-h-10 cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         district.id === selectedId
                           ? "border-primary bg-accent text-primary"
                           : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -459,7 +630,10 @@ export function DistrictMap({
                 {formatCount(selected.establishmentWorkers)}, NSO ASUSE 2025.
               </p>
 
-              <div className="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3.5">
+              <div
+                ref={asideHighlightRef}
+                className="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3.5"
+              >
                 <div className="flex flex-wrap gap-1.5">
                   {selectedRank !== null ? (
                     <span className="rounded-full border border-primary/30 bg-background px-2.5 py-0.5 text-xs font-semibold text-primary">

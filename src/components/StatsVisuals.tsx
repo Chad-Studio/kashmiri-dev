@@ -1,3 +1,4 @@
+import { createClientOnlyFn } from "@tanstack/react-start";
 import {
   ArrowDown,
   ArrowDownToLine,
@@ -7,7 +8,15 @@ import {
   ArrowUpRight,
   Check,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 
 import { SectionHeading } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
@@ -32,7 +41,14 @@ import {
   type MapMetric,
   type VisualTone,
 } from "@/data/stats";
+import type { GsapClientRuntime, GsapFlipState, GsapFlipTimeline } from "@/lib/gsap.client";
 import { cn } from "@/lib/utils";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const loadClientGsap = createClientOnlyFn(async (): Promise<GsapClientRuntime | null> => {
+  const { loadGsap } = await import("@/lib/gsap.client");
+  return loadGsap();
+});
 
 export type DistrictExplorerView = "chart" | "compare" | "table";
 
@@ -209,7 +225,7 @@ export function ValleyHundredSection({
                     setHoveredSegment(null);
                   }}
                   className={cn(
-                    "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -394,6 +410,7 @@ export interface DistrictExplorerTabsProps {
   chartMode?: "metric" | "literacyGap";
   onChangeChartMode?: (mode: "metric" | "literacyGap") => void;
   onSwapDistricts?: () => void;
+  captureRankFlipRef?: RefObject<(() => void) | null>;
 }
 
 export function DistrictExplorerTabs({
@@ -409,14 +426,56 @@ export function DistrictExplorerTabs({
   chartMode: controlledChartMode,
   onChangeChartMode,
   onSwapDistricts,
+  captureRankFlipRef,
 }: DistrictExplorerTabsProps) {
   const [internalChartMode, setInternalChartMode] = useState<"metric" | "literacyGap">("metric");
   const chartMode = controlledChartMode ?? internalChartMode;
   const prevMetricRef = useRef(metric);
+  const prevChartModeRef = useRef(chartMode);
   const [sortField, setSortField] = useState<TableSortField>("population");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [csvDownloaded, setCsvDownloaded] = useState(false);
   const csvTimerRef = useRef<number | null>(null);
+  const gsapRuntimeRef = useRef<GsapClientRuntime | null>(null);
+  const rankingListRef = useRef<HTMLOListElement>(null);
+  const literacyGapListRef = useRef<HTMLDivElement>(null);
+  const tableBodyRef = useRef<HTMLTableSectionElement>(null);
+  const pendingRankFlipRef = useRef<GsapFlipState | null>(null);
+  const pendingTableFlipRef = useRef<GsapFlipState | null>(null);
+  const rankFlipTimelineRef = useRef<GsapFlipTimeline | null>(null);
+  const tableFlipTimelineRef = useRef<GsapFlipTimeline | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadClientGsap().then((runtime) => {
+      if (cancelled || !runtime) return;
+      gsapRuntimeRef.current = runtime;
+    });
+    return () => {
+      cancelled = true;
+      rankFlipTimelineRef.current?.kill();
+      tableFlipTimelineRef.current?.kill();
+    };
+  }, []);
+
+  const captureRankingFlipState = useCallback(() => {
+    const runtime = gsapRuntimeRef.current;
+    const listEl = rankingListRef.current;
+    if (!runtime || !listEl || runtime.prefersReducedMotion()) return;
+    rankFlipTimelineRef.current?.progress(1).kill();
+    const items = listEl.querySelectorAll<HTMLElement>("[data-flip-id]");
+    if (items.length > 0) {
+      pendingRankFlipRef.current = runtime.Flip.getState(items);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!captureRankFlipRef) return;
+    captureRankFlipRef.current = captureRankingFlipState;
+    return () => {
+      captureRankFlipRef.current = null;
+    };
+  }, [captureRankFlipRef, captureRankingFlipState]);
 
   useEffect(() => {
     if (prevMetricRef.current !== metric) {
@@ -588,6 +647,15 @@ export function DistrictExplorerTabs({
   }, [sortField, sortDir]);
 
   const toggleSort = (field: TableSortField) => {
+    const runtime = gsapRuntimeRef.current;
+    const tbodyEl = tableBodyRef.current;
+    if (runtime && tbodyEl && !runtime.prefersReducedMotion()) {
+      tableFlipTimelineRef.current?.progress(1).kill();
+      const rows = tbodyEl.querySelectorAll<HTMLElement>("tr[data-flip-id]");
+      if (rows.length > 0) {
+        pendingTableFlipRef.current = runtime.Flip.getState(rows);
+      }
+    }
     if (sortField === field) {
       setSortDir((current) => (current === "desc" ? "asc" : "desc"));
     } else {
@@ -627,6 +695,94 @@ export function DistrictExplorerTabs({
   const rankScaleMax = isRateMetric(effectiveChartMetric)
     ? 100
     : Math.max(...rankedDistricts.map((entry) => entry.value), 1);
+
+  useIsomorphicLayoutEffect(() => {
+    const prevMode = prevChartModeRef.current;
+    prevChartModeRef.current = chartMode;
+
+    const flipState = pendingRankFlipRef.current;
+    pendingRankFlipRef.current = null;
+    const runtime = gsapRuntimeRef.current;
+    if (!runtime || view !== "chart" || runtime.prefersReducedMotion()) return;
+
+    if (chartMode === "metric" && rankingListRef.current) {
+      const targets = Array.from(
+        rankingListRef.current.querySelectorAll<HTMLElement>("[data-flip-id]"),
+      );
+      if (targets.length === 0) return;
+
+      if (flipState && prevMode === "metric") {
+        rankFlipTimelineRef.current?.kill();
+        rankFlipTimelineRef.current = runtime.Flip.from(flipState, {
+          targets,
+          duration: 0.42,
+          ease: "power2.out",
+          stagger: { each: 0.02, from: "start" },
+          scale: false,
+          simple: true,
+          clearProps: "transform",
+        });
+      } else if (prevMode === "literacyGap") {
+        runtime.gsap.fromTo(
+          targets,
+          { autoAlpha: 0, y: 8 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.28,
+            stagger: { each: 0.018, from: "start" },
+            ease: "power2.out",
+            overwrite: "auto",
+            clearProps: "transform,opacity,visibility",
+          },
+        );
+      }
+    } else if (
+      chartMode === "literacyGap" &&
+      prevMode !== "literacyGap" &&
+      literacyGapListRef.current
+    ) {
+      const rows = Array.from(literacyGapListRef.current.children);
+      if (rows.length === 0) return;
+      runtime.gsap.fromTo(
+        rows,
+        { autoAlpha: 0, y: 8 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.28,
+          stagger: { each: 0.018, from: "start" },
+          ease: "power2.out",
+          overwrite: "auto",
+          clearProps: "transform,opacity,visibility",
+        },
+      );
+    }
+  }, [effectiveChartMetric, chartMode, view]);
+
+  useIsomorphicLayoutEffect(() => {
+    const flipState = pendingTableFlipRef.current;
+    pendingTableFlipRef.current = null;
+    const runtime = gsapRuntimeRef.current;
+    const tbodyEl = tableBodyRef.current;
+    if (!flipState || !runtime || !tbodyEl || view !== "table" || runtime.prefersReducedMotion()) {
+      return;
+    }
+
+    const rows = Array.from(tbodyEl.querySelectorAll<HTMLElement>("tr[data-flip-id]"));
+    if (rows.length === 0) return;
+
+    tableFlipTimelineRef.current?.kill();
+    tableFlipTimelineRef.current = runtime.Flip.from(flipState, {
+      targets: rows,
+      duration: 0.36,
+      ease: "power2.out",
+      stagger: { each: 0.014, from: "start" },
+      scale: false,
+      simple: true,
+      clearProps: "transform",
+    });
+  }, [sortField, sortDir, view]);
 
   return (
     <section
@@ -697,12 +853,14 @@ export function DistrictExplorerTabs({
                     onChange={(event) => {
                       const next = event.target.value;
                       if (next === "literacyGap") {
+                        pendingRankFlipRef.current = null;
                         if (onChangeChartMode) {
                           onChangeChartMode("literacyGap");
                         } else {
                           setInternalChartMode("literacyGap");
                         }
                       } else {
+                        captureRankingFlipState();
                         if (!onChangeChartMode) {
                           setInternalChartMode("metric");
                         }
@@ -723,6 +881,7 @@ export function DistrictExplorerTabs({
 
               {chartMode === "metric" ? (
                 <ol
+                  ref={rankingListRef}
                   className="mt-4 space-y-1.5"
                   aria-label="Ten districts ranked by selected metric"
                 >
@@ -730,7 +889,7 @@ export function DistrictExplorerTabs({
                     const isSelected = entry.id === selectedId;
                     const barScale = Math.min(1, Math.max(0.02, entry.value / rankScaleMax));
                     return (
-                      <li key={entry.id}>
+                      <li key={entry.id} data-flip-id={entry.id}>
                         <button
                           type="button"
                           aria-pressed={isSelected}
@@ -790,7 +949,7 @@ export function DistrictExplorerTabs({
                       Male literacy
                     </span>
                   </div>
-                  <div className="space-y-1.5">
+                  <div ref={literacyGapListRef} className="space-y-1.5">
                     {literacyGapDistricts.map((row) => {
                       const isSelected = row.id === selectedId;
                       return (
@@ -1162,13 +1321,14 @@ export function DistrictExplorerTabs({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border">
+                    <tbody ref={tableBodyRef} className="divide-y divide-border">
                       {sortedDistricts.map((district) => {
                         const isSelected = district.id === selectedId;
                         const literacy = getLiteracyRate(district);
                         return (
                           <tr
                             key={district.id}
+                            data-flip-id={district.id}
                             onClick={() => onSelectDistrict(district.id)}
                             className={cn(
                               "cursor-pointer transition-colors hover:bg-muted/40",

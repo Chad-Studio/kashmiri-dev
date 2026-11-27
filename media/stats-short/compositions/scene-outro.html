@@ -1,0 +1,139 @@
+<template>
+  <style>
+    
+  @font-face {
+    font-family: "Newsreader Variable";
+    font-style: normal;
+    font-weight: 200 800;
+    src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Newsreader Variable";
+    font-style: italic;
+    font-weight: 200 800;
+    src: url("assets/fonts/newsreader-latin-wght-italic.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Source Sans 3 Variable";
+    font-style: normal;
+    font-weight: 200 900;
+    src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Source Sans 3 Variable";
+    font-style: italic;
+    font-weight: 200 900;
+    src: url("assets/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2-variations");
+  }
+
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    font-family: "Source Sans 3 Variable", sans-serif;
+  }
+  .clip { position: absolute; inset: 0; }
+  .serif { font-family: "Newsreader Variable", serif; font-optical-sizing: auto; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+    #root { background: #f6e9de; color: #260f06; }
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 60% at 50% 35%, rgba(218, 64, 0, 0.14), transparent 72%);
+      pointer-events: none;
+    }
+    .lockup {
+      position: absolute;
+      left: 120px;
+      top: 340px;
+      width: 656px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 26px;
+    }
+    .emblem-box {
+      width: 224px;
+      height: 224px;
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 36px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .emblem-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .eyebrow {
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9e2d00;
+    }
+    .headline {
+      font-size: 82px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      color: #260f06;
+    }
+    .cta-bar {
+      background: #bf3700;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 34px;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .scope-note {
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #6b3820;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-outro" data-width="1080" data-height="1920">
+    <div id="outro-stage" class="clip" data-start="0" data-duration="5" data-hold="true">
+      <div class="bg-glow" data-layout-ignore="true"></div>
+      
+    <svg data-layout-ignore="true" style="position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none" viewBox="0 0 1080 1920" aria-hidden="true">
+      <line x1="120" y1="240" x2="960" y2="240" stroke="rgba(158, 45, 0, 0.11)" stroke-width="2" />
+      <circle cx="120" cy="240" r="5" fill="rgba(158, 45, 0, 0.11)" />
+      <circle cx="960" cy="240" r="5" fill="rgba(158, 45, 0, 0.11)" />
+      <path d="M0,1740 L180,1625 L340,1685 L540,1560 L720,1665 L895,1590 L1080,1700 L1080,1920 L0,1920 Z" fill="rgba(191, 55, 0, 0.04)" />
+      <path d="M0,1805 L220,1690 L430,1755 L640,1630 L840,1725 L1080,1660 L1080,1920 L0,1920 Z" fill="rgba(191, 55, 0, 0.07)" />
+    </svg>
+  
+      <div class="lockup" id="outro-lockup">
+        <div class="emblem-box" id="outro-emblem">
+          <img src="assets/images/brand-icon.png" alt="Kashmiri.dev mark" />
+        </div>
+        <div class="eyebrow" id="outro-eyebrow">10 Kashmir Valley Districts · Ad-Free</div>
+        <div class="headline serif" id="outro-headline">Kashmir Valley in Numbers</div>
+        <div class="cta-bar" id="outro-cta">kashmiri.dev/stats</div>
+        <div class="scope-note" id="outro-scope">
+          Census 2011 · NSO ASUSE &amp; Telecom 2025<br />
+          Explore maps, district ranks &amp; sources
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-emblem", { opacity: 0.45, scale: 0.84, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.42, ease: "expo.out" }, 0);
+    tl.fromTo("#outro-eyebrow", { opacity: 0.4, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.08);
+    tl.fromTo("#outro-headline", { opacity: 0.3, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.14);
+    tl.fromTo("#outro-cta", { opacity: 0, scale: 0.94, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.4)" }, 0.32);
+    tl.fromTo("#outro-scope", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.5);
+    window.__timelines["scene-outro"] = tl;
+  </script>
+</template>

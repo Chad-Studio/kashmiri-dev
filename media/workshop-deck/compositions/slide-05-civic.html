@@ -1,0 +1,218 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 68px 110px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .s5-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e2d00;
+      margin-bottom: 8px;
+    }
+    .s5-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 66px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .s5-notice {
+      font-size: 30px;
+      font-weight: 700;
+      color: #8a4500;
+      background: #fcecd2;
+      border: 2px solid #e6b873;
+      border-radius: 999px;
+      padding: 10px 24px;
+      white-space: nowrap;
+    }
+    .s5-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .s5-card {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 22px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .s5-card-alert {
+      border-color: #bf3700;
+    }
+    .s5-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .s5-card-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 50px;
+      font-weight: 600;
+    }
+    .s5-tag {
+      font-size: 32px;
+      font-weight: 700;
+      color: #9e2d00;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s5-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .s5-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      font-size: 40px;
+      line-height: 1.32;
+      color: #260f06;
+    }
+    .s5-num {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: #f5e4d5;
+      border: 2px solid #cca387;
+      color: #9e2d00;
+      font-size: 28px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .s5-foot {
+      font-size: 28px;
+      color: #6b3820;
+    }
+  </style>
+
+  <div id="root" data-composition-id="slide-civic" data-width="1920" data-height="1080">
+    <header class="s5-head">
+      <div>
+        <p class="s5-eyebrow">05 · Practical Rights &amp; Helplines</p>
+        <h2 class="s5-title">Civic Toolkit</h2>
+      </div>
+      <span class="s5-notice">Educational guide · Not legal advice</span>
+    </header>
+
+    <div class="s5-cols">
+      <article class="s5-card" id="s5-rti">
+        <div class="s5-card-top">
+          <h3 class="s5-card-title">File an RTI</h3>
+          <span class="s5-tag">RTI Act, 2005</span>
+        </div>
+        <ol class="s5-steps">
+          <li class="s5-step">
+            <span class="s5-num">01</span>
+            <span>Write one clear question to the Public Information Officer (PIO).</span>
+          </li>
+          <li class="s5-step" id="s5-frag-1">
+            <span class="s5-num">02</span>
+            <span>Pay the ₹10 fee (BPL applicants pay nothing) or submit on rtionline.gov.in.</span>
+          </li>
+          <li class="s5-step">
+            <span class="s5-num">03</span>
+            <span>The PIO must answer within 30 days; appeal if unanswered.</span>
+          </li>
+        </ol>
+      </article>
+
+      <article class="s5-card s5-card-alert" id="s5-frag-2">
+        <div class="s5-card-top">
+          <h3 class="s5-card-title">Report Cybercrime</h3>
+          <span class="s5-tag">Helpline 1930</span>
+        </div>
+        <ol class="s5-steps">
+          <li class="s5-step">
+            <span class="s5-num">01</span>
+            <span>Call <strong>1930</strong> at once for UPI, card, or wallet fraud to help freeze funds.</span>
+          </li>
+          <li class="s5-step">
+            <span class="s5-num">02</span>
+            <span>Save screenshots, chat IDs, and transaction numbers; report at cybercrime.gov.in.</span>
+          </li>
+          <li class="s5-step">
+            <span class="s5-num">03</span>
+            <span>Never share OTPs or PINs — no bank or officer ever asks for them.</span>
+          </li>
+        </ol>
+      </article>
+    </div>
+
+    <p class="s5-foot">Also covered: Consumer Helpline 1915 &amp; PIB Fact Check · kashmiri.dev/civic-guide</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slide 5 runs 40..50s; fragments at 42.5s (local 2.5) and 45.5s (local 5.5).
+    tl.fromTo(
+      "#s5-frag-1",
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+      1.7,
+    );
+    tl.fromTo(
+      "#s5-frag-2",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      4.7,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["slide-civic"] = tl;
+  </script>
+</template>

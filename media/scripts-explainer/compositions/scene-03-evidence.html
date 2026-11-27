@@ -1,0 +1,219 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 132px 110px 214px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .e3-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 32px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .e3-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 62px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .e3-cap {
+      font-size: 30px;
+      font-weight: 700;
+      color: #9e2d00;
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 999px;
+      padding: 8px 22px;
+    }
+    .e3-legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .e3-legend-label {
+      font-size: 30px;
+      font-weight: 700;
+      color: #6b3820;
+    }
+    .e3-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 2px solid;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .e3-est {
+      color: #145c39;
+      background: #e6f5ec;
+      border-color: #a1d1b5;
+    }
+    .e3-deb {
+      color: #8a4500;
+      background: #fcecd2;
+      border-color: #e6b873;
+    }
+    .e3-tra {
+      color: #184d80;
+      background: #e4effa;
+      border-color: #a8c7e8;
+    }
+    .e3-timeline-box {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 22px;
+      padding: 34px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .e3-examples {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .e3-item {
+      border-top: 4px solid #e0c1aa;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .e3-item-est {
+      border-top-color: #145c39;
+    }
+    .e3-item-deb {
+      border-top-color: #8a4500;
+    }
+    .e3-item-tra {
+      border-top-color: #184d80;
+    }
+    .e3-item-year {
+      font-size: 28px;
+      font-weight: 700;
+      color: #6b3820;
+      font-variant-numeric: tabular-nums;
+    }
+    .e3-item-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: #260f06;
+    }
+    .e3-item-desc {
+      font-size: 32px;
+      line-height: 1.35;
+      color: #4b2414;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-evidence" data-width="1920" data-height="1080">
+    <header class="e3-head">
+      <h2 class="e3-title">How Historical Evidence Works</h2>
+      <span class="e3-cap">Timeline stops at 1947</span>
+    </header>
+
+    <div class="e3-legend-bar" id="e3-legend">
+      <span class="e3-legend-label">Evidence legend:</span>
+      <span class="e3-pill e3-est">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        Established evidence
+      </span>
+      <span class="e3-pill e3-deb">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 3v18M5 8h14M5 8l-2.5 5a3 3 0 005 0L5 8zm14 0l-2.5 5a3 3 0 005 0L19 8zM8 21h8" />
+        </svg>
+        Scholarly debate
+      </span>
+      <span class="e3-pill e3-tra">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          <path d="M10 8h4M10 12h4M10 16h2" />
+        </svg>
+        Legend / tradition
+      </span>
+    </div>
+
+    <div class="e3-timeline-box">
+      <svg viewBox="0 0 1620 56" width="1620" height="56" aria-hidden="true">
+        <line x1="20" y1="28" x2="1600" y2="28" stroke="#e0c1aa" stroke-width="4" />
+        <line id="e3-axis" x1="20" y1="28" x2="1600" y2="28" stroke="#bf3700" stroke-width="5" pathLength="100" />
+        <circle id="e3-n1" cx="60" cy="28" r="13" fill="#145c39" />
+        <circle id="e3-n2" cx="840" cy="28" r="13" fill="#184d80" />
+        <circle id="e3-n3" cx="1280" cy="28" r="13" fill="#8a4500" />
+        <circle id="e3-n4" cx="1590" cy="28" r="13" fill="#bf3700" />
+      </svg>
+
+      <div class="e3-examples">
+        <article class="e3-item e3-item-est" id="e3-card-1">
+          <span class="e3-item-year">Late 4th millennium BCE</span>
+          <h3 class="e3-item-title">Burzahom &amp; Gufkral</h3>
+          <p class="e3-item-desc">Archaeology confirms pit structures, bone tools, and farming.</p>
+        </article>
+
+        <article class="e3-item e3-item-tra" id="e3-card-2">
+          <span class="e3-item-year">c. 6th–8th century CE</span>
+          <h3 class="e3-item-title">Nilamata Purana</h3>
+          <p class="e3-item-desc">Preserves sacred lake and Naga stories — not literal geology.</p>
+        </article>
+
+        <article class="e3-item e3-item-deb" id="e3-card-3">
+          <span class="e3-item-year">c. 1148–1150 CE</span>
+          <h3 class="e3-item-title">Rajatarangini</h3>
+          <p class="e3-item-desc">Later books match coins; earliest kings lack firm dates.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Scene runs 21..33s (local 0..12s). Grow axis and reveal each piece sequentially.
+    tl.fromTo(
+      "#e3-axis",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 9.0, ease: "power2.inOut" },
+      0.3,
+    );
+    tl.fromTo("#e3-card-1", { opacity: 0.25, y: 16 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 1.2);
+    tl.fromTo("#e3-card-2", { opacity: 0.2, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 4.5);
+    tl.fromTo("#e3-card-3", { opacity: 0.2, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 7.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-03-evidence"] = tl;
+  </script>
+</template>

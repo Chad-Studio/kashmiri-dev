@@ -1,0 +1,125 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "Source Sans 3 Variable", sans-serif;
+    }
+    .cb-wrap {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cb-chapters {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+    .cb-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #6b3820;
+      white-space: nowrap;
+    }
+    .cb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #cca387;
+      flex-shrink: 0;
+    }
+    .cb-track {
+      position: relative;
+      height: 6px;
+      width: 100%;
+      background: #e0c1aa;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cb-fill {
+      position: absolute;
+      inset: 0;
+      background: #bf3700;
+      transform-origin: left center;
+      border-radius: 999px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="chapter-bar" data-width="1920" data-height="1080">
+    <div class="cb-wrap">
+      <div class="cb-chapters">
+        <div class="cb-item" id="cb-ch-1"><span class="cb-dot" id="cb-dot-1"></span><span>01 · Koshur</span></div>
+        <div class="cb-item" id="cb-ch-2"><span class="cb-dot" id="cb-dot-2"></span><span>02 · Three Scripts</span></div>
+        <div class="cb-item" id="cb-ch-3"><span class="cb-dot" id="cb-dot-3"></span><span>03 · Evidence (to 1947)</span></div>
+        <div class="cb-item" id="cb-ch-4"><span class="cb-dot" id="cb-dot-4"></span><span>04 · Myth Check</span></div>
+        <div class="cb-item" id="cb-ch-5"><span class="cb-dot" id="cb-dot-5"></span><span>05 · Summary</span></div>
+      </div>
+      <div class="cb-track" id="cb-track">
+        <div class="cb-fill" id="cb-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Linear continuous fill across entire 45s film
+    tl.fromTo(
+      "#cb-fill",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 45, ease: "none" },
+      0,
+    );
+
+    // Chapter active colour swaps at 0s, 7s, 21s, 33s, 40s (closing scene uses dark ember ground)
+    const chapterStarts = [
+      { id: 1, t: 0 },
+      { id: 2, t: 7 },
+      { id: 3, t: 21 },
+      { id: 4, t: 33 },
+      { id: 5, t: 40 },
+    ];
+    chapterStarts.forEach((ch, idx) => {
+      const isDarkClosing = ch.t >= 40;
+      tl.set(
+        `#cb-ch-${ch.id}`,
+        { color: isDarkClosing ? "#ff9a62" : "#9e2d00", fontWeight: 700 },
+        ch.t,
+      );
+      tl.set(
+        `#cb-dot-${ch.id}`,
+        { backgroundColor: isDarkClosing ? "#ff7838" : "#bf3700", scale: 1.35 },
+        ch.t,
+      );
+      if (idx > 0) {
+        const prev = chapterStarts[idx - 1];
+        tl.set(`#cb-ch-${prev.id}`, { color: "#6b3820", fontWeight: 600 }, ch.t);
+        tl.set(`#cb-dot-${prev.id}`, { backgroundColor: "#145c39", scale: 1 }, ch.t);
+      }
+    });
+    // Ensure high WCAG contrast across all 5 labels on dark #331409 closing background (t=40..45s)
+    [1, 2, 3, 4].forEach((id) => {
+      tl.set(`#cb-ch-${id}`, { color: "#f2cab2", fontWeight: 600 }, 40);
+      tl.set(`#cb-dot-${id}`, { backgroundColor: "#7be8b5", scale: 1 }, 40);
+    });
+    tl.set("#cb-track", { backgroundColor: "#522311" }, 40);
+    tl.set("#cb-fill", { backgroundColor: "#ff7838" }, 40);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["chapter-bar"] = tl;
+  </script>
+</template>

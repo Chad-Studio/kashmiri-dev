@@ -1,0 +1,155 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 84px 110px 128px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .s7-left {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    .s7-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s7-crest {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+    .s7-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e2d00;
+    }
+    .s7-url {
+      font-family: "Newsreader Variable", serif;
+      font-size: 92px;
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #260f06;
+    }
+    .s7-accent {
+      color: #9e2d00;
+    }
+    .s7-lead {
+      font-size: 42px;
+      line-height: 1.38;
+      color: #4b2414;
+      max-width: 820px;
+    }
+    .s7-contact {
+      padding-top: 24px;
+      border-top: 2px solid #e0c1aa;
+      width: 100%;
+      font-size: 34px;
+      color: #6b3820;
+    }
+    .s7-contact strong {
+      color: #260f06;
+    }
+    .s7-qr-card {
+      background: #fffaf6;
+      border: 3px solid #bf3700;
+      border-radius: 28px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      justify-self: center;
+    }
+    .s7-qr-img {
+      width: 420px;
+      height: 420px;
+      display: block;
+    }
+    .s7-qr-label {
+      font-size: 36px;
+      font-weight: 700;
+      color: #260f06;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="slide-closing" data-width="1920" data-height="1080">
+    <div class="s7-left" id="s7-left">
+      <div class="s7-brand">
+        <img class="s7-crest" src="assets/images/brand-icon.png" alt="Kashmiri.dev crest" />
+        <span class="s7-eyebrow">07 · Open &amp; Free to Read</span>
+      </div>
+      <h2 class="s7-url">
+        Explore <span class="s7-accent">kashmiri.dev</span>
+      </h2>
+      <p class="s7-lead">
+        History to 1947, Koshur language &amp; counting, 10-district Valley statistics, civic guides, and AI prompts — no ads, no accounts.
+      </p>
+      <p class="s7-contact">
+        Corrections or source suggestions: <strong>hello@kashmiri.dev</strong>
+      </p>
+    </div>
+
+    <div class="s7-qr-card" id="s7-qr-card">
+      <img class="s7-qr-img" src="assets/images/qr-kashmiri.svg" alt="QR code to https://www.kashmiri.dev" />
+      <p class="s7-qr-label">Scan to open https://www.kashmiri.dev</p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Rest frame is at t_local = 5.0s; animate subtle crisp card entrance early so t=5s is settled.
+    tl.fromTo(
+      "#s7-qr-card",
+      { scale: 0.94, opacity: 0.7 },
+      { scale: 1, opacity: 1, duration: 1.4, ease: "power3.out" },
+      0.2,
+    );
+    tl.fromTo(
+      "#s7-left",
+      { opacity: 0.85, y: 10 },
+      { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" },
+      0.1,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["slide-closing"] = tl;
+  </script>
+</template>

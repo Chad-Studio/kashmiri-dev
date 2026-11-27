@@ -1,0 +1,223 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Noto Sans Sharada";
+      font-style: normal;
+      font-weight: 400;
+      src: url("assets/fonts/NotoSansSharada-Regular.ttf") format("truetype");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #331409;
+      background-image: radial-gradient(ellipse 80% 420px at 50% 0%, rgba(255, 120, 56, 0.16), transparent 72%);
+      color: #fff5ed;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 72px 110px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s8-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #823c1d;
+    }
+    .s8-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff7838;
+      margin-bottom: 8px;
+    }
+    .s8-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 66px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #fff5ed;
+    }
+    .s8-badge {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff5ed;
+      background: #471e0f;
+      border: 2px solid #ff7838;
+      border-radius: 999px;
+      padding: 10px 24px;
+      white-space: nowrap;
+    }
+    .s8-body {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .s8-manuscript {
+      background: #471e0f;
+      border: 2px solid #823c1d;
+      border-radius: 24px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      align-items: flex-start;
+    }
+    .s8-unicode {
+      font-family: "Noto Sans Sharada", serif;
+      font-size: 94px;
+      line-height: 1.2;
+      color: #fff5ed;
+    }
+    .s8-note {
+      font-size: 34px;
+      line-height: 1.35;
+      color: #f2cab2;
+    }
+    .s8-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .s8-fact {
+      background: #471e0f;
+      border-left: 6px solid #ff7838;
+      border-radius: 0 18px 18px 0;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s8-fact-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: #ff7838;
+    }
+    .s8-fact-text {
+      font-size: 40px;
+      line-height: 1.32;
+      color: #fff5ed;
+    }
+    .s8-foot {
+      font-size: 28px;
+      color: #f2cab2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="branch-sharada" data-width="1920" data-height="1080">
+    <header class="s8-head">
+      <div>
+        <p class="s8-eyebrow">Branch Deep Dive · Historical Script</p>
+        <h2 class="s8-title">Sharada Script &amp; Sharada Peeth</h2>
+      </div>
+      <span class="s8-badge">Press Back (←) to return</span>
+    </header>
+
+    <div class="s8-body">
+      <div class="s8-manuscript">
+        <svg viewBox="0 0 360 130" width="520" height="188" fill="none" aria-label="Stroke-drawn Sharada manuscript lines">
+          <path
+            id="s8-stroke-1"
+            d="M24 30 H148 M86 30 V106 M42 52 C42 84 68 98 100 84 C124 74 130 52 112 48 C96 44 84 62 104 76 C120 88 140 94 156 102"
+            stroke="#fff5ed"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            pathLength="100"
+          />
+          <path
+            id="s8-stroke-2"
+            d="M196 30 H316 M212 48 C212 74 240 82 260 64 C276 50 276 30 276 30 V104 M244 82 C264 86 288 96 308 108"
+            stroke="#ff7838"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            pathLength="100"
+          />
+        </svg>
+        <p class="s8-unicode" lang="ks-Shrd">𑆑𑆾𑆯𑆶𑆫</p>
+        <p class="s8-note">
+          Top head-stroke (shirorekha) + rounded birch-bark ligatures · Unicode block U+11180
+        </p>
+      </div>
+
+      <div class="s8-facts">
+        <article class="s8-fact" id="s8-f1">
+          <h3 class="s8-fact-title">c. 8th century CE onward</h3>
+          <p class="s8-fact-text">Oldest script used for both Sanskrit and Kashmiri in the Valley.</p>
+        </article>
+        <article class="s8-fact" id="s8-f2">
+          <h3 class="s8-fact-title">Sharada Desh &amp; Sharada Peeth</h3>
+          <p class="s8-fact-text">Kashmir earned the name &ldquo;land of learning&rdquo; around the famous seat on the Kishanganga.</p>
+        </article>
+        <article class="s8-fact" id="s8-f3">
+          <h3 class="s8-fact-title">Birch bark (Bhojapatra) &amp; stone</h3>
+          <p class="s8-fact-text">Preserved manuscripts across mountain winters; rare in daily life today, studied by revivalists.</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="s8-foot">Sources: Kalhana&apos;s Rajatarangini; Kashmiri.dev Language &amp; Utpala Era notes</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Rest frame is at t_local = 5.0s; draw calligraphic strokes cleanly before 3.5s.
+    tl.fromTo(
+      "#s8-stroke-1",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" },
+      0.2,
+    );
+    tl.fromTo(
+      "#s8-stroke-2",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" },
+      1.2,
+    );
+    tl.fromTo(
+      "#s8-f2",
+      { opacity: 0.4, x: 14 },
+      { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" },
+      0.6,
+    );
+    tl.fromTo(
+      "#s8-f3",
+      { opacity: 0.4, x: 14 },
+      { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" },
+      1.4,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["branch-sharada"] = tl;
+  </script>
+</template>

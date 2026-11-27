@@ -1,0 +1,344 @@
+<template>
+  <style>
+    
+  @font-face {
+    font-family: "Newsreader Variable";
+    font-style: normal;
+    font-weight: 200 800;
+    src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Newsreader Variable";
+    font-style: italic;
+    font-weight: 200 800;
+    src: url("assets/fonts/newsreader-latin-wght-italic.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Source Sans 3 Variable";
+    font-style: normal;
+    font-weight: 200 900;
+    src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Source Sans 3 Variable";
+    font-style: italic;
+    font-weight: 200 900;
+    src: url("assets/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2-variations");
+  }
+
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    font-family: "Source Sans 3 Variable", sans-serif;
+  }
+  .clip { position: absolute; inset: 0; }
+  .serif { font-family: "Newsreader Variable", serif; font-optical-sizing: auto; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+    #root { background: #331409; color: #fff5ed; }
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 85% 55% at 50% 25%, rgba(103, 227, 205, 0.12), transparent 72%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      position: absolute;
+      left: 120px;
+      top: 296px;
+      width: 760px;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: #ff9c66;
+      line-height: 1.2;
+    }
+    .hero-pair {
+      position: absolute;
+      left: 120px;
+      top: 344px;
+      width: 760px;
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+    }
+    .hero-big {
+      font-size: 112px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+    }
+    .val-net { color: #ff7838; }
+    .val-wifi { color: #67e3cd; }
+    .hero-sub {
+      position: absolute;
+      left: 120px;
+      top: 462px;
+      width: 760px;
+      font-size: 33px;
+      font-weight: 600;
+      color: #f2cab2;
+      line-height: 1.25;
+    }
+    .grid-wrap {
+      position: absolute;
+      left: 120px;
+      top: 532px;
+      width: 370px;
+      height: 370px;
+    }
+    .legend-col {
+      position: absolute;
+      left: 520px;
+      top: 532px;
+      width: 364px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .leg-card {
+      background: #471e0f;
+      border: 2px solid #823c1d;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .leg-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .leg-desc {
+      margin-top: 4px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #f2cab2;
+      line-height: 1.2;
+    }
+    .device-line {
+      position: absolute;
+      left: 120px;
+      top: 926px;
+      width: 656px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff5ed;
+      background: #471e0f;
+      border-left: 6px solid #67e3cd;
+      border-radius: 10px;
+      padding: 12px 16px;
+      line-height: 1.25;
+    }
+    .source-line {
+      position: absolute;
+      left: 120px;
+      top: 1026px;
+      width: 656px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #f2cab2;
+      line-height: 1.25;
+    }
+    .iris-exit {
+      position: absolute;
+      inset: 0;
+      background: #f6e9de;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-digital" data-width="1080" data-height="1920">
+    <div id="dig-stage" class="clip" data-start="0" data-duration="7">
+      <div class="bg-glow" data-layout-ignore="true"></div>
+      
+    <svg data-layout-ignore="true" style="position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none" viewBox="0 0 1080 1920" aria-hidden="true">
+      <line x1="120" y1="240" x2="960" y2="240" stroke="rgba(255, 168, 120, 0.14)" stroke-width="2" />
+      <circle cx="120" cy="240" r="5" fill="rgba(255, 168, 120, 0.14)" />
+      <circle cx="960" cy="240" r="5" fill="rgba(255, 168, 120, 0.14)" />
+      <path d="M0,1740 L180,1625 L340,1685 L540,1560 L720,1665 L895,1590 L1080,1700 L1080,1920 L0,1920 Z" fill="rgba(255, 120, 56, 0.04)" />
+      <path d="M0,1805 L220,1690 L430,1755 L640,1630 L840,1725 L1080,1660 L1080,1920 L0,1920 Z" fill="rgba(255, 120, 56, 0.08)" />
+    </svg>
+  
+      <div class="eyebrow">Kashmir Valley · NSO Telecom · Jan–Mar 2025</div>
+      <div class="hero-pair">
+        <div class="hero-big serif tabular val-net" id="dig-num-net">97.41%</div>
+        <div class="hero-big serif tabular val-wifi" id="dig-num-wifi">6.66%</div>
+      </div>
+      <div class="hero-sub">Homes with internet vs. fixed Wi-Fi</div>
+
+      <div class="grid-wrap">
+        <svg viewBox="0 0 364 364" width="370" height="370" aria-hidden="true">
+          <rect id="dig-tile-0" class="dig-tile tile-wifi" x="0" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-1" class="dig-tile tile-wifi" x="37" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-2" class="dig-tile tile-wifi" x="74" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-3" class="dig-tile tile-wifi" x="111" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-4" class="dig-tile tile-wifi" x="148" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-5" class="dig-tile tile-wifi" x="185" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-6" class="dig-tile tile-wifi" x="222" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-7" class="dig-tile tile-mobile" x="259" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-8" class="dig-tile tile-mobile" x="296" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-9" class="dig-tile tile-mobile" x="333" y="0" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-10" class="dig-tile tile-mobile" x="0" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-11" class="dig-tile tile-mobile" x="37" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-12" class="dig-tile tile-mobile" x="74" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-13" class="dig-tile tile-mobile" x="111" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-14" class="dig-tile tile-mobile" x="148" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-15" class="dig-tile tile-mobile" x="185" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-16" class="dig-tile tile-mobile" x="222" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-17" class="dig-tile tile-mobile" x="259" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-18" class="dig-tile tile-mobile" x="296" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-19" class="dig-tile tile-mobile" x="333" y="37" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-20" class="dig-tile tile-mobile" x="0" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-21" class="dig-tile tile-mobile" x="37" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-22" class="dig-tile tile-mobile" x="74" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-23" class="dig-tile tile-mobile" x="111" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-24" class="dig-tile tile-mobile" x="148" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-25" class="dig-tile tile-mobile" x="185" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-26" class="dig-tile tile-mobile" x="222" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-27" class="dig-tile tile-mobile" x="259" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-28" class="dig-tile tile-mobile" x="296" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-29" class="dig-tile tile-mobile" x="333" y="74" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-30" class="dig-tile tile-mobile" x="0" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-31" class="dig-tile tile-mobile" x="37" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-32" class="dig-tile tile-mobile" x="74" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-33" class="dig-tile tile-mobile" x="111" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-34" class="dig-tile tile-mobile" x="148" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-35" class="dig-tile tile-mobile" x="185" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-36" class="dig-tile tile-mobile" x="222" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-37" class="dig-tile tile-mobile" x="259" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-38" class="dig-tile tile-mobile" x="296" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-39" class="dig-tile tile-mobile" x="333" y="111" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-40" class="dig-tile tile-mobile" x="0" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-41" class="dig-tile tile-mobile" x="37" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-42" class="dig-tile tile-mobile" x="74" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-43" class="dig-tile tile-mobile" x="111" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-44" class="dig-tile tile-mobile" x="148" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-45" class="dig-tile tile-mobile" x="185" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-46" class="dig-tile tile-mobile" x="222" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-47" class="dig-tile tile-mobile" x="259" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-48" class="dig-tile tile-mobile" x="296" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-49" class="dig-tile tile-mobile" x="333" y="148" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-50" class="dig-tile tile-mobile" x="0" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-51" class="dig-tile tile-mobile" x="37" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-52" class="dig-tile tile-mobile" x="74" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-53" class="dig-tile tile-mobile" x="111" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-54" class="dig-tile tile-mobile" x="148" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-55" class="dig-tile tile-mobile" x="185" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-56" class="dig-tile tile-mobile" x="222" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-57" class="dig-tile tile-mobile" x="259" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-58" class="dig-tile tile-mobile" x="296" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-59" class="dig-tile tile-mobile" x="333" y="185" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-60" class="dig-tile tile-mobile" x="0" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-61" class="dig-tile tile-mobile" x="37" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-62" class="dig-tile tile-mobile" x="74" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-63" class="dig-tile tile-mobile" x="111" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-64" class="dig-tile tile-mobile" x="148" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-65" class="dig-tile tile-mobile" x="185" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-66" class="dig-tile tile-mobile" x="222" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-67" class="dig-tile tile-mobile" x="259" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-68" class="dig-tile tile-mobile" x="296" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-69" class="dig-tile tile-mobile" x="333" y="222" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-70" class="dig-tile tile-mobile" x="0" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-71" class="dig-tile tile-mobile" x="37" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-72" class="dig-tile tile-mobile" x="74" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-73" class="dig-tile tile-mobile" x="111" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-74" class="dig-tile tile-mobile" x="148" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-75" class="dig-tile tile-mobile" x="185" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-76" class="dig-tile tile-mobile" x="222" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-77" class="dig-tile tile-mobile" x="259" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-78" class="dig-tile tile-mobile" x="296" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-79" class="dig-tile tile-mobile" x="333" y="259" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-80" class="dig-tile tile-mobile" x="0" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-81" class="dig-tile tile-mobile" x="37" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-82" class="dig-tile tile-mobile" x="74" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-83" class="dig-tile tile-mobile" x="111" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-84" class="dig-tile tile-mobile" x="148" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-85" class="dig-tile tile-mobile" x="185" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-86" class="dig-tile tile-mobile" x="222" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-87" class="dig-tile tile-mobile" x="259" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-88" class="dig-tile tile-mobile" x="296" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-89" class="dig-tile tile-mobile" x="333" y="296" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-90" class="dig-tile tile-mobile" x="0" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-91" class="dig-tile tile-mobile" x="37" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-92" class="dig-tile tile-mobile" x="74" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-93" class="dig-tile tile-mobile" x="111" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-94" class="dig-tile tile-mobile" x="148" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-95" class="dig-tile tile-mobile" x="185" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-96" class="dig-tile tile-mobile" x="222" y="333" width="31" height="31" rx="6" fill="#ff7838" />
+          <rect id="dig-tile-97" class="dig-tile tile-offline" x="259" y="333" width="31" height="31" rx="6" fill="#522311" />
+          <rect id="dig-tile-98" class="dig-tile tile-offline" x="296" y="333" width="31" height="31" rx="6" fill="#522311" />
+          <rect id="dig-tile-99" class="dig-tile tile-offline" x="333" y="333" width="31" height="31" rx="6" fill="#522311" />
+        </svg>
+      </div>
+
+      <div class="legend-col">
+        <div class="leg-card" id="dig-card-wifi">
+          <div class="leg-top"><span class="dot" style="background:#67e3cd"></span><span class="tabular" style="color:#67e3cd">6.66% Fixed Wi-Fi</span></div>
+          <div class="leg-desc">7 of 100 homes</div>
+        </div>
+        <div class="leg-card" id="dig-card-mobile">
+          <div class="leg-top"><span class="dot" style="background:#ff7838"></span><span class="tabular" style="color:#ff7838">90.75% Mobile-only</span></div>
+          <div class="leg-desc">90 of 100 homes</div>
+        </div>
+      </div>
+
+      <div class="device-line" id="dig-device">72.24% smartphone · 13.37% laptop (age 15+)</div>
+      <div class="source-line">Source: NSO CMS: Telecom · 80th Round 2025</div>
+      <div class="iris-exit" id="dig-iris" data-layout-ignore="true"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const netEl = document.getElementById("dig-num-net");
+    const netState = { v: 60.0 };
+
+    tl.fromTo(
+      netState,
+      { v: 60.0 },
+      {
+        v: 97.41,
+        duration: 1.1,
+        ease: "expo.out",
+        onUpdate: () => {
+          netEl.textContent = netState.v.toFixed(2) + "%";
+        },
+      },
+      0.05
+    );
+    tl.fromTo(
+      ".tile-wifi, .tile-mobile",
+      { opacity: 0.12, scale: 0.65, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.25, stagger: { amount: 1.4, from: "start" }, ease: "power3.out" },
+      0.35
+    );
+    tl.fromTo("#dig-card-mobile", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.65);
+
+    // Reveal the 6.66% fixed Wi-Fi contrast at 2.95s (22.95s global)
+    tl.fromTo("#dig-num-wifi", { opacity: 0, scale: 0.84, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.5)" }, 2.95);
+    tl.fromTo(".tile-wifi", { fill: "#ff7838", scale: 1 }, { fill: "#67e3cd", scale: 1.08, duration: 0.38, stagger: 0.045, ease: "power2.out" }, 3.05);
+    tl.fromTo(".tile-mobile", { fill: "#ff7838", opacity: 1 }, { fill: "#b54b20", opacity: 0.72, duration: 0.48, ease: "power2.out" }, 3.05);
+    tl.fromTo("#dig-card-wifi", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 3.25);
+    tl.fromTo("#dig-device", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 4.6);
+
+    // Radial iris into Scene 5 (#f6e9de)
+    tl.fromTo(
+      "#dig-iris",
+      { clipPath: "circle(0% at 450px 720px)" },
+      { clipPath: "circle(150% at 450px 720px)", duration: 0.28, ease: "power3.in" },
+      6.72
+    );
+
+    window.__timelines["scene-digital"] = tl;
+  </script>
+</template>

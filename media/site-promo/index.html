@@ -1,0 +1,236 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Light ground","default":"#f6e9de"},
+    {"id":"color-surface","type":"color","label":"Card surface","default":"#fffaf6"},
+    {"id":"color-ink","type":"color","label":"Light ink","default":"#260f06"},
+    {"id":"color-accent","type":"color","label":"Chinar accent","default":"#bf3700"},
+    {"id":"color-dark-ground","type":"color","label":"Dark ground","default":"#331409"},
+    {"id":"color-dark-ink","type":"color","label":"Dark ink","default":"#fff5ed"},
+    {"id":"color-dark-accent","type":"color","label":"Dark accent","default":"#ff7838"},
+    {"id":"cta-url","type":"string","label":"Site URL","default":"kashmiri.dev"},
+    {"id":"cta-tagline","type":"string","label":"Closing CTA","default":"Free to read, no ads or tracking"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground, #f6e9de);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground, #f6e9de);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="26"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div
+        id="scene-1-home"
+        class="clip"
+        data-composition-id="scene-1-home"
+        data-composition-src="compositions/scene-1-home.html"
+        data-start="0"
+        data-duration="4.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-2-history"
+        class="clip"
+        data-composition-id="scene-2-history"
+        data-composition-src="compositions/scene-2-history.html"
+        data-start="4.6"
+        data-duration="4.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-3-language"
+        class="clip"
+        data-composition-id="scene-3-language"
+        data-composition-src="compositions/scene-3-language.html"
+        data-start="9.2"
+        data-duration="4.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-4-stats"
+        class="clip"
+        data-composition-id="scene-4-stats"
+        data-composition-src="compositions/scene-4-stats.html"
+        data-start="13.8"
+        data-duration="5.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-5-ai"
+        class="clip"
+        data-composition-id="scene-5-ai"
+        data-composition-src="compositions/scene-5-ai.html"
+        data-start="19.4"
+        data-duration="3.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-6-cta"
+        class="clip"
+        data-composition-id="scene-6-cta"
+        data-composition-src="compositions/scene-6-cta.html"
+        data-start="23.0"
+        data-duration="3.0"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <audio
+        id="audio-underscore"
+        class="clip"
+        src="assets/audio/underscore.wav"
+        data-start="0"
+        data-duration="25.9"
+        data-track-index="1"
+        data-volume="0.72"
+      ></audio>
+
+      <audio
+        id="sfx-click-history"
+        class="clip"
+        src="assets/audio/click-1.wav"
+        data-start="4.13"
+        data-duration="0.09"
+        data-track-index="2"
+        data-volume="1.05"
+      ></audio>
+      <audio
+        id="sfx-click-language"
+        class="clip"
+        src="assets/audio/click-2.wav"
+        data-start="8.83"
+        data-duration="0.09"
+        data-track-index="2"
+        data-volume="1.05"
+      ></audio>
+      <audio
+        id="sfx-click-stats"
+        class="clip"
+        src="assets/audio/click-1.wav"
+        data-start="13.43"
+        data-duration="0.09"
+        data-track-index="2"
+        data-volume="1.05"
+      ></audio>
+      <audio
+        id="sfx-click-theme"
+        class="clip"
+        src="assets/audio/click-theme.wav"
+        data-start="16.41"
+        data-duration="0.14"
+        data-track-index="2"
+        data-volume="1.10"
+      ></audio>
+      <audio
+        id="sfx-click-copy"
+        class="clip"
+        src="assets/audio/click-2.wav"
+        data-start="21.23"
+        data-duration="0.09"
+        data-track-index="2"
+        data-volume="1.05"
+      ></audio>
+
+      <audio
+        id="sfx-whoosh-history"
+        class="clip"
+        src="assets/audio/whoosh-soft.wav"
+        data-start="4.52"
+        data-duration="0.30"
+        data-track-index="3"
+        data-volume="2.2"
+      ></audio>
+      <audio
+        id="sfx-whoosh-language"
+        class="clip"
+        src="assets/audio/whoosh-soft.wav"
+        data-start="9.12"
+        data-duration="0.30"
+        data-track-index="3"
+        data-volume="2.2"
+      ></audio>
+      <audio
+        id="sfx-whoosh-stats"
+        class="clip"
+        src="assets/audio/whoosh-soft.wav"
+        data-start="13.72"
+        data-duration="0.30"
+        data-track-index="3"
+        data-volume="2.2"
+      ></audio>
+      <audio
+        id="sfx-whoosh-ai"
+        class="clip"
+        src="assets/audio/whoosh-soft.wav"
+        data-start="19.32"
+        data-duration="0.30"
+        data-track-index="3"
+        data-volume="2.2"
+      ></audio>
+      <audio
+        id="sfx-whoosh-cta"
+        class="clip"
+        src="assets/audio/whoosh-soft.wav"
+        data-start="22.92"
+        data-duration="0.30"
+        data-track-index="3"
+        data-volume="2.2"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

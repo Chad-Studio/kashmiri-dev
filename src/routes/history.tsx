@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { createClientOnlyFn } from "@tanstack/react-start";
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,7 +10,7 @@ import {
   ScrollText,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { HistorySpanVisual } from "@/components/KashmirMotifs";
 import { PageIntro, SectionHeading } from "@/components/PageIntro";
@@ -25,7 +26,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { evidenceLabels, historyMyths, timeline, type EvidenceStatus } from "@/data/history";
+import type { GsapClientRuntime, GsapFlipState, GsapFlipTimeline } from "@/lib/gsap.client";
 import { cn } from "@/lib/utils";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const loadClientGsap = createClientOnlyFn(async (): Promise<GsapClientRuntime | null> => {
+  const { loadGsap } = await import("@/lib/gsap.client");
+  return loadGsap();
+});
 
 export type HistorySearch = {
   era?: string;
@@ -145,6 +153,15 @@ function HistoryPage() {
 
   const dialogContentRef = useRef<HTMLDivElement>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const gsapRuntimeRef = useRef<GsapClientRuntime | null>(null);
+  const timelineSectionRef = useRef<HTMLElement>(null);
+  const timelineTrackRef = useRef<HTMLDivElement>(null);
+  const timelineListRef = useRef<HTMLOListElement>(null);
+  const timelineProgressRef = useRef<HTMLSpanElement>(null);
+  const pendingFlipStateRef = useRef<GsapFlipState | null>(null);
+  const flipTimelineRef = useRef<GsapFlipTimeline | null>(null);
+  const [gsapReady, setGsapReady] = useState(false);
+  const [activeScrollEraId, setActiveScrollEraId] = useState<string | null>(null);
   const [copiedEraId, setCopiedEraId] = useState<string | null>(null);
 
   const { evidenceCounts, taggedEntryCount } = useMemo(() => {
@@ -185,6 +202,20 @@ function HistoryPage() {
   }, [active]);
 
   useEffect(() => {
+    let cancelled = false;
+    void loadClientGsap().then((runtime) => {
+      if (cancelled || !runtime) return;
+      gsapRuntimeRef.current = runtime;
+      setGsapReady(true);
+    });
+    return () => {
+      cancelled = true;
+      flipTimelineRef.current?.kill();
+      flipTimelineRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -192,7 +223,140 @@ function HistoryPage() {
     };
   }, []);
 
+  useIsomorphicLayoutEffect(() => {
+    const state = pendingFlipStateRef.current;
+    const runtime = gsapRuntimeRef.current;
+    const listEl = timelineListRef.current;
+    pendingFlipStateRef.current = null;
+    if (!state || !runtime || !listEl || runtime.prefersReducedMotion()) return;
+
+    const targets = Array.from(listEl.querySelectorAll<HTMLElement>("[data-flip-id]"));
+    if (targets.length === 0) return;
+
+    flipTimelineRef.current?.kill();
+    flipTimelineRef.current = runtime.Flip.from(state, {
+      targets,
+      duration: 0.42,
+      ease: "power2.out",
+      stagger: { each: 0.024, from: "start" },
+      scale: false,
+      simple: true,
+      prune: true,
+      onEnter: (elements) =>
+        runtime.gsap.fromTo(
+          elements,
+          { autoAlpha: 0, y: 12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.3,
+            stagger: { each: 0.024, from: "start" },
+            ease: "power2.out",
+            clearProps: "transform,opacity,visibility",
+          },
+        ),
+      onComplete: () => {
+        runtime.gsap.set(targets, { clearProps: "transform,opacity,visibility" });
+        runtime.ScrollTrigger.refresh();
+      },
+    });
+  }, [evidence]);
+
+  useEffect(() => {
+    if (!gsapReady) return;
+    const runtime = gsapRuntimeRef.current;
+    const sectionEl = timelineSectionRef.current;
+    const trackEl = timelineTrackRef.current;
+    const listEl = timelineListRef.current;
+    if (!runtime || !sectionEl || !trackEl || !listEl) return;
+
+    const mm = runtime.withMotionMedia(sectionEl, (reduceMotion) => {
+      const progressEl = timelineProgressRef.current;
+      if (progressEl) {
+        if (reduceMotion) {
+          runtime.gsap.set(progressEl, { scaleY: 0 });
+        } else {
+          runtime.gsap.fromTo(
+            progressEl,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: trackEl,
+                start: "top 60%",
+                end: "bottom 60%",
+                scrub: 0.25,
+              },
+            },
+          );
+        }
+      }
+
+      const eraItems = Array.from(listEl.querySelectorAll<HTMLElement>("[data-era-id]"));
+      const allDots = Array.from(listEl.querySelectorAll<HTMLElement>("[data-era-dot]"));
+
+      const activateEra = (eraId: string, activeDot: HTMLElement | null) => {
+        setActiveScrollEraId(eraId);
+        if (reduceMotion) return;
+        for (const dot of allDots) {
+          runtime.gsap.to(dot, {
+            scale: dot === activeDot ? 1.35 : 1,
+            duration: 0.22,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
+        }
+      };
+
+      eraItems.forEach((item, index) => {
+        const eraId = item.dataset.eraId;
+        if (!eraId) return;
+        const dot = item.querySelector<HTMLElement>("[data-era-dot]");
+
+        runtime.ScrollTrigger.create({
+          trigger: item,
+          start: "top 58%",
+          end: "bottom 42%",
+          onEnter: () => activateEra(eraId, dot),
+          onEnterBack: () => activateEra(eraId, dot),
+          onLeaveBack: () => {
+            if (index === 0) {
+              setActiveScrollEraId(null);
+              if (!reduceMotion && dot) {
+                runtime.gsap.to(dot, {
+                  scale: 1,
+                  duration: 0.18,
+                  ease: "power2.out",
+                  overwrite: "auto",
+                });
+              }
+            }
+          },
+        });
+      });
+
+      runtime.ScrollTrigger.refresh();
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [gsapReady, visibleTimeline]);
+
   const setEvidenceFilter = (nextEvidence?: EvidenceStatus) => {
+    if (
+      nextEvidence !== evidence &&
+      gsapRuntimeRef.current &&
+      timelineListRef.current &&
+      !gsapRuntimeRef.current.prefersReducedMotion()
+    ) {
+      flipTimelineRef.current?.progress(1).kill();
+      const items = timelineListRef.current.querySelectorAll<HTMLElement>("[data-flip-id]");
+      if (items.length > 0) {
+        pendingFlipStateRef.current = gsapRuntimeRef.current.Flip.getState(items);
+      }
+    }
     void navigate({
       search: (prev) => {
         const next: HistorySearch = {};
@@ -246,6 +410,11 @@ function HistoryPage() {
   };
 
   const isCopied = active !== null && copiedEraId === active.id;
+  const activeScrollEntry =
+    visibleTimeline.find((entry) => entry.id === activeScrollEraId) ?? visibleTimeline[0] ?? null;
+  const activeScrollIndex = activeScrollEntry
+    ? visibleTimeline.findIndex((entry) => entry.id === activeScrollEntry.id)
+    : -1;
 
   return (
     <SiteLayout>
@@ -353,61 +522,138 @@ function HistoryPage() {
         </Reveal>
       </section>
 
-      <section aria-label="Historical timeline" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+      <section
+        ref={timelineSectionRef}
+        aria-label="Historical timeline"
+        className="mx-auto max-w-6xl px-4 pb-14 sm:px-6"
+      >
+        {activeScrollEntry ? (
+          <div className="sticky top-[4.25rem] z-20 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/80 bg-card/95 px-3.5 py-2.5 text-xs backdrop-blur-sm">
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-2 shrink-0 rounded-full transition-colors duration-200",
+                  activeScrollEraId ? "bg-primary ring-4 ring-primary/20" : "bg-primary/60",
+                )}
+              />
+              <p className="truncate">
+                <span className="font-serif text-sm font-semibold text-foreground">
+                  {activeScrollEntry.era}
+                </span>
+                <span aria-hidden="true" className="mx-1.5 text-muted-foreground/60">
+                  ·
+                </span>
+                <span className="tabular-nums font-medium text-primary">
+                  {activeScrollEntry.years}
+                </span>
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              {visibleTimeline.map((entry, index) => {
+                const isCurrent = activeScrollEntry.id === entry.id;
+                const isVisited = activeScrollIndex >= 0 && index < activeScrollIndex;
+                return (
+                  <span
+                    key={entry.id}
+                    data-progress-dot={entry.id}
+                    className={cn(
+                      "block size-1.5 rounded-full transition-[transform,background-color,box-shadow] duration-200 motion-reduce:transition-none",
+                      isCurrent
+                        ? "scale-150 bg-primary ring-2 ring-primary/30"
+                        : isVisited
+                          ? "bg-primary/65"
+                          : "bg-border",
+                    )}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
         <Reveal>
-          <ol className="relative ms-2 flex flex-col border-s border-border sm:ms-4">
-            {visibleTimeline.map((entry) => (
-              <li key={entry.id} id={`era-${entry.id}`} className="relative ps-6 sm:ps-8">
-                <span
-                  aria-hidden="true"
-                  className="absolute -start-[7.5px] top-7 size-3.5 rounded-full border-2 border-background bg-primary"
-                />
-                <button
-                  type="button"
-                  onClick={() => openEra(entry.id)}
-                  className="group -mx-3 block w-[calc(100%+1.5rem)] rounded-xl border-t border-border/80 px-3 py-6 text-left transition-colors duration-200 hover:bg-card/85 active:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h2 className="font-serif text-xl text-foreground transition-colors duration-150 group-hover:text-primary sm:text-2xl">
-                      {entry.era}
+          <div ref={timelineTrackRef} className="relative ms-2 border-s border-border sm:ms-4">
+            <span
+              ref={timelineProgressRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute -start-px bottom-0 top-0 w-0.5 origin-top scale-y-0 rounded-full bg-primary/80"
+            />
+            <ol ref={timelineListRef} className="relative flex flex-col">
+              {visibleTimeline.map((entry) => {
+                const isScrollActive = activeScrollEraId === entry.id;
+                return (
+                  <li
+                    key={entry.id}
+                    id={`era-${entry.id}`}
+                    data-flip-id={entry.id}
+                    data-era-id={entry.id}
+                    className="relative ps-6 sm:ps-8"
+                  >
+                    <span
+                      aria-hidden="true"
+                      data-era-dot={entry.id}
+                      className={cn(
+                        "absolute -start-[7.5px] top-7 size-3.5 rounded-full border-2 border-background transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none",
+                        isScrollActive ? "bg-primary ring-4 ring-primary/25" : "bg-primary/65",
+                      )}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => openEra(entry.id)}
+                      className={cn(
+                        "group -mx-3 block w-[calc(100%+1.5rem)] rounded-xl border-t px-3 py-6 text-left transition-colors duration-200 hover:bg-card/85 active:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        isScrollActive ? "border-primary/40 bg-card/55" : "border-border/80",
+                      )}
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h2
+                          className={cn(
+                            "font-serif text-xl transition-colors duration-150 group-hover:text-primary sm:text-2xl",
+                            isScrollActive ? "text-primary" : "text-foreground",
+                          )}
+                        >
+                          {entry.era}
+                        </h2>
+                        <span className="inline-flex items-center gap-2 tabular-nums text-xs font-semibold text-primary sm:text-sm">
+                          {entry.years}
+                          <ArrowRight
+                            className="size-4 shrink-0 text-primary/75 transition-[color,transform] duration-150 group-hover:translate-x-1 group-hover:text-primary motion-reduce:transform-none"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                      {entry.status && (
+                        <div className="mt-2.5">
+                          <EvidenceBadge status={entry.status} />
+                        </div>
+                      )}
+                      <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {entry.fact}
+                      </p>
+                    </button>
+                  </li>
+                );
+              })}
+              {!evidence && (
+                <li data-flip-id="post-1947" className="relative ps-6 sm:ps-8">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -start-[7.5px] top-7 size-3.5 rounded-full border-2 border-background bg-muted-foreground/45"
+                  />
+                  <div className="border-y border-dashed border-border/80 py-6">
+                    <h2 className="font-serif text-xl text-foreground">
+                      Modern history (after 1947)
                     </h2>
-                    <span className="inline-flex items-center gap-2 tabular-nums text-xs font-semibold text-primary sm:text-sm">
-                      {entry.years}
-                      <ArrowRight
-                        className="size-4 shrink-0 text-primary/75 transition-[color,transform] duration-150 group-hover:translate-x-1 group-hover:text-primary motion-reduce:transform-none"
-                        aria-hidden="true"
-                      />
-                    </span>
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                      This timeline currently ends in 1947. We hope to cover later history in a
+                      future update.
+                    </p>
                   </div>
-                  {entry.status && (
-                    <div className="mt-2.5">
-                      <EvidenceBadge status={entry.status} />
-                    </div>
-                  )}
-                  <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {entry.fact}
-                  </p>
-                </button>
-              </li>
-            ))}
-            {!evidence && (
-              <li className="relative ps-6 sm:ps-8">
-                <span
-                  aria-hidden="true"
-                  className="absolute -start-[7.5px] top-7 size-3.5 rounded-full border-2 border-background bg-muted-foreground/45"
-                />
-                <div className="border-y border-dashed border-border/80 py-6">
-                  <h2 className="font-serif text-xl text-foreground">
-                    Modern history (after 1947)
-                  </h2>
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                    This timeline currently ends in 1947. We hope to cover later history in a future
-                    update.
-                  </p>
-                </div>
-              </li>
-            )}
-          </ol>
+                </li>
+              )}
+            </ol>
+          </div>
         </Reveal>
       </section>
 

@@ -1,0 +1,193 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 68px 110px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s6-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .s6-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e2d00;
+      margin-bottom: 8px;
+    }
+    .s6-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 66px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .s6-sub {
+      font-size: 32px;
+      font-weight: 600;
+      color: #6b3820;
+      white-space: nowrap;
+    }
+    .s6-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+    .s6-prompt-box {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 22px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .s6-prompt-label {
+      font-family: "Newsreader Variable", serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: #260f06;
+    }
+    .s6-pre {
+      background: #eedacb;
+      border-radius: 16px;
+      padding: 28px 30px;
+      font-size: 40px;
+      line-height: 1.42;
+      color: #260f06;
+    }
+    .s6-ph {
+      background: #fffaf6;
+      color: #9e2d00;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #e0c1aa;
+    }
+    .s6-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      justify-content: center;
+    }
+    .s6-check-card {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 22px;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s6-check-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 44px;
+      font-weight: 600;
+      color: #9e2d00;
+    }
+    .s6-check-body {
+      font-size: 40px;
+      line-height: 1.34;
+      color: #260f06;
+    }
+    .s6-foot {
+      font-size: 28px;
+      color: #6b3820;
+    }
+  </style>
+
+  <div id="root" data-composition-id="slide-ai" data-width="1920" data-height="1080">
+    <header class="s6-head">
+      <div>
+        <p class="s6-eyebrow">06 · Learn with AI</p>
+        <h2 class="s6-title">Safe Study Prompts with AI</h2>
+      </div>
+      <span class="s6-sub">One-click copy recipes</span>
+    </header>
+
+    <div class="s6-grid">
+      <article class="s6-prompt-box" id="s6-prompt">
+        <h3 class="s6-prompt-label">Exam study prompt template</h3>
+        <div class="s6-pre">
+          I am a student in Kashmir preparing for <span class="s6-ph">[exam]</span>.
+          My subject is <span class="s6-ph">[subject]</span>. I have <span class="s6-ph">[number]</span> days.
+          Make a daily plan, 10 practice questions, and explain the hardest topic in simple English.
+        </div>
+      </article>
+
+      <div class="s6-checks">
+        <article class="s6-check-card" id="s6-frag-1">
+          <h3 class="s6-check-title">1. Spot hallucinations</h3>
+          <p class="s6-check-body">
+            AI predicts likely words, not facts. Ask &ldquo;Give me your sources&rdquo; and verify dates, numbers, and medical or legal claims yourself.
+          </p>
+        </article>
+
+        <article class="s6-check-card" id="s6-frag-2">
+          <h3 class="s6-check-title">2. Question deepfakes &amp; forwards</h3>
+          <p class="s6-check-body">
+            Pause if a clip feels shocking. Search key words online and check PIB Fact Check (factcheck.pib.gov.in) before sharing.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <p class="s6-foot">Copy prompts for exams, English practice, coding, and CVs · kashmiri.dev/learn-ai</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slide 6 runs 50..60s; fragments at 52.5s (local 2.5) and 55.5s (local 5.5).
+    tl.fromTo(
+      "#s6-frag-1",
+      { opacity: 0, x: 24 },
+      { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+      1.7,
+    );
+    tl.fromTo(
+      "#s6-frag-2",
+      { opacity: 0, x: 24 },
+      { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+      4.7,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["slide-ai"] = tl;
+  </script>
+</template>

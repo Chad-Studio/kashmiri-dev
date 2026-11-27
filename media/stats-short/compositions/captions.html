@@ -1,0 +1,84 @@
+<template>
+  <style>
+    
+  @font-face {
+    font-family: "Newsreader Variable";
+    font-style: normal;
+    font-weight: 200 800;
+    src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Newsreader Variable";
+    font-style: italic;
+    font-weight: 200 800;
+    src: url("assets/fonts/newsreader-latin-wght-italic.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Source Sans 3 Variable";
+    font-style: normal;
+    font-weight: 200 900;
+    src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+  }
+  @font-face {
+    font-family: "Source Sans 3 Variable";
+    font-style: italic;
+    font-weight: 200 900;
+    src: url("assets/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2-variations");
+  }
+
+    
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    font-family: "Source Sans 3 Variable", sans-serif;
+  }
+  .clip { position: absolute; inset: 0; }
+  .serif { font-family: "Newsreader Variable", serif; font-optical-sizing: auto; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+    #root { background: transparent; pointer-events: none; }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      top: 1096px;
+      width: 656px;
+      background: #240d06;
+      color: #fffaf6;
+      border-left: 7px solid #ff7838;
+      border-radius: 12px;
+      padding: 18px 24px;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="captions-stage" class="clip" data-start="0" data-duration="32">
+      <div class="cap-group" id="cap-1">Census 2011 counted 6,888,475 people</div>
+      <div class="cap-group" id="cap-2">across ten Kashmir Valley districts.</div>
+      <div class="cap-group" id="cap-3">Combined age 7+ literacy: 62.97%.</div>
+      <div class="cap-group" id="cap-4">Combined totals beat averaging district %.</div>
+      <div class="cap-group" id="cap-5">2025 NSO ASUSE: 615,571 local businesses.</div>
+      <div class="cap-group" id="cap-6">Led by Srinagar, Baramulla, and Budgam.</div>
+      <div class="cap-group" id="cap-7">97.41% of homes have internet access.</div>
+      <div class="cap-group" id="cap-8">Yet only 6.66% have fixed Wi-Fi.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const groups = [{"id":"cap-1","start":0.12,"end":2.45,"text":"Census 2011 counted 6,888,475 people"},{"id":"cap-2","start":2.45,"end":4.88,"text":"across ten Kashmir Valley districts."},{"id":"cap-3","start":5.15,"end":8.45,"text":"Combined age 7+ literacy: 62.97%."},{"id":"cap-4","start":8.45,"end":11.88,"text":"Combined totals beat averaging district %."},{"id":"cap-5","start":12.15,"end":15.85,"text":"2025 NSO ASUSE: 615,571 local businesses."},{"id":"cap-6","start":15.85,"end":19.85,"text":"Led by Srinagar, Baramulla, and Budgam."},{"id":"cap-7","start":20.15,"end":23,"text":"97.41% of homes have internet access."},{"id":"cap-8","start":23,"end":26.85,"text":"Yet only 6.66% have fixed Wi-Fi."}];
+    groups.forEach((g) => {
+      const el = document.getElementById(g.id);
+      tl.set(el, { visibility: "visible", opacity: 0, y: 8 }, g.start);
+      tl.to(el, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, g.start);
+      tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, g.end - 0.1);
+      tl.set(el, { opacity: 0, visibility: "hidden" }, g.end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

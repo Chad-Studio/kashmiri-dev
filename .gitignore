@@ -37,3 +37,7 @@ dist-ssr
 .impeccable/
 .taste-skill/
 skills-lock.json
+
+# HyperFrames local caches & QA dumps
+.hyperframes/
+media/*/qa/

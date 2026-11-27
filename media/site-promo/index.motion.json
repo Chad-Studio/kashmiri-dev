@@ -1,0 +1,7 @@
+{
+  "duration": 26,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#scene-1-home", "bySec": 0.2 },
+    { "kind": "keepsMoving", "maxStaticSec": 2.5 }
+  ]
+}

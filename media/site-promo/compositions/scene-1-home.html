@@ -1,0 +1,261 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: var(--color-ground, #f6e9de);
+      background-image: radial-gradient(
+        ellipse 82% 460px at 50% -40px,
+        rgba(218, 64, 0, 0.13),
+        transparent 72%
+      );
+      font-family: "Source Sans 3 Variable", sans-serif;
+      color: var(--color-ink, #260f06);
+    }
+
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    #s1-browser {
+      position: absolute;
+      left: 250px;
+      top: 48px;
+      width: 1420px;
+      height: 988px;
+      border-radius: 20px;
+      background: var(--color-surface, #fffaf6);
+      border: 2px solid #e0c1aa;
+      box-shadow: 0 28px 70px rgba(38, 15, 6, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #s1-chrome {
+      height: 52px;
+      flex-shrink: 0;
+      background: #f0dfd1;
+      border-bottom: 1.5px solid #e0c1aa;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      gap: 18px;
+    }
+
+    .s1-dots {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .s1-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #cca387;
+    }
+
+    .s1-dot-accent {
+      background: #bf3700;
+    }
+
+    #s1-url {
+      margin: 0 auto;
+      padding: 5px 28px;
+      border-radius: 999px;
+      background: #fffaf6;
+      border: 1px solid #e0c1aa;
+      font-size: 22px;
+      font-weight: 600;
+      color: #6b3820;
+      letter-spacing: 0.01em;
+    }
+
+    #s1-viewport {
+      position: relative;
+      width: 1420px;
+      height: 936px;
+      overflow: hidden;
+      background: #f6e9de;
+    }
+
+    #s1-screen-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 62%;
+    }
+
+    #s1-screen {
+      width: 1420px;
+      height: 936px;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    #s1-hover-highlight {
+      position: absolute;
+      left: 160px;
+      top: 645px;
+      width: 362px;
+      height: 197px;
+      border-radius: 14px;
+      border: 3px solid #bf3700;
+      background: rgba(191, 55, 0, 0.08);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s1-callout {
+      position: absolute;
+      right: 192px;
+      bottom: 108px;
+      max-width: 720px;
+      background: var(--color-surface, #fffaf6);
+      border: 1.5px solid #e0c1aa;
+      border-left: 7px solid var(--color-accent, #bf3700);
+      border-radius: 16px;
+      padding: 22px 30px;
+      box-shadow: 0 22px 52px rgba(38, 15, 6, 0.16);
+      z-index: 40;
+    }
+
+    #s1-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-accent, #bf3700);
+      line-height: 1.2;
+    }
+
+    #s1-headline {
+      margin-top: 8px;
+      font-family: "Newsreader Variable", Georgia, serif;
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--color-ink, #260f06);
+    }
+
+    #s1-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 54px;
+      height: 54px;
+      z-index: 60;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(38, 15, 6, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-home" data-width="1920" data-height="1080">
+    <div id="s1-stage" class="clip" data-start="0" data-duration="4.6" data-beat="home-landing">
+      <div id="s1-browser" data-layout-allow-overflow>
+        <div id="s1-chrome" data-layout-ignore>
+          <div class="s1-dots">
+            <span class="s1-dot s1-dot-accent"></span>
+            <span class="s1-dot"></span>
+            <span class="s1-dot"></span>
+          </div>
+          <div id="s1-url">kashmiri.dev</div>
+        </div>
+        <div id="s1-viewport">
+          <div id="s1-screen-wrap">
+            <img id="s1-screen" src="assets/screens/home-light.png" alt="Kashmiri.dev home page" />
+            <div id="s1-hover-highlight" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-callout" data-layout-allow-overlap>
+        <div id="s1-eyebrow">KASHMIRI.DEV</div>
+        <div id="s1-headline">A calm digital reading room for Kashmir</div>
+      </div>
+
+      <svg id="s1-cursor" viewBox="0 0 32 32" data-layout-ignore aria-hidden="true">
+        <path
+          d="M6 3 L26 16 L16.5 18.2 L21 27.5 L17.6 29 L13.1 19.7 L6 25.5 Z"
+          fill="#260f06"
+          stroke="#fffaf6"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 already shows rich browser frame; settle smoothly
+    tl.fromTo(
+      "#s1-browser",
+      { scale: 0.965, y: 18 },
+      { scale: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      0,
+    );
+
+    // Gentle zoom toward the 7-path Learning Index (leaving History card crisp)
+    tl.fromTo(
+      "#s1-screen-wrap",
+      { scale: 1.0, y: 0 },
+      { scale: 1.09, y: -62, duration: 3.3, ease: "power2.inOut" },
+      0.45,
+    );
+
+    tl.fromTo(
+      "#s1-callout",
+      { opacity: 0, y: 20, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" },
+      0.24,
+    );
+
+    // Cursor enters and lands precisely on the History card (557, 797)
+    tl.fromTo(
+      "#s1-cursor",
+      { opacity: 0, x: 1180, y: 890, scale: 1 },
+      { opacity: 1, x: 557, y: 797, duration: 0.85, ease: "power3.out" },
+      3.1,
+    );
+
+    tl.fromTo(
+      "#s1-hover-highlight",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.16, ease: "power2.out" },
+      3.92,
+    );
+
+    // Click press at 4.10s (click-1.wav peaks at 4.13s)
+    tl.to("#s1-cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 4.06);
+    tl.to("#s1-cursor", { scale: 1, duration: 0.1, ease: "power2.out" }, 4.14);
+
+    tl.to("#s1-callout", { opacity: 0, y: 12, duration: 0.22, ease: "power3.in" }, 4.22);
+    tl.to(
+      "#s1-browser",
+      { scale: 1.05, opacity: 0.2, filter: "blur(10px)", duration: 0.3, ease: "power3.in" },
+      4.3,
+    );
+
+    window.__timelines["scene-1-home"] = tl;
+  </script>
+</template>

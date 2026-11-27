@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kashmiri.dev — Workshop Slideshow Deck</title>
+    <script>
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "Kashmiri.dev — Audience";
+      }
+    </script>
+    <script src="assets/vendor/hyperframes-player.global.js"></script>
+    <script src="assets/vendor/hyperframes-slideshow.global.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #240d06;
+      }
+      hyperframes-slideshow {
+        display: block;
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+      }
+      hyperframes-player {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" sound notes-storage-key="kashmiri-workshop-deck-v1">
+      <hyperframes-player interactive src="index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+        {
+          "slides": [
+            {
+              "sceneId": "slide-title",
+              "notes": "Welcome everyone to Kashmiri.dev. Explain our core mission: a calm, fast, ad-free educational reading room built for readers in the Kashmir Valley — written in plain English (CEFR B1/B2) with cited sources and zero user tracking."
+            },
+            {
+              "sceneId": "slide-evidence",
+              "fragments": [12.5, 15.0],
+              "notes": "Explain how Kashmiri.dev maps Kashmir's history from c. 3000 BCE to 1947. Established archaeology (Burzahom) starts on screen; press Next to reveal Scholarly Debate (Rajatarangini) and Tradition (Nilamata Purana)."
+            },
+            {
+              "sceneId": "slide-scripts",
+              "fragments": [22.5, 25.0],
+              "hotspots": [
+                {
+                  "id": "hs-sharada-deep-dive",
+                  "label": "Deep dive: Sharada script & Sharada Peeth",
+                  "target": "sharada-deep-dive",
+                  "region": { "x": 63, "y": 24, "w": 32, "h": 60 }
+                }
+              ],
+              "notes": "Introduce the three scripts of Koshur (~7 million speakers): Perso-Arabic (official today, right-to-left), Devanagari (also used, left-to-right), and historical Sharada. Click the Sharada panel hotspot to open the deep-dive branch slide."
+            },
+            {
+              "sceneId": "slide-numbers",
+              "fragments": [32.5, 35.5],
+              "notes": "Walk through Kashmir Valley's 10 districts separately from wider Jammu & Kashmir UT. Highlight 6,888,475 residents and 62.97% combined age 7+ literacy (Census 2011), 615,571 local businesses (NSO ASUSE 2025), and 97.41% home internet vs 6.66% fixed Wi-Fi (NSO Telecom 2025)."
+            },
+            {
+              "sceneId": "slide-civic",
+              "fragments": [42.5, 45.5],
+              "notes": "Remind students and community members that Civic Guide is plain-language educational information, never legal advice. Cover filing an RTI (₹10 fee, 30-day answer) and reporting UPI/card fraud fast via 1930 and cybercrime.gov.in."
+            },
+            {
+              "sceneId": "slide-ai",
+              "fragments": [52.5, 55.5],
+              "notes": "Show how a structured study prompt replaces bracketed placeholders like [subject] and [number] days. Then reveal the two safety habits: asking AI for verifiable sources (checking hallucinations) and pausing before forwarding deepfakes or rumours."
+            },
+            {
+              "sceneId": "slide-closing",
+              "notes": "Invite everyone to scan the QR code or visit https://www.kashmiri.dev on their phone. Mention zero accounts, zero ads, and hello@kashmiri.dev for source suggestions or corrections."
+            }
+          ],
+          "slideSequences": [
+            {
+              "id": "sharada-deep-dive",
+              "label": "Deep dive: Sharada script",
+              "slides": [
+                {
+                  "sceneId": "branch-sharada",
+                  "notes": "Point out Sharada's distinctive continuous top head-stroke (shirorekha) and curved ligatures on birch bark (Bhojapatra) from around the 8th century CE, named after Sharada Peeth. Press Back or Left Arrow to return to Slide 3."
+                }
+              ]
+            }
+          ]
+        }
+      </script>
+    </hyperframes-slideshow>
+    <script>
+      (function () {
+        var clips = {
+          advance: new Audio("sfx/advance.mp3"),
+          fragment: new Audio("sfx/fragment.mp3"),
+          "branch-enter": new Audio("sfx/branch-enter.mp3"),
+          back: new Audio("sfx/back.mp3"),
+        };
+        clips.advance.volume = 0.45;
+        clips.fragment.volume = 0.4;
+        clips["branch-enter"].volume = 0.4;
+        clips.back.volume = 0.4;
+        Object.keys(clips).forEach(function (k) {
+          clips[k].preload = "auto";
+        });
+        var muted = false;
+        var ss = document.querySelector("hyperframes-slideshow");
+        if (ss) {
+          ss.addEventListener("hf-sound", function (e) {
+            muted = e.detail && e.detail.muted === true;
+            Object.keys(clips).forEach(function (name) {
+              clips[name].muted = muted;
+            });
+          });
+        }
+        var unlocked = false;
+        function unlock() {
+          if (unlocked) return;
+          unlocked = true;
+          Object.keys(clips).forEach(function (name) {
+            var el = clips[name];
+            var v = el.volume;
+            el.volume = 0;
+            el.play()
+              .then(function () {
+                el.pause();
+                el.currentTime = 0;
+                el.volume = v;
+              })
+              .catch(function () {
+                el.volume = v;
+              });
+          });
+        }
+        window.addEventListener("keydown", unlock, true);
+        window.addEventListener("pointerdown", unlock, true);
+        window.addEventListener("click", unlock, true);
+        window.addEventListener("message", function (e) {
+          var d = e.data;
+          if (!d || d.type !== "hf-sfx" || muted) return;
+          if (!Object.prototype.hasOwnProperty.call(clips, d.name)) return;
+          var el = clips[d.name];
+          if (!el || !unlocked) return;
+          try {
+            el.currentTime = 0;
+            el.play().catch(function () {});
+          } catch {}
+        });
+      })();
+    </script>
+  </body>
+</html>

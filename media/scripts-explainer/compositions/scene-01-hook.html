@@ -1,0 +1,207 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/NotoSerifDevanagari-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Noto Sans Sharada";
+      font-style: normal;
+      font-weight: 400;
+      src: url("assets/fonts/NotoSansSharada-Regular.ttf") format("truetype");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      background-image: radial-gradient(ellipse 80% 420px at 50% -20px, rgba(218, 64, 0, 0.12), transparent 72%);
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 136px 110px 214px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .e1-left {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      align-items: flex-start;
+    }
+    .e1-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e2d00;
+    }
+    .e1-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 86px;
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #260f06;
+    }
+    .e1-accent {
+      color: #9e2d00;
+    }
+    .e1-sub {
+      font-size: 38px;
+      line-height: 1.4;
+      color: #4b2414;
+      max-width: 820px;
+    }
+    .e1-right {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 24px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .e1-word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .e1-word-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .e1-script-tag {
+      font-size: 30px;
+      font-weight: 700;
+      color: #6b3820;
+    }
+    .e1-glyph-ar {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 68px;
+      color: #260f06;
+    }
+    .e1-glyph-dv {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 62px;
+      color: #260f06;
+    }
+    .e1-glyph-sh {
+      font-family: "Noto Sans Sharada", serif;
+      font-size: 62px;
+      color: #9e2d00;
+    }
+    .e1-ridge {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      bottom: 214px;
+      height: 44px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-hook" data-width="1920" data-height="1080">
+    <div class="e1-left">
+      <p class="e1-eyebrow">Three Scripts of Kashmir &amp; How Evidence Works</p>
+      <h1 class="e1-title" id="e1-title">
+        One spoken word. <span class="e1-accent">Three scripts.</span>
+      </h1>
+      <p class="e1-sub" id="e1-sub">
+        In the Valley, ~7 million speakers call their language Koshur — yet it spans three scripts and five millennia of history.
+      </p>
+    </div>
+
+    <div class="e1-right" id="e1-card">
+      <div class="e1-word-row" id="e1-r1">
+        <span class="e1-script-tag">Perso-Arabic · Official</span>
+        <span class="e1-glyph-ar" dir="rtl" lang="ks">کٲشُر</span>
+      </div>
+      <div class="e1-word-row" id="e1-r2">
+        <span class="e1-script-tag">Devanagari · Literary</span>
+        <span class="e1-glyph-dv" lang="ks-Deva">कॉशुर</span>
+      </div>
+      <div class="e1-word-row" id="e1-r3">
+        <span class="e1-script-tag">Sharada · Historical</span>
+        <span class="e1-glyph-sh" lang="ks-Shrd">𑆑𑆾𑆯𑆶𑆫</span>
+      </div>
+    </div>
+
+    <svg class="e1-ridge" viewBox="0 0 1700 50" fill="none" aria-hidden="true">
+      <path
+        id="e1-ridge-line"
+        d="M0 44 L180 32 L340 39 L520 14 L680 34 L860 12 L1060 36 L1240 19 L1460 34 L1700 28"
+        stroke="#bf3700"
+        stroke-opacity="0.45"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        pathLength="100"
+      />
+    </svg>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already renders the headline and Koshur forms cleanly (first_frame_empty = false).
+    tl.fromTo(
+      "#e1-ridge-line",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut" },
+      0.15,
+    );
+    tl.fromTo(
+      "#e1-r1",
+      { opacity: 0.7, x: 18 },
+      { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+      0.8,
+    );
+    tl.fromTo(
+      "#e1-r2",
+      { opacity: 0.25, x: 24 },
+      { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" },
+      2.2,
+    );
+    tl.fromTo(
+      "#e1-r3",
+      { opacity: 0.25, x: 24 },
+      { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" },
+      3.8,
+    );
+    tl.fromTo(
+      "#e1-card",
+      { scale: 0.99 },
+      { scale: 1.01, duration: 1.4, ease: "power2.inOut" },
+      5.4,
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01-hook"] = tl;
+  </script>
+</template>

@@ -111,7 +111,12 @@ function LanguagePage() {
   const [practiceMode, setPracticeMode] = useState<PracticeMode>("all");
   const [revealedWords, setRevealedWords] = useState<Set<string>>(() => new Set());
   const [copiedPhrase, setCopiedPhrase] = useState<string | null>(null);
+  const [scriptReplays, setScriptReplays] = useState<Record<string, number>>({});
   const copyTimerRef = useRef<number | null>(null);
+
+  const replayScript = (scriptName: string) => {
+    setScriptReplays((prev) => ({ ...prev, [scriptName]: (prev[scriptName] ?? 0) + 1 }));
+  };
 
   const activeOrigin: "all" | "native" | "loanword" =
     origin === "native" || origin === "loanword" ? origin : "all";
@@ -249,8 +254,20 @@ function LanguagePage() {
         <SectionHeading title="Scripts" />
         <div className="mt-5 grid sm:grid-cols-3 sm:gap-x-6">
           {scripts.map((script) => (
-            <article key={script.name} className="flex flex-col border-t border-border py-5">
-              <ScriptSpecimenVisual scriptName={script.name} />
+            <article
+              key={script.name}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") {
+                  replayScript(script.name);
+                }
+              }}
+              className="flex flex-col border-t border-border py-5"
+            >
+              <ScriptSpecimenVisual
+                scriptName={script.name}
+                replayToken={scriptReplays[script.name] ?? 0}
+                disableHoverReplay
+              />
               <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl text-foreground">{script.name}</h3>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
@@ -296,7 +313,7 @@ function LanguagePage() {
                     type="button"
                     onClick={() => updateQuery("")}
                     aria-label="Clear vocabulary search"
-                    className="absolute right-1 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color] duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="absolute right-1 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-out-quint)] hover:bg-accent hover:text-foreground active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
@@ -327,7 +344,7 @@ function LanguagePage() {
                       aria-pressed={isSelected}
                       onClick={() => updateOrigin(filter.value)}
                       className={cn(
-                        "inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        "inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-quint)] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                         isSelected
                           ? "border-primary bg-primary text-primary-foreground"
                           : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent/50",
@@ -358,7 +375,7 @@ function LanguagePage() {
                         aria-pressed={isActive}
                         onClick={() => handlePracticeModeChange(mode.value)}
                         className={cn(
-                          "inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-[background-color,color,transform] duration-150 ease-[var(--ease-out-quint)] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           isActive
                             ? "bg-primary text-primary-foreground"
                             : "text-muted-foreground hover:text-foreground",
@@ -396,13 +413,13 @@ function LanguagePage() {
 
           <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
             {filtered.length > 0 ? (
-              <ul className="-mb-px grid md:grid-cols-2">
+              <ul key={activeOrigin} className="vocab-list-in -mb-px grid md:grid-cols-2">
                 {filtered.map((word) => {
                   const isRevealed = revealedWords.has(word.koshur);
                   return (
                     <li
                       key={word.koshur}
-                      className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 md:odd:border-r"
+                      className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 transition-colors duration-150 ease-[var(--ease-out-quint)] hover:bg-accent/35 md:odd:border-r"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -412,7 +429,7 @@ function LanguagePage() {
                               aria-expanded={isRevealed}
                               onClick={() => toggleRevealWord(word.koshur)}
                               className={cn(
-                                "inline-flex min-h-9 items-center gap-1.5 rounded-md border px-2.5 py-1 text-left transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                "inline-flex min-h-9 items-center gap-1.5 rounded-md border px-2.5 py-1 text-left transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-quint)] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                                 isRevealed
                                   ? "border-primary/35 bg-primary/10 font-serif text-lg text-foreground"
                                   : "border-dashed border-border bg-muted/70 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -456,7 +473,7 @@ function LanguagePage() {
                           aria-expanded={isRevealed}
                           onClick={() => toggleRevealWord(word.koshur)}
                           className={cn(
-                            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-right transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-right transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-quint)] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                             isRevealed
                               ? "border-primary/35 bg-primary/10 text-sm font-medium text-foreground"
                               : "border-dashed border-border bg-muted/70 text-xs font-semibold text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -487,7 +504,7 @@ function LanguagePage() {
                 })}
               </ul>
             ) : (
-              <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
+              <div className="vocab-list-in flex flex-col items-center gap-3 px-4 py-10 text-center">
                 <p className="text-sm text-muted-foreground">
                   No word matches your search or filter. Try a shorter spelling or reset the
                   filters.
@@ -545,23 +562,57 @@ function LanguagePage() {
                       variant="outline"
                       size="sm"
                       onClick={() => void copyPhraseText(phrase.koshur, koshurDisplay)}
-                      aria-live="polite"
-                      className="shrink-0"
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="size-3.5" aria-hidden="true" />
-                          Copied
-                          <span className="sr-only"> {koshurDisplay}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="size-3.5" aria-hidden="true" />
-                          Copy
-                          <span className="sr-only"> {koshurDisplay}</span>
-                        </>
+                      className={cn(
+                        "shrink-0",
+                        isCopied &&
+                          "border-evidence-established-border bg-evidence-established-bg text-evidence-established hover:bg-evidence-established-bg",
                       )}
+                    >
+                      <span className="relative inline-flex size-4 shrink-0 items-center justify-center">
+                        <Copy
+                          className={
+                            isCopied
+                              ? "absolute size-3.5 scale-75 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                              : "absolute size-3.5 scale-100 opacity-100 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                          }
+                          aria-hidden="true"
+                        />
+                        <Check
+                          className={
+                            isCopied
+                              ? "absolute size-3.5 scale-100 opacity-100 transition-[opacity,transform] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transform-none motion-reduce:transition-none"
+                              : "absolute size-3.5 scale-75 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                          }
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span className="relative inline-grid items-center overflow-hidden">
+                        <span
+                          aria-hidden={isCopied}
+                          className={
+                            isCopied
+                              ? "col-start-1 row-start-1 -translate-y-1.5 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                              : "col-start-1 row-start-1 translate-y-0 opacity-100 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                          }
+                        >
+                          Copy
+                        </span>
+                        <span
+                          aria-hidden={!isCopied}
+                          className={
+                            isCopied
+                              ? "col-start-1 row-start-1 translate-y-0 opacity-100 transition-[opacity,transform] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transform-none motion-reduce:transition-none"
+                              : "col-start-1 row-start-1 translate-y-1.5 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                          }
+                        >
+                          Copied
+                        </span>
+                      </span>
+                      <span className="sr-only"> {koshurDisplay}</span>
                     </Button>
+                    <span className="sr-only" role="status" aria-live="polite">
+                      {isCopied ? `${koshurDisplay} copied to clipboard.` : ""}
+                    </span>
                   </div>
                 </li>
               );

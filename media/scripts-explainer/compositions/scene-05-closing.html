@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #331409;
+      background-image: radial-gradient(ellipse 75% 420px at 50% 45%, rgba(255, 120, 56, 0.18), transparent 72%);
+      color: #fff5ed;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 136px 110px 214px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 32px;
+    }
+    .e5-crest {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      object-fit: contain;
+    }
+    .e5-line {
+      font-family: "Newsreader Variable", serif;
+      font-size: 78px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #fff5ed;
+      max-width: 1380px;
+    }
+    .e5-accent {
+      color: #ff7838;
+    }
+    .e5-url {
+      font-size: 40px;
+      font-weight: 700;
+      color: #f2cab2;
+      padding-top: 14px;
+      border-top: 2px solid #823c1d;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-closing" data-width="1920" data-height="1080">
+    <img class="e5-crest" id="e5-crest" src="assets/images/brand-icon.png" alt="Kashmiri.dev crest" />
+    <h2 class="e5-line" id="e5-line">
+      Clear words. <span class="e5-accent">Marked sources.</span> Built for Kashmir.
+    </h2>
+    <p class="e5-url" id="e5-url">kashmiri.dev · History to 1947 · Language · Evidence</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Scene runs 40..45s (local 0..5s). Land by 1.8s, hold steady for final ~3.2s.
+    tl.fromTo("#e5-crest", { scale: 0.9, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.1);
+    tl.fromTo("#e5-line", { opacity: 0.3, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.35);
+    tl.fromTo("#e5-url", { opacity: 0.25 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 1.1);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-05-closing"] = tl;
+  </script>
+</template>

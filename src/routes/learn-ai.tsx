@@ -246,7 +246,10 @@ function PromptCard({
   };
 
   return (
-    <article id={id} className="flex flex-col rounded-xl border border-border bg-card p-5 sm:p-6">
+    <article
+      id={id}
+      className="flex flex-col rounded-xl border border-border bg-card p-5 transition-colors duration-150 ease-[var(--ease-out-quint)] hover:border-primary/35 sm:p-6"
+    >
       <h3 className="font-serif text-2xl text-foreground">{title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{goal}</p>
       <pre className="mt-4 flex-1 whitespace-pre-wrap break-words rounded-lg bg-muted p-4 font-mono text-sm leading-relaxed text-foreground/90">
@@ -257,21 +260,56 @@ function PromptCard({
         onClick={copy}
         variant="secondary"
         size="sm"
-        className="mt-4 self-start"
-        aria-live="polite"
+        className={
+          copied
+            ? "mt-4 self-start border border-evidence-established-border bg-evidence-established-bg text-evidence-established hover:bg-evidence-established-bg"
+            : "mt-4 self-start border border-transparent"
+        }
       >
-        {copied ? (
-          <>
-            <Check data-icon="inline-start" aria-hidden="true" />
-            Copied
-          </>
-        ) : (
-          <>
-            <Copy data-icon="inline-start" aria-hidden="true" />
+        <span className="relative inline-flex size-4 shrink-0 items-center justify-center">
+          <Copy
+            className={
+              copied
+                ? "absolute size-3.5 scale-75 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                : "absolute size-3.5 scale-100 opacity-100 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+            }
+            aria-hidden="true"
+          />
+          <Check
+            className={
+              copied
+                ? "absolute size-3.5 scale-100 opacity-100 transition-[opacity,transform] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transform-none motion-reduce:transition-none"
+                : "absolute size-3.5 scale-75 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+            }
+            aria-hidden="true"
+          />
+        </span>
+        <span className="relative inline-grid items-center overflow-hidden">
+          <span
+            aria-hidden={copied}
+            className={
+              copied
+                ? "col-start-1 row-start-1 -translate-y-1.5 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+                : "col-start-1 row-start-1 translate-y-0 opacity-100 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+            }
+          >
             Copy prompt
-          </>
-        )}
+          </span>
+          <span
+            aria-hidden={!copied}
+            className={
+              copied
+                ? "col-start-1 row-start-1 translate-y-0 opacity-100 transition-[opacity,transform] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transform-none motion-reduce:transition-none"
+                : "col-start-1 row-start-1 translate-y-1.5 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-out-quint)] motion-reduce:transform-none motion-reduce:transition-none"
+            }
+          >
+            Copied
+          </span>
+        </span>
       </Button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? `${title} prompt copied to clipboard.` : ""}
+      </span>
     </article>
   );
 }

@@ -1,0 +1,256 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Newsreader Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Source Sans 3 Variable";
+      font-style: normal;
+      font-weight: 200 900;
+      src: url("assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/NotoSerifDevanagari-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Noto Sans Sharada";
+      font-style: normal;
+      font-weight: 400;
+      src: url("assets/fonts/NotoSansSharada-Regular.ttf") format("truetype");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f6e9de;
+      color: #260f06;
+      font-family: "Source Sans 3 Variable", sans-serif;
+      padding: 132px 110px 214px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .e2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 32px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .e2-title {
+      font-family: "Newsreader Variable", serif;
+      font-size: 62px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .e2-sub {
+      font-size: 32px;
+      font-weight: 600;
+      color: #6b3820;
+    }
+    .e2-stage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      align-items: stretch;
+    }
+    .e2-col {
+      background: #fffaf6;
+      border: 2px solid #e0c1aa;
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .e2-stroke-box {
+      background: #f6e9de;
+      border: 1.5px solid #e0c1aa;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 190px;
+    }
+    .e2-live-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e0c1aa;
+    }
+    .e2-ar {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 62px;
+      color: #260f06;
+    }
+    .e2-dv {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 56px;
+      color: #260f06;
+    }
+    .e2-sh {
+      font-family: "Noto Sans Sharada", serif;
+      font-size: 54px;
+      color: #9e2d00;
+    }
+    .e2-dir {
+      font-size: 28px;
+      font-weight: 700;
+      color: #9e2d00;
+    }
+    .e2-name {
+      font-family: "Newsreader Variable", serif;
+      font-size: 42px;
+      font-weight: 600;
+    }
+    .e2-desc {
+      font-size: 32px;
+      line-height: 1.35;
+      color: #4b2414;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-scripts" data-width="1920" data-height="1080">
+    <header class="e2-head">
+      <h2 class="e2-title">Three Ways to Write &ldquo;Koshur&rdquo;</h2>
+      <span class="e2-sub">Pen-stroke paths &amp; direction</span>
+    </header>
+
+    <div class="e2-stage">
+      <!-- 1. Perso-Arabic (7..12s global -> 0..5s local) -->
+      <article class="e2-col" id="e2-c1">
+        <div class="e2-stroke-box">
+          <svg viewBox="0 0 320 130" width="380" height="154" fill="none" aria-label="Stroke-drawn Perso-Arabic Koshur path">
+            <path id="e2-ar-1" d="M276 26 L234 54" stroke="#9e2d00" stroke-width="5.5" stroke-linecap="round" pathLength="100" />
+            <path id="e2-ar-2" d="M244 46 V88 C244 102 224 106 208 98" stroke="#260f06" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-ar-3" d="M188 40 V98 M178 24 L188 32 L198 24" stroke="#9e2d00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-ar-4" d="M162 76 Q152 62 142 76 Q132 62 122 76 Q110 82 96 90 C90 106 70 114 44 108" stroke="#260f06" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-ar-5" d="M132 30 C138 18 148 22 140 32 L126 38 M140 48 H142 M152 55 H154 M128 55 H130" stroke="#9e2d00" stroke-width="5" stroke-linecap="round" pathLength="100" />
+          </svg>
+        </div>
+        <div class="e2-live-row">
+          <span class="e2-ar" dir="rtl" lang="ks" id="e2-ar-word">کٲشُر</span>
+          <span class="e2-dir">← Right to left</span>
+        </div>
+        <div>
+          <h3 class="e2-name">Perso-Arabic</h3>
+          <p class="e2-desc">Official script today; extra diacritics mark Kashmiri vowels.</p>
+        </div>
+      </article>
+
+      <!-- 2. Devanagari (12..16.5s global -> 5..9.5s local) -->
+      <article class="e2-col" id="e2-c2">
+        <div class="e2-stroke-box">
+          <svg viewBox="0 0 320 130" width="380" height="154" fill="none" aria-label="Stroke-drawn Devanagari Koshur path">
+            <path id="e2-dv-1" d="M34 34 H284" stroke="#9e2d00" stroke-width="5.5" stroke-linecap="round" pathLength="100" />
+            <path id="e2-dv-2" d="M78 34 V104 M78 68 C54 56 42 70 52 86 C62 98 78 88 78 74 M78 70 C94 60 106 74 96 88" stroke="#260f06" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-dv-3" d="M122 34 V104 M122 34 L106 14 M110 18 Q124 26 138 18" stroke="#9e2d00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-dv-4" d="M162 52 C154 40 174 36 180 48 C186 62 162 76 150 72 C160 82 172 94 186 104 M202 34 V104 C202 118 182 118 176 108" stroke="#260f06" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-dv-5" d="M238 34 C252 46 250 68 232 74 L268 104" stroke="#260f06" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+          </svg>
+        </div>
+        <div class="e2-live-row">
+          <span class="e2-dv" lang="ks-Deva" id="e2-dv-word">कॉशुर</span>
+          <span class="e2-dir">→ Left to right</span>
+        </div>
+        <div>
+          <h3 class="e2-name">Devanagari</h3>
+          <p class="e2-desc">Top head-bar first; widely used by Kashmiri writers and scholars.</p>
+        </div>
+      </article>
+
+      <!-- 3. Sharada (16.5..21s global -> 9.5..14s local) -->
+      <article class="e2-col" id="e2-c3">
+        <div class="e2-stroke-box">
+          <svg viewBox="0 0 320 130" width="380" height="154" fill="none" aria-label="Stroke-drawn Sharada manuscript path">
+            <path id="e2-sh-1" d="M24 30 H138 M80 30 V102 M40 50 C40 80 64 94 94 80 C116 70 122 50 104 46 C88 42 78 60 98 74 C114 86 132 92 146 98" stroke="#260f06" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <path id="e2-sh-2" d="M178 30 H288 M194 48 C194 72 220 78 238 62 C252 48 252 30 252 30 V102 M224 80 C242 84 264 94 284 104" stroke="#9e2d00" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+          </svg>
+        </div>
+        <div class="e2-live-row">
+          <span class="e2-sh" lang="ks-Shrd" id="e2-sh-word">𑆑𑆾𑆯𑆶𑆫</span>
+          <span class="e2-dir">c. 8th century CE</span>
+        </div>
+        <div>
+          <h3 class="e2-name">Sharada</h3>
+          <p class="e2-desc">Oldest script of Kashmir, preserved on birch bark and stone.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Scene runs 7..21s (local 0..14s).
+    // Beat 1: Perso-Arabic (local 0.3..4.2s)
+    tl.fromTo("#e2-c1", { borderColor: "#e0c1aa" }, { borderColor: "#bf3700", duration: 0.35 }, 0.1);
+    const arPaths = ["#e2-ar-1", "#e2-ar-2", "#e2-ar-3", "#e2-ar-4", "#e2-ar-5"];
+    arPaths.forEach((p, idx) => {
+      tl.fromTo(
+        p,
+        { strokeDasharray: "100 120", strokeDashoffset: 110 },
+        { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" },
+        0.3 + idx * 0.42,
+      );
+    });
+    tl.fromTo("#e2-ar-word", { opacity: 0.25 }, { opacity: 1, duration: 0.45, ease: "power3.out" }, 2.1);
+
+    // Beat 2: Devanagari (local 4.8..9.0s)
+    tl.fromTo("#e2-c2", { opacity: 0.35, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.6);
+    tl.set("#e2-c1", { borderColor: "#e0c1aa" }, 4.8);
+    tl.set("#e2-c2", { borderColor: "#bf3700" }, 4.8);
+    const dvPaths = ["#e2-dv-1", "#e2-dv-2", "#e2-dv-3", "#e2-dv-4", "#e2-dv-5"];
+    dvPaths.forEach((p, idx) => {
+      tl.fromTo(
+        p,
+        { strokeDasharray: "100 120", strokeDashoffset: 110 },
+        { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" },
+        5.0 + idx * 0.42,
+      );
+    });
+    tl.fromTo("#e2-dv-word", { opacity: 0.25 }, { opacity: 1, duration: 0.45, ease: "power3.out" }, 6.8);
+
+    // Beat 3: Sharada (local 9.3..13.6s)
+    tl.fromTo("#e2-c3", { opacity: 0.35, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 9.1);
+    tl.set("#e2-c2", { borderColor: "#e0c1aa" }, 9.3);
+    tl.set("#e2-c3", { borderColor: "#bf3700" }, 9.3);
+    tl.fromTo(
+      "#e2-sh-1",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" },
+      9.5,
+    );
+    tl.fromTo(
+      "#e2-sh-2",
+      { strokeDasharray: "100 120", strokeDashoffset: 110 },
+      { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" },
+      10.6,
+    );
+    tl.fromTo("#e2-sh-word", { opacity: 0.25 }, { opacity: 1, duration: 0.45, ease: "power3.out" }, 11.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-02-scripts"] = tl;
+  </script>
+</template>

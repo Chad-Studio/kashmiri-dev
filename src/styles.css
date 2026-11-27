@@ -164,6 +164,7 @@
   --radius: 0.625rem;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --background: #f6e9de;
   --foreground: #260f06;
   --card: #fffaf6;
@@ -382,7 +383,7 @@
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-/* Native overlay, dialog, and drawer animations */
+/* Native overlay, dialog, sheet, tab, and micro-interaction animations */
 @keyframes ui-fade-in {
   from {
     opacity: 0;
@@ -398,51 +399,155 @@
 @keyframes ui-dialog-in {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: translate3d(0, 6px, 0) scale(0.965);
   }
 }
 
 @keyframes ui-dialog-out {
   to {
     opacity: 0;
-    transform: scale(0.96);
+    transform: translate3d(0, 4px, 0) scale(0.975);
+  }
+}
+
+@keyframes ui-dialog-search-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.985);
+  }
+}
+
+@keyframes ui-dialog-search-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0) scale(0.985);
   }
 }
 
 @keyframes ui-sheet-right-in {
   from {
-    transform: translateX(100%);
+    transform: translate3d(100%, 0, 0);
   }
 }
 
 @keyframes ui-sheet-right-out {
   to {
-    transform: translateX(100%);
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes ui-sheet-left-in {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes ui-sheet-left-out {
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes ui-sheet-top-in {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes ui-sheet-top-out {
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes ui-sheet-bottom-in {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes ui-sheet-bottom-out {
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes ui-tab-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes ui-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-12deg);
   }
 }
 
 .ui-fade[data-state="open"] {
-  animation: ui-fade-in 180ms ease-out;
+  animation: ui-fade-in 200ms var(--ease-out-quint);
 }
 
 .ui-fade[data-state="closed"] {
-  animation: ui-fade-out 150ms ease-out forwards;
+  animation: ui-fade-out 150ms var(--ease-out-quint) forwards;
 }
 
 .ui-dialog[data-state="open"] {
-  animation: ui-dialog-in 180ms ease-out;
+  animation: ui-dialog-in 220ms var(--ease-out-expo);
 }
 
 .ui-dialog[data-state="closed"] {
-  animation: ui-dialog-out 150ms ease-out forwards;
+  animation: ui-dialog-out 150ms var(--ease-out-quint) forwards;
+}
+
+.ui-dialog-search[data-state="open"] {
+  animation: ui-dialog-search-in 140ms var(--ease-out-quint);
+}
+
+.ui-dialog-search[data-state="closed"] {
+  animation: ui-dialog-search-out 100ms var(--ease-out-quint) forwards;
 }
 
 .ui-sheet-right[data-state="open"] {
-  animation: ui-sheet-right-in 220ms ease-out;
+  animation: ui-sheet-right-in 280ms var(--ease-drawer);
 }
 
 .ui-sheet-right[data-state="closed"] {
-  animation: ui-sheet-right-out 180ms ease-out forwards;
+  animation: ui-sheet-right-out 190ms var(--ease-drawer) forwards;
+}
+
+.ui-sheet-left[data-state="open"] {
+  animation: ui-sheet-left-in 280ms var(--ease-drawer);
+}
+
+.ui-sheet-left[data-state="closed"] {
+  animation: ui-sheet-left-out 190ms var(--ease-drawer) forwards;
+}
+
+.ui-sheet-top[data-state="open"] {
+  animation: ui-sheet-top-in 280ms var(--ease-drawer);
+}
+
+.ui-sheet-top[data-state="closed"] {
+  animation: ui-sheet-top-out 190ms var(--ease-drawer) forwards;
+}
+
+.ui-sheet-bottom[data-state="open"] {
+  animation: ui-sheet-bottom-in 280ms var(--ease-drawer);
+}
+
+.ui-sheet-bottom[data-state="closed"] {
+  animation: ui-sheet-bottom-out 190ms var(--ease-drawer) forwards;
+}
+
+.ui-tab-panel[data-state="active"] {
+  animation: ui-tab-in 180ms var(--ease-out-quint) both;
+}
+
+.ui-icon-pop {
+  animation: ui-icon-pop 180ms var(--ease-out-expo) both;
 }
 
 /* Editorial motion primitives */
@@ -538,6 +643,47 @@
   animation: unmask-in 200ms var(--ease-out-quint) both;
 }
 
+@keyframes script-sweep-rtl {
+  from {
+    opacity: 0.35;
+    clip-path: inset(-0.25em -0.1em -0.25em 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-0.25em -0.1em -0.25em -0.1em);
+  }
+}
+
+@keyframes script-sweep-ltr {
+  from {
+    opacity: 0.35;
+    clip-path: inset(-0.25em 100% -0.25em -0.1em);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-0.25em -0.1em -0.25em -0.1em);
+  }
+}
+
+.script-sweep-rtl {
+  animation: script-sweep-rtl 760ms var(--ease-out-expo) both;
+}
+
+.script-sweep-ltr {
+  animation: script-sweep-ltr 760ms var(--ease-out-expo) both;
+}
+
+@keyframes vocab-list-in {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.vocab-list-in {
+  animation: vocab-list-in 180ms var(--ease-out-quint) both;
+}
+
 .editorial-plate-tone {
   mix-blend-mode: multiply;
   filter: sepia(0.08) brightness(1.02) contrast(1.03);
@@ -571,11 +717,20 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-fade[data-state],
   .ui-dialog[data-state],
+  .ui-dialog-search[data-state],
   .ui-sheet-right[data-state],
+  .ui-sheet-left[data-state],
+  .ui-sheet-top[data-state],
+  .ui-sheet-bottom[data-state],
+  .ui-tab-panel[data-state],
+  .ui-icon-pop,
   .animate-editorial-in,
   .animate-plate-in,
   .waffle-cell-in,
   .reveal-unmask,
+  .script-sweep-rtl,
+  .script-sweep-ltr,
+  .vocab-list-in,
   [data-reveal="visible"] .kashmir-draw,
   .kashmir-draw-now {
     animation: none;
@@ -586,9 +741,15 @@
   .animate-editorial-in,
   .animate-plate-in,
   .waffle-cell-in,
-  .reveal-unmask {
+  .reveal-unmask,
+  .ui-tab-panel[data-state],
+  .ui-icon-pop,
+  .script-sweep-rtl,
+  .script-sweep-ltr,
+  .vocab-list-in {
     opacity: 1;
     transform: none;
+    clip-path: none;
     filter: none;
     transition: none;
   }
