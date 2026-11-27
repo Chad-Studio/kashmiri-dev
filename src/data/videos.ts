@@ -50,7 +50,7 @@ export const videos: AwarenessVideo[] = [
     reviewedDate: "27 November 2026",
     aspect: "9:16",
     durationLabel: "1:59",
-    fileSizeLabel: "7.1 MB",
+    fileSizeLabel: "11.1 MB",
     audioNote: "Narrated with captions",
     videoUrl: "/videos/sheshnag-alpine-lake-9x16.mp4",
     posterUrl: "/videos/sheshnag-alpine-lake-poster.webp",

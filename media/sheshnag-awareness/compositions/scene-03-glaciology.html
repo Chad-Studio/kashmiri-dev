@@ -21,7 +21,7 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #0c1820;
+      background: #09151d;
       color: #f3fafd;
       font-family: "Source Sans 3 Variable", sans-serif;
     }
@@ -36,36 +36,50 @@
     .tabular {
       font-variant-numeric: tabular-nums;
     }
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 48% at 50% 10%, rgba(103, 227, 205, 0.14), transparent 72%);
+      pointer-events: none;
+    }
+    .topo-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0.11;
+      pointer-events: none;
+    }
     .eyebrow {
       position: absolute;
-      left: 120px;
-      top: 292px;
-      width: 750px;
-      font-size: 28px;
+      left: 80px;
+      top: 148px;
+      width: 920px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #67e3cd;
     }
     .headline {
       position: absolute;
-      left: 120px;
-      top: 334px;
-      width: 750px;
-      font-size: 52px;
+      left: 80px;
+      top: 198px;
+      width: 920px;
+      font-size: 74px;
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.05;
       color: #f3fafd;
     }
     .ridge-banner {
       position: absolute;
-      left: 120px;
-      top: 416px;
-      width: 750px;
-      height: 162px;
-      border-radius: 16px;
+      left: 80px;
+      top: 392px;
+      width: 920px;
+      height: 248px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 2px solid #234759;
+      border: 2.5px solid #234759;
     }
     .ridge-banner img {
       width: 100%;
@@ -81,77 +95,156 @@
     .ridge-cap {
       position: absolute;
       left: 16px;
-      bottom: 10px;
-      font-size: 18px;
+      bottom: 12px;
+      font-size: 22px;
       font-weight: 600;
       color: #dbeff5;
-      background: rgba(12, 24, 32, 0.8);
-      padding: 4px 10px;
-      border-radius: 6px;
+      background: rgba(12, 24, 32, 0.85);
+      padding: 6px 14px;
+      border-radius: 8px;
     }
     .stage-box {
       position: absolute;
-      left: 120px;
-      top: 600px;
-      width: 656px;
-      height: 465px;
-      background: #132530;
-      border: 2px solid #2b5468;
-      border-radius: 20px;
-      padding: 28px;
+      left: 80px;
+      top: 676px;
+      width: 920px;
+      height: 660px;
+      background: rgba(16, 33, 44, 0.94);
+      border: 2.5px solid #2b5468;
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+      padding: 34px 40px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 16px;
+      justify-content: space-between;
       opacity: 0;
     }
+    .stat-head {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
     .big-num {
-      font-size: 112px;
+      font-size: 160px;
       font-weight: 700;
-      line-height: 1;
+      line-height: 0.95;
       color: #ff9c66;
+      flex-shrink: 0;
     }
     .big-num.teal {
+      font-size: 136px;
+      color: #67e3cd;
+    }
+    .stat-head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .stat-kicker {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ff9c66;
+    }
+    .stat-kicker.teal {
       color: #67e3cd;
     }
     .stage-title {
-      font-size: 42px;
+      font-size: 46px;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.1;
       color: #ffffff;
     }
+    .fgmc-bar-track {
+      width: 100%;
+      height: 8px;
+      background: #1b3645;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fgmc-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #67e3cd 0%, #ff9c66 100%);
+      border-radius: 999px;
+    }
+    .lake-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+    }
+    .lake-node {
+      height: 70px;
+      background: #163241;
+      border: 2px solid #2b596e;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #8eeadd;
+      opacity: 0.35;
+    }
+    .lake-node.active-sheshnag {
+      background: #6b2113;
+      border: 2.5px solid #ff9c66;
+      color: #fffaf6;
+      box-shadow: 0 0 22px rgba(255, 156, 102, 0.35);
+    }
+    .node-sub {
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffd9c4;
+      line-height: 1;
+    }
     .stage-note {
-      font-size: 29px;
-      line-height: 1.32;
-      color: #c5e0eb;
+      font-size: 34px;
+      line-height: 1.28;
+      color: #d0e8f2;
+    }
+    .chart-wrap {
+      width: 100%;
+      height: 292px;
+      background: #0d1d27;
+      border: 1.5px solid #224457;
+      border-radius: 16px;
+      padding: 12px 14px 6px;
     }
     .moraine-card {
       position: absolute;
-      left: 120px;
-      top: 600px;
-      width: 656px;
-      height: 465px;
-      background: #132530;
-      border: 2px solid #ff9c66;
-      border-radius: 20px;
-      padding: 22px 24px;
+      left: 80px;
+      top: 676px;
+      width: 920px;
+      height: 660px;
+      background: rgba(16, 33, 44, 0.94);
+      border: 2.5px solid #ff9c66;
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+      padding: 36px 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       opacity: 0;
     }
     .stress-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
     .stress-pill {
       background: #233f4f;
       border: 2px solid #3f6e87;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 28px;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 36px;
       font-weight: 700;
+      text-align: center;
       color: #f3fafd;
       opacity: 0;
     }
@@ -163,69 +256,196 @@
   </style>
   <div id="root" data-composition-id="scene-03-glaciology" data-width="1080" data-height="1920">
     <div id="s3-stage" class="clip" data-start="0" data-duration="20.7">
-      <div class="eyebrow">GLACIOLOGY · HAZARD SCIENCE</div>
-      <h2 class="serif headline">A fragile glacial lake system</h2>
+      <div class="bg-glow" aria-hidden="true" data-layout-ignore></div>
 
-      <div class="ridge-banner">
-        <img src="assets/images/sheshnag-photo-2.jpg" alt="Sheshnag turquoise glacial lake and snow peaks" />
+      <svg class="topo-bg" viewBox="0 0 1080 1920" fill="none" aria-hidden="true" data-layout-ignore>
+        <path d="M-80 280 Q240 210 540 290 T1160 240" stroke="#67e3cd" stroke-width="2" />
+        <path d="M-80 420 Q280 340 580 440 T1160 390" stroke="#67e3cd" stroke-width="2" />
+        <path d="M-80 620 Q320 530 620 640 T1160 580" stroke="#67e3cd" stroke-width="1.8" />
+        <path d="M-80 860 Q280 780 560 880 T1160 830" stroke="#67e3cd" stroke-width="1.8" />
+        <path d="M-80 1120 Q240 1040 540 1150 T1160 1080" stroke="#67e3cd" stroke-width="2" />
+        <path d="M-80 1380 Q320 1290 600 1390 T1160 1330" stroke="#67e3cd" stroke-width="2" />
+        <path d="M-80 1620 Q260 1540 560 1650 T1160 1580" stroke="#67e3cd" stroke-width="2" />
+      </svg>
+
+      <div class="eyebrow">03/07 · GLACIOLOGY · HAZARD SCIENCE</div>
+      <h2 id="s3-title" class="serif headline">A fragile glacial lake system</h2>
+
+      <div class="ridge-banner" data-layout-allow-overflow>
+        <img id="s3-banner-img" src="assets/images/sheshnag-photo-2.jpg" alt="Sheshnag turquoise glacial lake and snow peaks" />
         <div class="ridge-scrim" aria-hidden="true"></div>
         <span class="ridge-cap" data-layout-ignore>Photo: Sahilkhajuriaji / Wikimedia Commons, CC BY-SA 4.0</span>
       </div>
 
+      <!-- Stage A: 14-node High-Risk GLOF hazard matrix -->
       <div id="s3-a" class="stage-box">
-        <div class="serif tabular big-num" id="s3-count-14">14</div>
-        <div class="stage-title">High-Risk Glacial Lakes in J&amp;K</div>
+        <div class="stat-head">
+          <div class="serif tabular big-num" id="s3-count-14">14</div>
+          <div class="stat-head-copy">
+            <div class="stat-kicker">FGMC · March 2025 Inventory</div>
+            <div class="stage-title">High-Risk Glacial Lakes in J&amp;K</div>
+          </div>
+        </div>
+        <div class="fgmc-bar-track"><div id="fgmc-fill" class="fgmc-bar-fill"></div></div>
+        <div class="lake-grid">
+          <div class="lake-node s3-node" id="ln-1">01</div>
+          <div class="lake-node s3-node" id="ln-2">02</div>
+          <div class="lake-node s3-node" id="ln-3">03</div>
+          <div class="lake-node s3-node" id="ln-4">04</div>
+          <div class="lake-node s3-node" id="ln-5">05</div>
+          <div class="lake-node s3-node" id="ln-6">06</div>
+          <div class="lake-node s3-node" id="ln-7">07</div>
+          <div class="lake-node s3-node" id="ln-8">08</div>
+          <div class="lake-node s3-node" id="ln-9">09</div>
+          <div class="lake-node s3-node" id="ln-10">10</div>
+          <div class="lake-node s3-node" id="ln-11">11</div>
+          <div class="lake-node s3-node" id="ln-12">12</div>
+          <div class="lake-node s3-node" id="ln-13">13</div>
+          <div class="lake-node active-sheshnag" id="ln-14">
+            <span>14</span>
+            <span class="node-sub" data-layout-ignore>SHESHNAG</span>
+          </div>
+        </div>
         <div class="stage-note">
-          Listed by the Focused GLOF Monitoring Committee (FGMC, March 2025) — Sheshnag holds loose moraine dams.
+          Monitoring teams flagged Sheshnag as a high-hazard moraine-dammed basin.
         </div>
       </div>
 
+      <!-- Stage B: +26% Glacial Lake Expansion Chart (1992-2024) -->
       <div id="s3-b" class="stage-box" data-layout-allow-overlap>
-        <div class="serif tabular big-num teal" id="s3-count-26">+26%</div>
-        <div class="stage-title">Glacial Lake Growth (1992–2024)</div>
+        <div class="stat-head">
+          <div class="serif tabular big-num teal" id="s3-count-26">+26%</div>
+          <div class="stat-head-copy">
+            <div class="stat-kicker teal">155 Kashmir Lakes · 1992–2024</div>
+            <div class="stage-title">Glacial Lake Expansion</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 810 272" fill="none" style="width: 100%; height: 100%">
+            <defs>
+              <linearGradient id="s3-area-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#67e3cd" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#67e3cd" stop-opacity="0.02" />
+              </linearGradient>
+              <clipPath id="s3-chart-clip">
+                <rect id="s3-clip-rect" x="0" y="0" width="0" height="272" />
+              </clipPath>
+            </defs>
+            <!-- Faint reference grid -->
+            <line x1="92" y1="216" x2="770" y2="216" stroke="#2c5368" stroke-width="2" />
+            <line x1="92" y1="138" x2="770" y2="138" stroke="#1e3c4c" stroke-width="1.5" stroke-dasharray="6 6" />
+            <line x1="92" y1="54" x2="770" y2="54" stroke="#1e3c4c" stroke-width="1.5" stroke-dasharray="6 6" />
+            <text x="12" y="224" fill="#9bc2d1" font-size="28" font-weight="600">0%</text>
+            <text x="4" y="146" fill="#9bc2d1" font-size="28" font-weight="600">+15%</text>
+            <text x="4" y="62" fill="#9bc2d1" font-size="28" font-weight="600">+30%</text>
+            <!-- Area fill revealed with line -->
+            <g clip-path="url(#s3-chart-clip)">
+              <path
+                d="M114 216 Q240 202 325 182 Q445 154 545 128 Q645 96 736 68 L736 216 Z"
+                fill="url(#s3-area-grad)"
+              />
+            </g>
+            <!-- Main teal trajectory -->
+            <path
+              id="s3-chart-line"
+              d="M114 216 Q240 202 325 182 Q445 154 545 128 Q645 96 736 68"
+              stroke="#67e3cd"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-dasharray="100 120"
+              stroke-dashoffset="110"
+              pathLength="100"
+            />
+            <!-- Data point markers -->
+            <circle cx="114" cy="216" r="8" fill="#67e3cd" />
+            <circle id="c-dot-2" cx="325" cy="182" r="8" fill="#67e3cd" opacity="0" />
+            <circle id="c-dot-3" cx="545" cy="128" r="8" fill="#67e3cd" opacity="0" />
+            <circle id="c-dot-4" cx="736" cy="68" r="14" fill="#ff9c66" stroke="#ffffff" stroke-width="3.5" opacity="0" />
+            <g id="c-peak-tag" opacity="0">
+              <rect x="572" y="8" width="206" height="44" rx="10" fill="#5c2214" stroke="#ff9c66" stroke-width="2" />
+              <text x="675" y="40" text-anchor="middle" fill="#ffd9c4" font-size="28" font-weight="700">2024 · +26%</text>
+            </g>
+            <!-- Year axis -->
+            <text x="114" y="258" text-anchor="middle" fill="#cbe2ec" font-size="28" font-weight="700">1992</text>
+            <text x="325" y="258" text-anchor="middle" fill="#cbe2ec" font-size="28" font-weight="700">2002</text>
+            <text x="545" y="258" text-anchor="middle" fill="#cbe2ec" font-size="28" font-weight="700">2012</text>
+            <text x="736" y="258" text-anchor="middle" fill="#ffd9c4" font-size="28" font-weight="700">2024</text>
+          </svg>
+        </div>
         <div class="stage-note">
-          University of Kashmir (Journal of Glaciology, 2026) mapped 155 regional lakes expanding across warming cirques.
+          University of Kashmir (Journal of Glaciology, 2026) tracked warming cirques across 32 years.
         </div>
       </div>
 
+      <!-- Stage C: Layered Geological Cross-Section -->
       <div id="s3-c" class="moraine-card" data-layout-allow-overlap>
-        <svg viewBox="0 0 608 265" fill="none" style="width: 100%; height: 265px">
+        <svg viewBox="0 0 840 370" fill="none" style="width: 100%; height: 360px">
           <defs>
-            <linearGradient id="waterg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2dd4bf" />
-              <stop offset="100%" stop-color="#0f6e66" />
+            <linearGradient id="s3-waterg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22b8a5" />
+              <stop offset="100%" stop-color="#0a4c47" />
             </linearGradient>
           </defs>
-          <!-- Solid bedrock deep base -->
-          <path d="M0 245 L608 245 L608 262 L0 262 Z" fill="#1e3a48" />
+          <!-- Background cirque mountains + snow facets -->
+          <path d="M0 245 L145 78 L270 156 L418 46 L595 148 L742 64 L840 165 L840 342 L0 342 Z" fill="#112734" />
+          <path d="M418 46 L380 96 L422 88 L452 106 Z" fill="#dbeff5" fill-opacity="0.22" />
+          <path d="M742 64 L710 105 L744 98 L774 114 Z" fill="#dbeff5" fill-opacity="0.2" />
+          <!-- Solid bedrock deep base + strata line -->
+          <path d="M0 342 L840 342 L840 368 L0 368 Z" fill="#1e3a48" />
+          <line x1="0" y1="354" x2="840" y2="354" stroke="#2c5368" stroke-width="2" stroke-dasharray="14 10" />
           <!-- Unstable moraine dam slope -->
-          <path d="M18 42 L255 152 L335 245 L18 245 Z" fill="#5e4638" stroke="#c89e82" stroke-width="3" />
-          <!-- Cut notch appearing on slope toe -->
-          <polygon id="diag-cut" points="165,112 248,148 190,170" fill="#ff5436" opacity="0" />
-          <!-- Lake basin held behind moraine -->
-          <path d="M265 155 Q420 148 595 160 L595 245 L335 245 Z" fill="url(#waterg)" />
-          <!-- Vibration shockwaves -->
-          <path id="diag-vib-1" d="M120 75 Q148 55 178 72" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0" />
-          <path id="diag-vib-2" d="M108 55 Q150 28 192 52" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0" />
-          <!-- Black carbon soot specks -->
-          <g id="diag-soot" opacity="0">
-            <circle cx="42" cy="36" r="5" fill="#111" stroke="#ffd9c4" stroke-width="2" />
-            <circle cx="68" cy="48" r="5" fill="#111" stroke="#ffd9c4" stroke-width="2" />
-            <circle cx="94" cy="40" r="6" fill="#111" stroke="#ffd9c4" stroke-width="2" />
+          <path d="M24 62 L352 212 L462 342 L24 342 Z" fill="#5e4638" stroke="#c89e82" stroke-width="4" />
+          <!-- Angular unconsolidated boulder/rubble talus polygons inside moraine -->
+          <g fill="#422f24" stroke="#856551" stroke-width="1.5" opacity="0.88">
+            <polygon points="56,142 86,132 98,158 62,164" />
+            <polygon points="122,168 158,154 166,184 130,192" />
+            <polygon points="196,192 232,182 246,208 206,214" />
+            <polygon points="74,218 118,204 128,236 80,242" />
+            <polygon points="154,240 198,230 212,262 162,268" />
+            <polygon points="274,234 316,226 326,256 280,262" />
+            <polygon points="348,256 388,246 402,276 356,282" />
           </g>
-          <!-- Outburst surge arrow -->
+          <!-- Cut notch appearing on slope toe -->
+          <polygon id="diag-cut" points="228,156 344,207 262,240" fill="#ff5436" opacity="0" />
+          <!-- Stress fissures branching into loose moraine -->
+          <path
+            id="diag-fissures"
+            d="M270 192 L246 228 L266 254 L250 274 M254 232 L218 248 M260 254 L298 272"
+            stroke="#ff5436"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="100 120"
+            stroke-dashoffset="110"
+            pathLength="100"
+          />
+          <!-- Lake basin held behind moraine + water ripple -->
+          <path d="M366 216 Q580 206 822 224 L822 342 L462 342 Z" fill="url(#s3-waterg)" />
+          <path d="M384 226 Q490 220 600 226 T805 229" stroke="#8ff5e3" stroke-width="3" stroke-opacity="0.6" />
+          <!-- Vibration shockwaves -->
+          <path id="diag-vib-1" d="M166 108 Q204 80 246 104" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" opacity="0" />
+          <path id="diag-vib-2" d="M150 78 Q208 42 266 74" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" opacity="0" />
+          <!-- Black carbon diesel soot cloud/specks -->
+          <g id="diag-soot" opacity="0">
+            <circle cx="62" cy="54" r="8" fill="#141414" stroke="#ffd9c4" stroke-width="2.5" />
+            <circle cx="96" cy="72" r="7" fill="#141414" stroke="#ffd9c4" stroke-width="2.5" />
+            <circle cx="128" cy="56" r="9" fill="#141414" stroke="#ffd9c4" stroke-width="2.5" />
+            <circle cx="84" cy="40" r="6" fill="#141414" stroke="#ffd9c4" stroke-width="2" />
+          </g>
+          <!-- Hydraulic GLOF outburst surge arrow + crest -->
           <path
             id="diag-surge"
-            d="M350 140 Q275 110 185 188"
+            d="M500 202 Q384 134 266 226"
             stroke="#ff9c66"
-            stroke-width="7"
+            stroke-width="10"
             stroke-linecap="round"
             stroke-dasharray="100 120"
             stroke-dashoffset="110"
             pathLength="100"
           />
-          <text x="352" y="216" fill="#fffaf6" font-size="28" font-weight="700">Sheshnag Basin</text>
-          <text x="26" y="222" fill="#f3fafd" font-size="28" font-weight="700">Loose Moraine</text>
+          <polygon id="diag-surge-crest" points="244,242 286,232 262,202" fill="#ff9c66" opacity="0" />
+          <text x="486" y="310" fill="#fffaf6" font-size="38" font-weight="700">Sheshnag Basin</text>
+          <text x="36" y="318" fill="#f3fafd" font-size="38" font-weight="700">Loose Moraine</text>
         </svg>
 
         <div class="stress-row">
@@ -240,14 +460,23 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Stage A: FGMC 14 high-risk lakes (0..8.1s)
+    tl.fromTo(
+      "#s3-title",
+      { opacity: 0.9, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo("#s3-banner-img", { scale: 1 }, { scale: 1.07, duration: 20.7, ease: "none" }, 0);
+
+    // Stage A: FGMC 14 high-risk lakes matrix (0.2..7.9s)
+    gsap.set("#fgmc-fill", { scaleX: 0, transformOrigin: "left center" });
     tl.fromTo("#s3-a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
     const obj14 = { v: 1 };
     tl.to(
       obj14,
       {
         v: 14,
-        duration: 1.1,
+        duration: 1.2,
         ease: "power2.out",
         onUpdate: () => {
           document.getElementById("s3-count-14").textContent = String(Math.round(obj14.v));
@@ -255,28 +484,43 @@
       },
       3.5,
     );
+    tl.fromTo("#fgmc-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, 3.5);
+    tl.to(".s3-node", { opacity: 1, duration: 0.25, stagger: 0.06, ease: "power2.out" }, 3.5);
+    tl.fromTo(
+      "#ln-14",
+      { opacity: 0.35, scale: 0.9 },
+      { opacity: 1, scale: 1.04, duration: 0.42, ease: "back.out(1.4)" },
+      4.5,
+    );
     tl.to("#s3-a", { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, 7.9);
 
-    // Stage B: +26% lake growth 2026 study (8.2..15.2s)
+    // Stage B: +26% glacial lake expansion SVG area/line chart (8.2..15.05s)
     tl.fromTo("#s3-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.2);
     const obj26 = { v: 0 };
     tl.to(
       obj26,
       {
         v: 26,
-        duration: 1.3,
+        duration: 1.4,
         ease: "power2.out",
         onUpdate: () => {
           document.getElementById("s3-count-26").textContent = `+${Math.round(obj26.v)}%`;
         },
       },
-      12.3,
+      12.1,
     );
+    tl.to("#s3-chart-line", { strokeDashoffset: 0, duration: 1.7, ease: "power2.out" }, 12.1);
+    tl.fromTo("#s3-clip-rect", { attr: { width: 0 } }, { attr: { width: 810 }, duration: 1.7, ease: "power2.out" }, 12.1);
+    tl.to("#c-dot-2", { opacity: 1, duration: 0.2 }, 12.6);
+    tl.to("#c-dot-3", { opacity: 1, duration: 0.2 }, 13.15);
+    tl.fromTo("#c-dot-4", { opacity: 0, scale: 0.5, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 13.55);
+    tl.fromTo("#c-peak-tag", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 13.6);
     tl.to("#s3-b", { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, 15.05);
 
-    // Stage C: Physical mechanisms — cut (15.5s), vibration (16.7s), soot (17.7s), GLOF arrow (18.6s)
+    // Stage C: Layered geological mechanisms (15.25..20.7s)
     tl.fromTo("#s3-c", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 15.25);
     tl.to("#diag-cut", { opacity: 0.92, duration: 0.35 }, 15.5);
+    tl.to("#diag-fissures", { strokeDashoffset: 0, duration: 0.75, ease: "power2.out" }, 15.55);
     tl.fromTo("#pill-cut", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 15.55);
 
     tl.to(["#diag-vib-1", "#diag-vib-2"], { opacity: 1, duration: 0.3, stagger: 0.12 }, 16.65);
@@ -285,8 +529,9 @@
     tl.to("#diag-soot", { opacity: 1, duration: 0.3 }, 17.6);
     tl.fromTo("#pill-soot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 17.65);
 
-    tl.to("#diag-surge", { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 18.45);
-    tl.fromTo("#pill-glof", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 18.65);
+    tl.to("#diag-surge", { strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }, 18.45);
+    tl.to("#diag-surge-crest", { opacity: 1, duration: 0.2 }, 19.15);
+    tl.fromTo("#pill-glof", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 18.65);
 
     tl.set("#s3-stage", { opacity: 1 }, 20.7);
     window.__timelines["scene-03-glaciology"] = tl;

@@ -39,25 +39,52 @@
       font-family: "Newsreader Variable", serif;
       font-optical-sizing: auto;
     }
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    .ember-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(28, 9, 4, 0.9) 0%,
+        rgba(28, 9, 4, 0.78) 46%,
+        rgba(26, 8, 4, 0.9) 76%,
+        rgba(24, 7, 3, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
     .eyebrow {
       position: absolute;
-      left: 120px;
-      top: 296px;
-      width: 750px;
-      font-size: 28px;
+      left: 80px;
+      top: 148px;
+      width: 920px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #67e3cd;
     }
     .headline {
       position: absolute;
-      left: 120px;
-      top: 342px;
-      width: 740px;
-      font-size: 56px;
+      left: 80px;
+      top: 198px;
+      width: 920px;
+      font-size: 76px;
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.05;
       color: #fffaf6;
     }
     .headline em {
@@ -66,77 +93,154 @@
     }
     .demand-stack {
       position: absolute;
-      left: 120px;
-      top: 500px;
-      width: 656px;
+      left: 80px;
+      top: 420px;
+      width: 920px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
     }
     .demand-item {
-      background: #331409;
-      border: 2px solid #823c1d;
-      border-radius: 14px;
-      padding: 14px 20px;
-      font-size: 29px;
+      background: rgba(36, 13, 6, 0.86);
+      backdrop-filter: blur(14px);
+      border: 2.5px solid #823c1d;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 38px;
       font-weight: 700;
+      line-height: 1.22;
       color: #fff5ed;
       opacity: 0;
     }
-    .cta-box {
-      position: absolute;
-      left: 120px;
-      top: 806px;
-      width: 656px;
-      background: #f6e9de;
-      color: #240d06;
-      border-radius: 18px;
-      padding: 20px 24px;
+    .dem-num {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: #4e1f12;
+      border: 2.5px solid #ff9c66;
+      color: #ffd9c4;
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
-      gap: 18px;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cta-box {
+      position: absolute;
+      left: 80px;
+      top: 874px;
+      width: 920px;
+      background: #f6e9de;
+      color: #240d06;
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52);
+      padding: 30px 34px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      overflow: hidden;
       opacity: 0;
     }
+    .cta-shimmer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -35%;
+      width: 34%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.62) 50%, transparent 100%);
+      pointer-events: none;
+    }
     .cta-box img {
-      width: 64px;
-      height: 64px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
       flex-shrink: 0;
     }
     .cta-domain {
-      font-size: 38px;
+      font-size: 52px;
       font-weight: 700;
       line-height: 1.1;
       color: #a43b32;
     }
     .cta-sub {
-      font-size: 28px;
+      font-size: 35px;
       font-weight: 600;
       color: #4d3227;
     }
     .sources-note {
       position: absolute;
-      left: 120px;
-      top: 944px;
-      width: 656px;
-      font-size: 28px;
-      line-height: 1.28;
+      left: 80px;
+      top: 1094px;
+      width: 920px;
+      font-size: 33px;
+      line-height: 1.34;
+      text-align: center;
       color: #f2cab2;
       opacity: 0;
     }
   </style>
   <div id="root" data-composition-id="scene-07-cta" data-width="1080" data-height="1920">
     <div id="s7-stage" class="clip" data-start="0" data-duration="14.6">
-      <div class="eyebrow">OPEN SCIENCE · NOT SECRECY</div>
-      <h2 class="serif headline">Safety and <em>glaciers</em> need both truth</h2>
+      <img
+        id="s7-bg-img"
+        class="bg-photo"
+        src="assets/images/sheshnag-photo-2.jpg"
+        alt="Sheshnag alpine cirque and turquoise glacial basin"
+        data-layout-ignore
+      />
+      <div class="ember-scrim" aria-hidden="true" data-layout-ignore></div>
+
+      <svg class="snow-layer" viewBox="0 0 1080 1920" fill="none" aria-hidden="true" data-layout-ignore>
+        <g id="s7-snow-a">
+          <circle cx="92" cy="120" r="4" fill="#fffaf6" fill-opacity="0.34" />
+          <circle cx="240" cy="360" r="3" fill="#fffaf6" fill-opacity="0.28" />
+          <circle cx="410" cy="210" r="4.5" fill="#fffaf6" fill-opacity="0.36" />
+          <circle cx="590" cy="480" r="3.5" fill="#fffaf6" fill-opacity="0.26" />
+          <circle cx="780" cy="290" r="4" fill="#fffaf6" fill-opacity="0.32" />
+          <circle cx="940" cy="540" r="3.5" fill="#fffaf6" fill-opacity="0.28" />
+          <circle cx="160" cy="820" r="4" fill="#fffaf6" fill-opacity="0.3" />
+          <circle cx="670" cy="960" r="4.5" fill="#fffaf6" fill-opacity="0.34" />
+          <circle cx="890" cy="1180" r="3" fill="#fffaf6" fill-opacity="0.26" />
+        </g>
+        <g id="s7-snow-b">
+          <circle cx="148" cy="240" r="3" fill="#fffaf6" fill-opacity="0.26" />
+          <circle cx="330" cy="640" r="4" fill="#fffaf6" fill-opacity="0.32" />
+          <circle cx="510" cy="110" r="3.5" fill="#fffaf6" fill-opacity="0.28" />
+          <circle cx="720" cy="690" r="4" fill="#fffaf6" fill-opacity="0.34" />
+          <circle cx="860" cy="430" r="3" fill="#fffaf6" fill-opacity="0.28" />
+          <circle cx="980" cy="860" r="4" fill="#fffaf6" fill-opacity="0.32" />
+          <circle cx="290" cy="1120" r="3.5" fill="#fffaf6" fill-opacity="0.28" />
+          <circle cx="540" cy="1260" r="4" fill="#fffaf6" fill-opacity="0.3" />
+          <circle cx="760" cy="1340" r="3" fill="#fffaf6" fill-opacity="0.26" />
+        </g>
+      </svg>
+
+      <div class="eyebrow">07/07 · OPEN SCIENCE · NOT SECRECY</div>
+      <h2 id="s7-title" class="serif headline">Safety and <em>glaciers</em> need both truth</h2>
 
       <div class="demand-stack">
-        <div id="dem-1" class="demand-item">1. Release full EIA &amp; slope audit records</div>
-        <div id="dem-2" class="demand-item">2. Grant independent Kashmiri scientists access</div>
-        <div id="dem-3" class="demand-item">3. Protect Lidder &amp; Valley headwaters</div>
+        <div id="dem-1" class="demand-item">
+          <span id="dem-num-1" class="dem-num">01</span>
+          <span>Release full EIA &amp; slope audit records</span>
+        </div>
+        <div id="dem-2" class="demand-item">
+          <span id="dem-num-2" class="dem-num">02</span>
+          <span>Grant independent Kashmiri scientists access</span>
+        </div>
+        <div id="dem-3" class="demand-item">
+          <span id="dem-num-3" class="dem-num">03</span>
+          <span>Protect Lidder &amp; Valley headwaters</span>
+        </div>
       </div>
 
       <div id="cta-card" class="cta-box">
+        <div id="cta-shimmer" class="cta-shimmer" aria-hidden="true" data-layout-ignore></div>
         <img src="assets/images/brand-icon.png" alt="Kashmiri.dev emblem" />
         <div>
           <div class="serif cta-domain">kashmiri.dev/videos</div>
@@ -152,16 +256,28 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
+    tl.fromTo(
+      "#s7-title",
+      { opacity: 0.9, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo("#s7-bg-img", { scale: 1.02 }, { scale: 1.09, duration: 14.6, ease: "none" }, 0);
+    tl.fromTo("#s7-snow-a", { y: -40, x: 0 }, { y: 180, x: 26, duration: 14.6, ease: "none" }, 0);
+    tl.fromTo("#s7-snow-b", { y: -20, x: 10 }, { y: 240, x: -18, duration: 14.6, ease: "none" }, 0);
+
     tl.fromTo("#dem-1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.35);
     tl.fromTo("#dem-2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 2.1);
     tl.fromTo("#dem-3", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.1);
 
-    // Highlight active demand box when "decisions at 3,590 meters need open science, not secrecy" hits
+    // Highlight active demand boxes + numbered badges in glacial teal
     tl.to(["#dem-1", "#dem-2"], { borderColor: "#67e3cd", duration: 0.3 }, 6.9);
+    tl.to(["#dem-num-1", "#dem-num-2"], { borderColor: "#67e3cd", color: "#67e3cd", duration: 0.3 }, 6.9);
 
-    // At 7.6s ("science"), land source line; at 9.4s land CTA card
+    // Source line + CTA card + diagonal shimmer sweep
     tl.fromTo("#src-line", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.6);
     tl.fromTo("#cta-card", { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power4.out" }, 9.2);
+    tl.fromTo("#cta-shimmer", { x: 0 }, { x: 1320, duration: 0.85, ease: "power2.inOut" }, 9.65);
 
     tl.set("#s7-stage", { opacity: 1 }, 14.6);
     window.__timelines["scene-07-cta"] = tl;

@@ -54,98 +54,241 @@
     }
     .eyebrow {
       position: absolute;
-      left: 120px;
-      top: 292px;
-      width: 740px;
-      font-size: 28px;
+      left: 80px;
+      top: 148px;
+      width: 920px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #86efac;
     }
     .headline {
       position: absolute;
-      left: 120px;
-      top: 336px;
-      width: 740px;
+      left: 80px;
+      top: 198px;
+      width: 920px;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: #f4faf7;
+    }
+    .eco-photo-card {
+      position: absolute;
+      left: 80px;
+      top: 416px;
+      width: 920px;
+      height: 876px;
+      background: rgba(12, 31, 24, 0.94);
+      border: 2.5px solid #2e6b54;
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+    }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      overflow: hidden;
+      border-bottom: 2px solid #2e6b54;
+      flex-shrink: 0;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .split-media {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #0b1c16;
+      border-bottom: 2px solid #2e6b54;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .split-pane {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .split-pane.trout-pane {
+      background: #040d0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .split-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .split-pane.trout-pane img {
+      object-fit: contain;
+    }
+    .media-pill {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      background: rgba(8, 22, 17, 0.88);
+      border: 2px solid #4ade80;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #bbf7d0;
+    }
+    .eco-panel {
+      flex: 1;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .eco-title {
       font-size: 52px;
       font-weight: 600;
       line-height: 1.08;
-      color: #f4faf7;
-    }
-    .eco-card {
-      position: absolute;
-      left: 120px;
-      top: 472px;
-      width: 656px;
-      height: 556px;
-      background: rgba(14, 34, 27, 0.93);
-      border: 2px solid #2e6b54;
-      border-radius: 22px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 20px;
-      opacity: 0;
-    }
-    .eco-kicker {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #86efac;
-      text-transform: uppercase;
-    }
-    .eco-title {
-      font-size: 46px;
-      font-weight: 600;
-      line-height: 1.12;
       color: #ffffff;
     }
     .eco-body {
-      font-size: 30px;
-      line-height: 1.35;
+      font-size: 34px;
+      line-height: 1.32;
       color: #d6efe4;
     }
     .metric-row {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .metric-chip {
-      background: #184233;
-      border: 2px solid #4ade80;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 28px;
+      background: #173f30;
+      border: 2.5px solid #4ade80;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 34px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: #ecfdf5;
     }
-    .species-list {
+    .sanctuary-wrap {
+      position: absolute;
+      left: 80px;
+      top: 416px;
+      width: 920px;
+      height: 876px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    .species-item {
-      background: #173d2f;
-      border-left: 6px solid #ff9c66;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 30px;
-      font-weight: 700;
-      color: #fffaf6;
+      gap: 18px;
       opacity: 0;
+    }
+    .sanctuary-head {
+      background: rgba(12, 31, 24, 0.94);
+      border: 2.5px solid #2e6b54;
+      border-radius: 22px;
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .eco-kicker {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #86efac;
+      text-transform: uppercase;
+    }
+    .sanctuary-title {
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+    .wildlife-card {
+      flex: 1;
+      background: rgba(14, 34, 27, 0.94);
+      border: 2.5px solid #2e6b54;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+    }
+    .wildlife-thumb {
+      width: 240px;
+      height: 178px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #3c7d63;
+    }
+    .wildlife-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .wildlife-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+    .wildlife-name {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .status-badge {
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .status-crit {
+      background: #6b1d14;
+      border: 2px solid #ff9c66;
+      color: #ffd9c4;
+    }
+    .status-end {
+      background: #5c3810;
+      border: 2px solid #fbbf24;
+      color: #fef3c7;
+    }
+    .status-prot {
+      background: #174936;
+      border: 2px solid #4ade80;
+      color: #d1fae5;
     }
     .photo-credit {
       position: absolute;
-      left: 120px;
-      top: 1044px;
-      background: rgba(8, 22, 17, 0.85);
+      left: 80px;
+      width: 920px;
+      top: 1326px;
+      text-align: center;
+      background: rgba(8, 22, 17, 0.9);
       color: #cce5da;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 18px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 19px;
       font-weight: 600;
+      white-space: nowrap;
     }
   </style>
   <div id="root" data-composition-id="scene-05-ecology" data-width="1080" data-height="1920">
@@ -158,64 +301,118 @@
       />
       <div class="scrim" aria-hidden="true" data-layout-ignore></div>
 
-      <div class="eyebrow">ALPINE ECOLOGY · ABOVE THE TREELINE</div>
-      <h2 class="serif headline">Fragile turf, clean water &amp; wildlife</h2>
+      <div class="eyebrow">05/07 · ALPINE ECOLOGY · ABOVE THE TREELINE</div>
+      <h2 id="s5-title" class="serif headline">Fragile turf, clean water &amp; wildlife</h2>
 
-      <div id="eco-1" class="eco-card">
-        <div class="eco-kicker">Alpine Slope Recovery</div>
-        <div class="serif eco-title">Decades to heal from a blade cut</div>
-        <div class="eco-body">
-          Cold alpine turf heals slowly; glacial water lacks chemical buffering.
+      <!-- Panel 1: Alpine Slope Recovery -->
+      <div id="eco-1" class="eco-photo-card">
+        <div class="hero-media" data-layout-allow-overflow>
+          <img id="eco-1-img" src="assets/images/sanctuary-overa-aru.jpg" alt="Lush Pahalgam upper valley alpine meadow slopes and river" />
+          <span class="media-pill">ALPINE SLOPE RECOVERY</span>
         </div>
-        <div class="metric-row">
-          <span class="metric-chip">pH 7.1–7.6</span>
-          <span class="metric-chip">DO 8.2–9.7 mg/L</span>
+        <div class="eco-panel">
+          <div class="serif eco-title">Decades to heal from a blade cut</div>
+          <div class="eco-body">
+            Cold alpine turf heals slowly without buffering.
+          </div>
+          <div class="metric-row">
+            <span class="metric-chip">pH 7.1–7.6</span>
+            <span class="metric-chip">DO 8.2–9.7 mg/L</span>
+          </div>
         </div>
       </div>
 
-      <div id="eco-2" class="eco-card" data-layout-allow-overlap>
-        <div class="eco-kicker">Cold-Water Fisheries</div>
-        <div class="serif eco-title">Brown Trout across the Lidder basin</div>
-        <div class="eco-body">
-          Fine silt smothers gravel spawning beds while fuel runoff reduces downstream water oxygen.
+      <!-- Panel 2: Cold-Water Fisheries -->
+      <div id="eco-2" class="eco-photo-card" data-layout-allow-overlap>
+        <div class="split-media" data-layout-allow-overflow>
+          <div class="split-pane" data-layout-allow-overflow>
+            <img id="eco-2-river" src="assets/images/river-lidder-pahalgam.jpg" alt="Cold glacial Lidder River water in Kashmir" />
+          </div>
+          <div class="split-pane trout-pane" data-layout-allow-overflow>
+            <img id="eco-2-trout" src="assets/images/wildlife-brown-trout.jpg" alt="Brown trout (Salmo trutta) indicator fish species" />
+          </div>
+          <span class="media-pill">COLD-WATER FISHERIES</span>
         </div>
-        <div class="metric-row">
-          <span class="metric-chip">Salmo trutta fario</span>
-          <span class="metric-chip">Clear snowmelt needed</span>
+        <div class="eco-panel">
+          <div class="serif eco-title">Brown Trout across the Lidder basin</div>
+          <div class="eco-body">
+            Fine silt smothers gravel spawning beds while fuel runoff lowers downstream oxygen.
+          </div>
+          <div class="metric-row">
+            <span class="metric-chip">Salmo trutta fario</span>
+            <span class="metric-chip">Clear snowmelt needed</span>
+          </div>
         </div>
       </div>
 
-      <div id="eco-3" class="eco-card" data-layout-allow-overlap>
-        <div class="eco-kicker">Overa–Aru Wildlife Sanctuary · 425 km²</div>
-        <div class="serif eco-title">Protected Himalayan corridor beside the catchment</div>
-        <div class="species-list">
-          <div id="sp-hangul" class="species-item">Kashmir Stag (Hangul) — Critically Endangered</div>
-          <div id="sp-musk" class="species-item">Kashmir Musk Deer — Endangered</div>
-          <div id="sp-bear" class="species-item">Himalayan Brown Bear — Protected alpine habitat</div>
+      <!-- Panel 3: Staggered real-photo wildlife cards -->
+      <div id="eco-3" class="sanctuary-wrap" data-layout-allow-overlap>
+        <div class="sanctuary-head">
+          <div class="eco-kicker">Overa–Aru Sanctuary · 425 km²</div>
+          <div class="serif sanctuary-title">Protected Himalayan wildlife corridor</div>
+        </div>
+
+        <div id="sp-hangul" class="wildlife-card">
+          <div class="wildlife-thumb">
+            <img src="assets/images/wildlife-hangul.jpg" style="object-position: center 35%" alt="Kashmir Stag (Hangul) herd on mountain slope" />
+          </div>
+          <div class="wildlife-info">
+            <div class="wildlife-name">Kashmir Stag (Hangul)</div>
+            <span class="status-badge status-crit">CRITICALLY ENDANGERED</span>
+          </div>
+        </div>
+
+        <div id="sp-musk" class="wildlife-card">
+          <div class="wildlife-thumb">
+            <img src="assets/images/wildlife-musk-deer.jpg" style="object-position: center 35%" alt="Himalayan musk deer in forest habitat" />
+          </div>
+          <div class="wildlife-info">
+            <div class="wildlife-name">Kashmir Musk Deer</div>
+            <span class="status-badge status-end">ENDANGERED</span>
+          </div>
+        </div>
+
+        <div id="sp-bear" class="wildlife-card">
+          <div class="wildlife-thumb">
+            <img src="assets/images/wildlife-brown-bear.jpg" style="object-position: center 20%" alt="Himalayan brown bear portrait" />
+          </div>
+          <div class="wildlife-info">
+            <div class="wildlife-name">Himalayan Brown Bear</div>
+            <span class="status-badge status-prot">PROTECTED ALPINE HABITAT</span>
+          </div>
         </div>
       </div>
 
       <div class="photo-credit" data-layout-ignore>
-        Photo: Sauood07 / Wikimedia Commons, CC BY-SA 4.0 · Sources: Wildlife Atlas J&amp;K (2021)
+        Photos: KennyOMG, Ramabhadrran TS, Tahirshawl, Wang.QG, Zoo Hluboka, Sauood07 (CC) · USFWS (PD)
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Panel 1: 0..4.9s ("above the treeline, alpine meadows take decades...")
+    tl.fromTo(
+      "#s5-title",
+      { opacity: 0.9, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" },
+      0,
+    );
+
+    // Panel 1 (0.15..4.85s)
     tl.fromTo("#eco-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.15);
+    tl.fromTo("#eco-1-img", { scale: 1 }, { scale: 1.07, duration: 4.7, ease: "none" }, 0.15);
     tl.to("#eco-1", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 4.85);
 
-    // Panel 2: 5.0..9.8s ("clean glacial water sustains brown trout downstream")
+    // Panel 2 (5.05..9.75s)
     tl.fromTo("#eco-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.05);
+    tl.fromTo(["#eco-2-river", "#eco-2-trout"], { scale: 1 }, { scale: 1.06, duration: 4.7, ease: "none" }, 5.05);
     tl.to("#eco-2", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 9.75);
 
-    // Panel 3: 9.95..17.9s ("borders Overa-Aru... Hangul... musk deer... Himalayan brown bear")
+    // Panel 3 (9.95..17.9s): Overa-Aru + 3 real-photo wildlife cards
     tl.fromTo("#eco-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.95);
-    tl.fromTo("#sp-hangul", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 13.3);
-    tl.fromTo("#sp-musk", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 14.45);
-    tl.fromTo("#sp-bear", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 15.65);
+    tl.fromTo("#sp-hangul", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, 13.3);
+    tl.fromTo("#sp-musk", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, 14.45);
+    tl.fromTo("#sp-bear", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, 15.65);
 
     tl.set("#s5-stage", { opacity: 1 }, 17.9);
     window.__timelines["scene-05-ecology"] = tl;

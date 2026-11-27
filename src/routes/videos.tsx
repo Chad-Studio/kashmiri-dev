@@ -332,7 +332,7 @@ function VideosPage() {
                   preload="metadata"
                   poster={featured.posterUrl}
                   aria-label={featured.title}
-                  className="aspect-[9/16] max-h-[36rem] w-full bg-[#240d06] object-contain"
+                  className="aspect-[9/16] w-full bg-[#240d06] object-contain"
                 >
                   <source src={featured.videoUrl} type="video/mp4" />
                   Your browser does not support video playback. Download the MP4 on this page.

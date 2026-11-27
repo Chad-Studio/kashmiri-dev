@@ -51,8 +51,8 @@
       left: 0;
       right: 0;
       top: 0;
-      height: 620px;
-      background: linear-gradient(180deg, rgba(16, 7, 3, 0.92) 0%, rgba(16, 7, 3, 0.72) 58%, rgba(16, 7, 3, 0) 100%);
+      height: 500px;
+      background: linear-gradient(180deg, rgba(16, 7, 3, 0.94) 0%, rgba(16, 7, 3, 0.7) 58%, rgba(16, 7, 3, 0) 100%);
       pointer-events: none;
     }
     .scrim-bot {
@@ -60,18 +60,46 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 860px;
-      background: linear-gradient(0deg, rgba(16, 7, 3, 0.94) 0%, rgba(16, 7, 3, 0.78) 54%, rgba(16, 7, 3, 0) 100%);
+      height: 580px;
+      background: linear-gradient(0deg, rgba(16, 7, 3, 0.92) 0%, rgba(16, 7, 3, 0.64) 54%, rgba(16, 7, 3, 0) 100%);
       pointer-events: none;
+    }
+    .press-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 6, 3, 0.62);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hud-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .hud-coords {
+      position: absolute;
+      right: 108px;
+      top: 492px;
+      background: rgba(16, 7, 3, 0.85);
+      border: 1.5px solid rgba(255, 156, 102, 0.55);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: #ff9c66;
     }
     .eyebrow {
       position: absolute;
-      left: 120px;
-      top: 292px;
-      width: 740px;
-      font-size: 28px;
+      left: 80px;
+      top: 148px;
+      width: 920px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #ff9c66;
       display: flex;
@@ -80,12 +108,12 @@
     }
     .headline {
       position: absolute;
-      left: 120px;
-      top: 334px;
-      width: 740px;
-      font-size: 56px;
+      left: 80px;
+      top: 198px;
+      width: 920px;
+      font-size: 76px;
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.05;
       color: #fffaf6;
     }
     .headline em {
@@ -94,63 +122,89 @@
     }
     .footage-tag {
       position: absolute;
-      left: 120px;
-      top: 472px;
-      background: rgba(20, 8, 4, 0.88);
-      border: 2px solid #ff9c66;
-      border-radius: 12px;
-      padding: 12px 18px;
+      left: 80px;
+      top: 382px;
+      background: rgba(20, 8, 4, 0.9);
+      border: 2.5px solid #ff9c66;
+      border-radius: 14px;
+      padding: 14px 24px;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-size: 28px;
+      gap: 14px;
+      font-size: 34px;
       font-weight: 700;
       color: #fff5ed;
     }
     .rec-dot {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 999px;
       background: #ff5436;
       flex-shrink: 0;
     }
     .news-card {
       position: absolute;
-      left: 120px;
-      top: 492px;
-      width: 656px;
+      left: 80px;
+      top: 430px;
+      width: 920px;
       background: #fffaf6;
       color: #1f1612;
       border: 3px solid #d4b9a3;
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 22px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+      padding: 22px;
       opacity: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
-    .news-card img {
+    .clip-img-wrap {
+      position: relative;
       width: 100%;
-      height: auto;
-      max-height: 360px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 10px;
+      overflow: hidden;
+      border-radius: 12px;
       border: 1px solid #e5d5c6;
     }
+    .news-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 585px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .hl-band {
+      position: absolute;
+      background: rgba(253, 224, 71, 0.56);
+      mix-blend-mode: multiply;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .aj-underline {
+      position: absolute;
+      left: 2.5%;
+      top: 72%;
+      width: 88%;
+      height: 5px;
+      background: #fbbf24;
+      border-radius: 4px;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+      pointer-events: none;
+    }
     .news-card.dark-aj {
+      top: 520px;
       background: #141414;
       color: #fffaf6;
       border-color: #f59e0b;
     }
-    .news-card.dark-aj img {
+    .news-card.dark-aj .clip-img-wrap {
       border-color: #333333;
     }
     .news-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 28px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: 0.03em;
     }
@@ -162,28 +216,32 @@
     }
     .answer-stamp {
       position: absolute;
-      left: 120px;
-      top: 970px;
-      width: 656px;
-      background: #a43b32;
+      left: 80px;
+      top: 1006px;
+      width: 920px;
+      background: rgba(24, 9, 5, 0.94);
       color: #fffaf6;
-      border: 2px solid #ff9c66;
-      border-radius: 14px;
-      padding: 16px 22px;
-      font-size: 32px;
+      border: 2.5px solid rgba(255, 156, 102, 0.65);
+      border-left: 12px solid #d94626;
+      border-radius: 18px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.6);
+      padding: 24px 30px;
+      font-size: 42px;
       font-weight: 700;
-      text-align: center;
+      line-height: 1.18;
       opacity: 0;
     }
     .credit-pill {
       position: absolute;
-      left: 120px;
-      top: 1030px;
-      background: rgba(16, 7, 3, 0.85);
+      left: 80px;
+      width: 920px;
+      top: 1326px;
+      text-align: center;
+      background: rgba(16, 7, 3, 0.88);
       color: #e8d5c4;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 18px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 24px;
       font-weight: 600;
     }
   </style>
@@ -203,9 +261,21 @@
     <div id="s1-stage" class="clip" data-start="0" data-duration="15.6">
       <div class="scrim-top" aria-hidden="true" data-layout-ignore></div>
       <div class="scrim-bot" aria-hidden="true" data-layout-ignore></div>
+      <div id="s1-dim" class="press-dim" aria-hidden="true" data-layout-ignore></div>
+
+      <svg id="s1-hud" class="hud-overlay" viewBox="0 0 1080 1920" fill="none" aria-hidden="true" data-layout-ignore>
+        <path d="M80 518 L80 478 Q80 470 88 470 L128 470" stroke="#ff9c66" stroke-width="4" stroke-opacity="0.72" />
+        <path d="M1000 518 L1000 478 Q1000 470 992 470 L952 470" stroke="#ff9c66" stroke-width="4" stroke-opacity="0.72" />
+        <path d="M80 1247 L80 1287 Q80 1295 88 1295 L128 1295" stroke="#ff9c66" stroke-width="4" stroke-opacity="0.72" />
+        <path d="M1000 1247 L1000 1287 Q1000 1295 992 1295 L952 1295" stroke="#ff9c66" stroke-width="4" stroke-opacity="0.72" />
+      </svg>
+
+      <div id="s1-hud-coords" class="hud-coords" data-layout-ignore>
+        34.09°N · 75.49°E · 3,590 m
+      </div>
 
       <div id="s1-eyebrow" class="eyebrow">
-        <span>VIRAL FOOTAGE · NOV 2026</span>
+        <span>01/07 · VIRAL FOOTAGE · NOV 2026</span>
       </div>
 
       <h1 id="s1-title" class="serif headline">
@@ -226,7 +296,11 @@
           <span class="outlet">KASHMIR OBSERVER</span>
           <span>24 Nov 2026</span>
         </div>
-        <img src="assets/images/news-kashmir-observer.png" alt="Kashmir Observer headline on Sheshnag excavation probe" />
+        <div class="clip-img-wrap">
+          <img src="assets/images/news-kashmir-observer.png" alt="Kashmir Observer headline on Sheshnag excavation probe" />
+          <span id="ko-hl-1" class="hl-band" style="left: 3.5%; top: 25.2%; width: 86.5%; height: 8.6%"></span>
+          <span id="ko-hl-2" class="hl-band" style="left: 3.5%; top: 34%; width: 69%; height: 8.6%"></span>
+        </div>
       </div>
 
       <div id="clip-aj" class="news-card dark-aj" data-layout-allow-overlap>
@@ -234,7 +308,10 @@
           <span class="outlet">AL JAZEERA</span>
           <span>24 Nov 2026</span>
         </div>
-        <img src="assets/images/news-aljazeera.png" alt="Al Jazeera NewsFeed report on Sheshnag Lake excavator" />
+        <div class="clip-img-wrap">
+          <img id="aj-img" src="assets/images/news-aljazeera.png" alt="Al Jazeera NewsFeed report on Sheshnag Lake excavator" />
+          <span id="aj-hl-1" class="aj-underline"></span>
+        </div>
       </div>
 
       <div id="s1-stamp" class="answer-stamp" data-layout-allow-overlap>
@@ -244,27 +321,64 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // Immediate frame-0 readability on the viral excavator footage
-    tl.fromTo("#s1-title", { opacity: 0.92, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+    // Frame-0 sharp editorial reveal without hiding headline
+    tl.fromTo(
+      "#s1-title",
+      { opacity: 0.92, filter: "blur(4px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" },
+      0,
+    );
     tl.fromTo("#s1-tag", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.8);
-
-    // At 6.4s ("cutting slopes beside Kashmir's Sheshnag Lake"), tighten context label while video pans over turquoise water
     tl.to("#s1-tag", { borderColor: "#67e3cd", duration: 0.25 }, 6.3);
 
-    // Fade tag out cleanly before news clippings take stage at 10.2s
-    tl.to(["#s1-tag", "#s1-credit"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 9.6);
+    // Clear viewfinder chrome and dim background video before press evidence lands
+    tl.to(["#s1-tag", "#s1-credit", "#s1-hud", "#s1-hud-coords"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 9.6);
+    tl.fromTo("#s1-dim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 9.7);
 
-    // At 10.3s ("Kashmiri outlets") -> Kashmir Observer clipping lands
-    tl.fromTo("#clip-ko", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power4.out" }, 10.1);
+    // Kashmir Observer archival card + animated highlighter sweeps
+    gsap.set(["#ko-hl-1", "#ko-hl-2"], { scaleX: 0, transformOrigin: "left center" });
+    tl.fromTo(
+      "#clip-ko",
+      { opacity: 0, y: 28, scale: 0.96, rotate: -1.4 },
+      { opacity: 1, y: 0, scale: 1, rotate: -0.4, duration: 0.45, ease: "power4.out" },
+      10.1,
+    );
+    tl.fromTo(
+      "#ko-hl-1",
+      { scaleX: 0, transformOrigin: "left center" },
+      { scaleX: 1, duration: 0.35, ease: "power2.out" },
+      10.42,
+    );
+    tl.fromTo(
+      "#ko-hl-2",
+      { scaleX: 0, transformOrigin: "left center" },
+      { scaleX: 1, duration: 0.32, ease: "power2.out" },
+      10.65,
+    );
     tl.to("#clip-ko", { opacity: 0, y: -18, duration: 0.25, ease: "power2.in" }, 11.55);
 
-    // At 11.7s ("Al Jazeera") -> Al Jazeera dark card swaps cleanly in
-    tl.fromTo("#clip-aj", { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 11.65);
+    // Al Jazeera dark card + subtle zoom + amber headline rule + demand callout
+    gsap.set("#aj-hl-1", { scaleX: 0, transformOrigin: "left center" });
+    tl.fromTo(
+      "#clip-aj",
+      { opacity: 0, y: 26, scale: 0.96, rotate: 0.6 },
+      { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.42, ease: "power4.out" },
+      11.65,
+    );
+    tl.fromTo("#aj-img", { scale: 1 }, { scale: 1.04, duration: 3.4, ease: "none" }, 11.65);
+    tl.fromTo(
+      "#aj-hl-1",
+      { scaleX: 0, transformOrigin: "left center" },
+      { scaleX: 1, duration: 0.42, ease: "power2.out" },
+      11.98,
+    );
+    tl.fromTo(
+      "#s1-stamp",
+      { opacity: 0, y: 18, scale: 0.95 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.3)" },
+      13.35,
+    );
 
-    // At 13.4s ("demanded answers") -> Chinar demand badge lands
-    tl.fromTo("#s1-stamp", { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 13.35);
-
-    // Clean hold to 15.6s end
     tl.set("#s1-stage", { opacity: 1 }, 15.6);
     window.__timelines["scene-01-footage-news"] = tl;
   </script>

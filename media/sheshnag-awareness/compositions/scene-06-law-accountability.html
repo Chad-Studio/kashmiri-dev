@@ -33,126 +33,247 @@
       font-family: "Newsreader Variable", serif;
       font-optical-sizing: auto;
     }
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 45% at 50% 10%, rgba(164, 59, 50, 0.1), transparent 72%);
+      pointer-events: none;
+    }
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
     .eyebrow {
       position: absolute;
-      left: 120px;
-      top: 292px;
-      width: 750px;
-      font-size: 28px;
+      left: 80px;
+      top: 148px;
+      width: 920px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #a43b32;
     }
     .headline {
       position: absolute;
-      left: 120px;
-      top: 334px;
-      width: 750px;
-      font-size: 50px;
+      left: 80px;
+      top: 198px;
+      width: 920px;
+      font-size: 72px;
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.05;
       color: #240d06;
     }
     .phase-wrap {
       position: absolute;
-      left: 120px;
-      top: 416px;
-      width: 656px;
-      height: 650px;
+      left: 80px;
+      top: 410px;
+      width: 920px;
+      height: 930px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 22px;
       opacity: 0;
     }
     .clip-card {
+      position: relative;
       background: #ffffff;
-      border: 2px solid #d4b9a3;
-      border-radius: 16px;
-      padding: 14px;
+      border: 2.5px solid #d4b9a3;
+      border-radius: 20px;
+      box-shadow: 0 20px 44px rgba(36, 13, 6, 0.16);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
-    .clip-card img {
+    .tape-strip {
+      position: absolute;
+      left: 410px;
+      top: -14px;
+      width: 100px;
+      height: 26px;
+      background: rgba(212, 185, 163, 0.72);
+      border: 1px solid rgba(130, 60, 29, 0.25);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .clip-img-wrap {
+      position: relative;
       width: 100%;
-      height: 230px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 10px;
+      overflow: hidden;
+      border-radius: 12px;
       border: 1px solid #ead8c9;
     }
+    #s6-a .clip-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    #s6-b .clip-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .hl-band {
+      position: absolute;
+      background: rgba(250, 204, 21, 0.48);
+      mix-blend-mode: multiply;
+      border-radius: 6px;
+      pointer-events: none;
+    }
     .clip-label {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 700;
       color: #a43b32;
       display: flex;
       justify-content: space-between;
     }
+    .stamp-eia {
+      position: absolute;
+      right: 26px;
+      top: 72px;
+      background: #fff5f5;
+      color: #a43b32;
+      border: 4px solid #a43b32;
+      border-radius: 12px;
+      padding: 8px 18px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 10px 24px rgba(164, 59, 50, 0.22);
+      opacity: 0;
+      pointer-events: none;
+    }
     .statement-box {
       background: #fffaf6;
-      border-left: 6px solid #0f6e66;
-      border-radius: 12px;
-      padding: 14px 18px;
+      border: 1.5px solid #e5d2c0;
+      border-left: 8px solid #0f6e66;
+      border-radius: 14px;
+      padding: 15px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stmt-tag {
+      align-self: flex-start;
+      background: #e6f4f1;
+      color: #0f6e66;
+      border: 1.5px solid rgba(15, 110, 102, 0.3);
+      border-radius: 6px;
+      padding: 3px 12px;
       font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .stmt-text {
+      font-size: 35px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.24;
       color: #240d06;
     }
     .gap-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
     .gap-row {
       background: #fffaf6;
       border: 2px solid #d4b9a3;
-      border-left: 7px solid #a43b32;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 28px;
+      border-left: 8px solid #a43b32;
+      border-radius: 14px;
+      padding: 15px 22px;
+      font-size: 35px;
       font-weight: 700;
-      line-height: 1.24;
+      line-height: 1.22;
       color: #240d06;
+      display: flex;
+      align-items: center;
+      gap: 16px;
       opacity: 0;
+    }
+    .x-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #a43b32;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
   </style>
   <div id="root" data-composition-id="scene-06-law-accountability" data-width="1080" data-height="1920">
     <div id="s6-stage" class="clip" data-start="0" data-duration="21.9">
-      <div class="eyebrow">LAW &amp; ACCOUNTABILITY</div>
-      <h2 class="serif headline">Official claims vs. Missing proof</h2>
+      <div class="bg-glow" aria-hidden="true" data-layout-ignore></div>
 
-      <!-- Phase A: Official Statement & The Hindu clip (0.1..7.7s) -->
+      <svg class="dot-grid" viewBox="0 0 1080 1920" fill="none" aria-hidden="true" data-layout-ignore>
+        <defs>
+          <pattern id="s6-dots" width="36" height="36" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="1.8" fill="#823c1d" />
+          </pattern>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s6-dots)" />
+        <path d="M80 390 L1000 390" stroke="#d4b9a3" stroke-width="2" />
+      </svg>
+
+      <div class="eyebrow">06/07 · LAW &amp; ACCOUNTABILITY</div>
+      <h2 id="s6-title" class="serif headline">Official claims vs. Missing proof</h2>
+
+      <!-- Phase A: Official Statement & The Hindu clip (0.15..7.65s) -->
       <div id="s6-a" class="phase-wrap">
-        <div class="clip-card">
+        <div id="s6-clip-a" class="clip-card">
+          <span class="tape-strip" aria-hidden="true" data-layout-ignore></span>
           <div class="clip-label">
             <span>THE HINDU · OFFICIAL RECORD</span>
             <span>24 Nov 2026</span>
           </div>
-          <img src="assets/images/news-the-hindu.png" alt="The Hindu headline reporting BRO statement on Sheshnag track" />
+          <div class="clip-img-wrap">
+            <img src="assets/images/news-the-hindu.png" alt="The Hindu headline reporting BRO statement on Sheshnag track" />
+            <span id="hindu-hl-1" class="hl-band" style="left: 12.5%; top: 53.5%; width: 79.5%; height: 9.5%"></span>
+            <span id="hindu-hl-2" class="hl-band" style="left: 2%; top: 63.5%; width: 61%; height: 9.5%"></span>
+          </div>
         </div>
         <div id="stmt-1" class="statement-box">
-          BRO (23 Nov): cites 2012 SC order for 12-ft Yatra track maintenance.
+          <span class="stmt-tag">BRO · 23 NOV</span>
+          <div class="stmt-text">Cites 2012 SC order for 12-ft Yatra track maintenance.</div>
         </div>
         <div id="stmt-2" class="statement-box" style="opacity: 0">
-          Minister (25 Nov): denies debris reached lake; track 200–300 ft away.
+          <span class="stmt-tag">MINISTER · 25 NOV</span>
+          <div class="stmt-text">Denies debris reached lake; work cited 200–300 ft away.</div>
         </div>
       </div>
 
-      <!-- Phase B: Missing public record & Kashmir Reader clip (7.8..21.9s) -->
+      <!-- Phase B: Missing public record & Kashmir Reader clip (7.85..21.9s) -->
       <div id="s6-b" class="phase-wrap" data-layout-allow-overlap>
-        <div class="clip-card">
+        <div id="s6-clip-b" class="clip-card">
+          <span class="tape-strip" aria-hidden="true" data-layout-ignore></span>
           <div class="clip-label">
             <span>KASHMIR READER · CLEARANCE GAP</span>
             <span>25 Nov 2026</span>
           </div>
-          <img src="assets/images/news-kashmir-reader.png" alt="Kashmir Reader headline on missing environmental clearance" />
+          <div class="clip-img-wrap">
+            <img src="assets/images/news-kashmir-reader.png" alt="Kashmir Reader headline on missing environmental clearance" />
+            <span id="kr-hl-1" class="hl-band" style="left: 1.5%; top: 71.5%; width: 50%; height: 8.5%"></span>
+            <span id="kr-hl-2" class="hl-band" style="left: 1.5%; top: 80.5%; width: 53%; height: 8.5%"></span>
+          </div>
+          <div id="stamp-eia" class="stamp-eia" data-layout-allow-overlap>NO PUBLIC EIA</div>
         </div>
         <div class="gap-list">
-          <div id="gap-1" class="gap-row">2012 SC order barred motorable roads</div>
-          <div id="gap-2" class="gap-row">No public EIA or slope stability study</div>
-          <div id="gap-3" class="gap-row">No clarity on proposed NH-501 &amp; 10.8 km tunnel</div>
-          <div id="gap-4" class="gap-row">Independent Kashmiri scientists lack site access</div>
+          <div id="gap-1" class="gap-row"><span class="x-badge" aria-hidden="true">✕</span><span>2012 SC order barred motorable roads</span></div>
+          <div id="gap-2" class="gap-row"><span class="x-badge" aria-hidden="true">✕</span><span>No public EIA or slope stability study</span></div>
+          <div id="gap-3" class="gap-row"><span class="x-badge" aria-hidden="true">✕</span><span>No clarity on NH-501 &amp; 10.8 km tunnel</span></div>
+          <div id="gap-4" class="gap-row"><span class="x-badge" aria-hidden="true">✕</span><span>Independent Kashmiri scientists lack access</span></div>
         </div>
       </div>
     </div>
@@ -160,15 +281,31 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Phase A (0..7.75s)
+    tl.fromTo(
+      "#s6-title",
+      { opacity: 0.9, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" },
+      0,
+    );
+
+    // Phase A (0.15..7.65s) + The Hindu highlighter sweep
+    gsap.set(["#hindu-hl-1", "#hindu-hl-2"], { scaleX: 0, transformOrigin: "left center" });
     tl.fromTo("#s6-a", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.fromTo("#s6-clip-a", { rotate: -1.2 }, { rotate: -0.4, duration: 0.45, ease: "power3.out" }, 0.15);
+    tl.fromTo("#hindu-hl-1", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.25);
+    tl.fromTo("#hindu-hl-2", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.38, ease: "power2.out" }, 1.55);
     tl.fromTo("#stmt-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.85);
     tl.to("#s6-a", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 7.65);
 
-    // Phase B (7.85..21.9s): timed directly to vo-06 ("Yet that order barred motorable roads... No EIA... NH-501... independent Kashmiri scientists")
+    // Phase B (7.85..21.9s) + Kashmir Reader highlight + NO PUBLIC EIA stamp
+    gsap.set(["#kr-hl-1", "#kr-hl-2"], { scaleX: 0, transformOrigin: "left center" });
     tl.fromTo("#s6-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.85);
+    tl.fromTo("#s6-clip-b", { rotate: 0.8 }, { rotate: 0.3, duration: 0.45, ease: "power3.out" }, 7.85);
     tl.fromTo("#gap-1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 8.45);
+    tl.fromTo("#stamp-eia", { opacity: 0, scale: 1.35, rotate: -12 }, { opacity: 1, scale: 1, rotate: -6, duration: 0.38, ease: "back.out(1.4)" }, 11.05);
     tl.fromTo("#gap-2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 11.1);
+    tl.fromTo("#kr-hl-1", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.38, ease: "power2.out" }, 11.2);
+    tl.fromTo("#kr-hl-2", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.38, ease: "power2.out" }, 11.5);
     tl.fromTo("#gap-3", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 14.2);
     tl.fromTo("#gap-4", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 17.5);
 

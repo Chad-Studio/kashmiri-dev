@@ -45,7 +45,7 @@
       left: 0;
       right: 0;
       top: 0;
-      height: 490px;
+      height: 400px;
       background: linear-gradient(180deg, rgba(8, 16, 20, 0.92) 0%, rgba(8, 16, 20, 0.65) 58%, rgba(8, 16, 20, 0) 100%);
       pointer-events: none;
     }
@@ -54,45 +54,83 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 920px;
-      background: linear-gradient(0deg, rgba(8, 16, 20, 0.93) 0%, rgba(8, 16, 20, 0.68) 54%, rgba(8, 16, 20, 0) 100%);
+      height: 860px;
+      background: linear-gradient(0deg, rgba(8, 16, 20, 0.94) 0%, rgba(8, 16, 20, 0.72) 54%, rgba(8, 16, 20, 0) 100%);
       pointer-events: none;
     }
     .eyebrow {
       position: absolute;
-      left: 120px;
-      top: 292px;
-      width: 750px;
-      font-size: 28px;
+      left: 80px;
+      top: 148px;
+      width: 920px;
+      font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #67e3cd;
     }
     .headline {
       position: absolute;
-      left: 120px;
-      top: 334px;
-      width: 750px;
-      font-size: 50px;
+      left: 80px;
+      top: 198px;
+      width: 920px;
+      font-size: 70px;
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.05;
       color: #fffaf6;
     }
     .intro-card {
       position: absolute;
-      left: 120px;
-      top: 422px;
-      width: 656px;
-      background: rgba(10, 20, 25, 0.92);
-      border: 2px solid #2b5468;
-      border-radius: 16px;
-      padding: 18px 22px;
-      font-size: 29px;
-      font-weight: 600;
-      line-height: 1.28;
-      color: #e4f5fa;
+      left: 80px;
+      top: 470px;
+      width: 920px;
+      background: rgba(8, 19, 25, 0.9);
+      backdrop-filter: blur(18px);
+      border: 2.5px solid rgba(103, 227, 205, 0.4);
+      border-radius: 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
       opacity: 0;
+    }
+    .intro-thumb {
+      width: 260px;
+      height: 210px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid #3c708a;
+    }
+    .intro-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .intro-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .drop-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      background: #4e1f12;
+      border: 2px solid #ff9c66;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffd9c4;
+    }
+    .intro-text {
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #e4f5fa;
     }
     .svg-overlay {
       position: absolute;
@@ -103,11 +141,12 @@
     }
     .town-pill {
       position: absolute;
-      background: rgba(8, 16, 20, 0.92);
-      border: 2px solid #67e3cd;
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 28px;
+      background: rgba(8, 16, 20, 0.93);
+      border: 3px solid #67e3cd;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      padding: 10px 18px;
+      font-size: 36px;
       font-weight: 700;
       color: #ffffff;
       opacity: 0;
@@ -119,28 +158,76 @@
     }
     .impact-bar {
       position: absolute;
-      left: 120px;
-      top: 1006px;
-      width: 656px;
-      background: rgba(16, 28, 34, 0.94);
-      border: 2px solid #67e3cd;
-      border-radius: 14px;
-      padding: 12px 18px;
+      left: 80px;
+      top: 1054px;
+      width: 920px;
+      background: rgba(8, 19, 25, 0.92);
+      backdrop-filter: blur(18px);
+      border: 3px solid #67e3cd;
+      border-radius: 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      padding: 20px 24px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      opacity: 0;
+    }
+    .impact-thumb {
+      width: 184px;
+      height: 152px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid #3c708a;
+    }
+    .impact-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .impact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .elev-strip {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(255, 156, 102, 0.2) 0%, rgba(103, 227, 205, 0.2) 100%);
+      border: 1.5px solid rgba(103, 227, 205, 0.45);
+      border-radius: 10px;
+      padding: 6px 14px;
       font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+    .elev-hi {
+      color: #ff9c66;
+    }
+    .elev-lo {
+      color: #67e3cd;
+    }
+    .impact-text {
+      font-size: 34px;
       font-weight: 700;
       line-height: 1.22;
       color: #ffffff;
-      opacity: 0;
     }
     .credit-line {
       position: absolute;
-      left: 120px;
-      top: 1252px;
-      background: rgba(8, 16, 20, 0.85);
+      left: 80px;
+      width: 920px;
+      top: 1326px;
+      text-align: center;
+      background: rgba(8, 16, 20, 0.88);
       color: #cbe2ec;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 16px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 22px;
       font-weight: 600;
     }
   </style>
@@ -160,11 +247,19 @@
       <div class="scrim-top" aria-hidden="true" data-layout-ignore></div>
       <div class="scrim-bot" aria-hidden="true" data-layout-ignore></div>
 
-      <div class="eyebrow">HYDROLOGY · DOWNSTREAM IMPACT</div>
-      <h2 class="serif headline">From Sheshnag to Valley homes</h2>
+      <div class="eyebrow">04/07 · HYDROLOGY · DOWNSTREAM IMPACT</div>
+      <h2 id="s4-title" class="serif headline">From Sheshnag to Valley homes</h2>
 
       <div id="s4-intro" class="intro-card">
-        East Lidder carries glacial snowmelt straight down 1,460 m toward South Kashmir towns and farms.
+        <div class="intro-thumb" data-layout-allow-overflow>
+          <img id="s4-intro-img" src="assets/images/sheshnag-photo-1.jpg" alt="Sheshnag alpine glacial basin feeding the East Lidder outlet" />
+        </div>
+        <div class="intro-copy">
+          <div class="drop-badge">−1,460 m ELEVATION DROP</div>
+          <div class="intro-text">
+            East Lidder carries glacial melt straight down toward South Kashmir towns and farms.
+          </div>
+        </div>
       </div>
 
       <!-- Projected Sentinel-2 river polyline & town pins at held zoom -->
@@ -173,68 +268,145 @@
           id="river-glow"
           d="M806.8 416.2 L775.5 428.1 L740 450.6 L659.1 480.6 L600.4 509.4 L542.5 525.1 L512.2 607.4 L487.4 689.1 L465.2 773.5 L403.3 844.1 L324.7 915.9 L265.9 987.7 L208.8 874.9"
           stroke="#67e3cd"
-          stroke-width="14"
+          stroke-width="20"
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-dasharray="100 120"
           stroke-dashoffset="110"
           pathLength="100"
-          opacity="0.32"
+          opacity="0.34"
         />
         <path
           id="river-trace"
           d="M806.8 416.2 L775.5 428.1 L740 450.6 L659.1 480.6 L600.4 509.4 L542.5 525.1 L512.2 607.4 L487.4 689.1 L465.2 773.5 L403.3 844.1 L324.7 915.9 L265.9 987.7 L208.8 874.9"
           stroke="#67e3cd"
-          stroke-width="6"
+          stroke-width="8"
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-dasharray="100 120"
           stroke-dashoffset="110"
           pathLength="100"
         />
-        <circle id="pt-sheshnag" cx="806.8" cy="416.2" r="10" fill="#ff9c66" stroke="#0a1419" stroke-width="3" opacity="0" />
-        <circle id="pt-pahalgam" cx="542.5" cy="525.1" r="9" fill="#67e3cd" stroke="#0a1419" stroke-width="3" opacity="0" />
-        <circle id="pt-ashmuqam" cx="465.2" cy="773.5" r="8" fill="#67e3cd" stroke="#0a1419" stroke-width="2.5" opacity="0" />
-        <circle id="pt-anantnag" cx="265.9" cy="987.7" r="9" fill="#67e3cd" stroke="#0a1419" stroke-width="3" opacity="0" />
-        <circle id="pt-bijbehara" cx="208.8" cy="874.9" r="9" fill="#67e3cd" stroke="#0a1419" stroke-width="3" opacity="0" />
+        <path
+          id="river-core"
+          d="M806.8 416.2 L775.5 428.1 L740 450.6 L659.1 480.6 L600.4 509.4 L542.5 525.1 L512.2 607.4 L487.4 689.1 L465.2 773.5 L403.3 844.1 L324.7 915.9 L265.9 987.7 L208.8 874.9"
+          stroke="#e6fffa"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="110"
+          pathLength="100"
+        />
+        <circle id="pt-sheshnag" cx="806.8" cy="416.2" r="13" fill="#ff9c66" stroke="#0a1419" stroke-width="3.5" opacity="0" />
+        <circle id="pt-pahalgam" cx="542.5" cy="525.1" r="12" fill="#67e3cd" stroke="#0a1419" stroke-width="3.5" opacity="0" />
+        <circle id="pt-ashmuqam" cx="465.2" cy="773.5" r="10" fill="#67e3cd" stroke="#0a1419" stroke-width="3" opacity="0" />
+        <circle id="pt-anantnag" cx="265.9" cy="987.7" r="12" fill="#67e3cd" stroke="#0a1419" stroke-width="3.5" opacity="0" />
+        <circle id="pt-bijbehara" cx="208.8" cy="874.9" r="12" fill="#67e3cd" stroke="#0a1419" stroke-width="3.5" opacity="0" />
+        <circle id="river-pulse" cx="806.8" cy="416.2" r="14" fill="#ffffff" stroke="#67e3cd" stroke-width="5" opacity="0" />
       </svg>
 
-      <div id="pill-sheshnag" class="town-pill src" style="left: 500px; top: 388px" data-layout-allow-overlap>
+      <div id="pill-sheshnag" class="town-pill src" style="left: 380px; top: 382px" data-layout-allow-overlap>
         Sheshnag · 3,590 m
       </div>
-      <div id="pill-pahalgam" class="town-pill" style="left: 446px; top: 536px" data-layout-allow-overlap>
+      <div id="pill-pahalgam" class="town-pill" style="left: 584px; top: 494px" data-layout-allow-overlap>
         Pahalgam
       </div>
-      <div id="pill-anantnag" class="town-pill" style="left: 290px; top: 926px" data-layout-allow-overlap>
+      <div id="pill-anantnag" class="town-pill" style="left: 306px; top: 956px" data-layout-allow-overlap>
         Anantnag
       </div>
-      <div id="pill-bijbehara" class="town-pill" style="left: 124px; top: 800px" data-layout-allow-overlap>
+      <div id="pill-bijbehara" class="town-pill" style="left: 80px; top: 774px" data-layout-allow-overlap>
         Bijbehara → Jhelum
       </div>
 
       <div id="s4-impact" class="impact-bar" data-layout-allow-overlap>
-        Drinking water, apple orchards &amp; paddy · Silt or floods run downhill
+        <div class="impact-thumb">
+          <img src="assets/images/river-lidder-pahalgam.jpg" alt="Lidder River watershed downstream toward Jhelum basin" />
+        </div>
+        <div class="impact-right">
+          <div class="elev-strip">
+            <span class="elev-hi">3,590 m Sheshnag</span>
+            <span>→</span>
+            <span class="elev-lo">1,600 m Valley</span>
+          </div>
+          <div class="impact-text">
+            Drinking water, apple orchards &amp; paddy — silt or floods run downhill.
+          </div>
+        </div>
       </div>
 
       <div class="credit-line" data-layout-ignore>
-        Map: Sentinel-2 cloudless (EOX / Copernicus 2024) · Lidder Watershed (10% of Jhelum Basin)
+        Map: Sentinel-2 2024 · Photos: Sauood07 &amp; Ramabhadrran TS (CC)
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Early context card while camera pulls back from Sheshnag across Lidder (0.15..5.6s)
+    tl.fromTo(
+      "#s4-title",
+      { opacity: 0.9, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" },
+      0,
+    );
+
+    // Intro card with Lidder photo while camera pulls back (0.15..5.35s)
     tl.fromTo("#s4-intro", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.fromTo("#s4-intro-img", { scale: 1 }, { scale: 1.07, duration: 5.2, ease: "none" }, 0.15);
     tl.to("#s4-intro", { opacity: 0, y: -12, duration: 0.28, ease: "power2.in" }, 5.35);
 
-    // As pull-back holds (~6.2s), highlight Sheshnag and draw East Lidder -> Jhelum line
+    // Highlight Sheshnag and draw East Lidder -> Jhelum line
     tl.to("#pt-sheshnag", { opacity: 1, duration: 0.25 }, 5.8);
     tl.fromTo("#pill-sheshnag", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.9);
 
-    tl.to(["#river-trace", "#river-glow"], { strokeDashoffset: 0, duration: 3.8, ease: "power1.inOut" }, 6.1);
+    tl.to(["#river-trace", "#river-glow", "#river-core"], { strokeDashoffset: 0, duration: 3.8, ease: "power1.inOut" }, 6.1);
 
-    // Sequential town pins matching vo-04 ("Pahalgam, Anantnag, and Bijbehara before joining the Jhelum")
+    // Deterministic luminous water-pulse dot synchronized to the exact river polyline vertices
+    const pts = [
+      [806.8, 416.2], [775.5, 428.1], [740, 450.6], [659.1, 480.6],
+      [600.4, 509.4], [542.5, 525.1], [512.2, 607.4], [487.4, 689.1],
+      [465.2, 773.5], [403.3, 844.1], [324.7, 915.9], [265.9, 987.7],
+      [208.8, 874.9],
+    ];
+    const segLens = [];
+    let totalLen = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      segLens.push(len);
+      totalLen += len;
+    }
+    const pulseProxy = { p: 0 };
+    tl.to("#river-pulse", { opacity: 1, duration: 0.15 }, 6.1);
+    tl.to(
+      pulseProxy,
+      {
+        p: 1,
+        duration: 3.8,
+        ease: "power1.inOut",
+        onUpdate: () => {
+          const target = pulseProxy.p * totalLen;
+          let acc = 0;
+          let cx = pts[pts.length - 1][0];
+          let cy = pts[pts.length - 1][1];
+          for (let i = 0; i < segLens.length; i++) {
+            if (acc + segLens[i] >= target || i === segLens.length - 1) {
+              const t = segLens[i] === 0 ? 1 : Math.min(1, Math.max(0, (target - acc) / segLens[i]));
+              cx = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t;
+              cy = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t;
+              break;
+            }
+            acc += segLens[i];
+          }
+          const el = document.getElementById("river-pulse");
+          el.setAttribute("cx", cx.toFixed(1));
+          el.setAttribute("cy", cy.toFixed(1));
+        },
+      },
+      6.1,
+    );
+    tl.to("#river-pulse", { opacity: 0, duration: 0.35 }, 9.95);
+
+    // Sequential town pins matching vo-04
     tl.to("#pt-pahalgam", { opacity: 1, duration: 0.2 }, 6.6);
     tl.fromTo("#pill-pahalgam", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 6.7);
 
@@ -246,7 +418,7 @@
     tl.to("#pt-bijbehara", { opacity: 1, duration: 0.2 }, 8.2);
     tl.fromTo("#pill-bijbehara", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 8.35);
 
-    // Impact strip illuminates on "Silt, runoff, or flooding travels straight into Valley homes"
+    // Impact strip with thumbnail illuminates on "Silt, runoff, or flooding travels straight into Valley homes"
     tl.fromTo("#s4-impact", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 10.6);
     tl.to("#s4-impact", { borderColor: "#ff9c66", duration: 0.25 }, 11.4);
 
